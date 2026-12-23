@@ -209,6 +209,10 @@ func _water() -> void:
 			var c := poly[(i + 1) % poly.size()]
 			var nn := (c - a).orthogonal().normalized() * 0.3
 			rim.quad("stone", Vector3(a.x - nn.x, y0 + 0.24, a.y - nn.y), Vector3(c.x - nn.x, y0 + 0.24, c.y - nn.y), Vector3(c.x + nn.x, y0 + 0.24, c.y + nn.y), Vector3(a.x + nn.x, y0 + 0.24, a.y + nn.y), col)
+			for k in 10: # round off the corners so no gap shows
+				var p0 := Vector3(a.x + sin(TAU * k / 10) * 0.3, y0 + 0.243, a.y + cos(TAU * k / 10) * 0.3)
+				var p1 := Vector3(a.x + sin(TAU * (k + 1) / 10) * 0.3, y0 + 0.243, a.y + cos(TAU * (k + 1) / 10) * 0.3)
+				rim.tri("stone", Vector3(a.x, y0 + 0.243, a.y), p1, p0, col, Vector3.UP, Vector3.UP, Vector3.UP)
 	rim.node(self, Vector3.ZERO, false, 0.0, false)
 
 

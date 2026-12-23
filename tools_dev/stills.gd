@@ -72,3 +72,20 @@ func s_placesb(): await places(["play_g","gate","tennis","plaza","youth"])
 func places(l):
 	for k in l: await go(P[k][0],P[k][1],Vector2(P[k][2],P[k][3])); await shot(k)
 func s_vendor(): await go(66, 110, Vector2(67.5,113.5)); pl.pitch=-.25; await shot("vendor")
+
+func s_swim():
+	var w = m.get_node("Wildlife")
+	for q in [[18, "goose_swim"]]:
+		var b = w.birds[q[0]]; b.t = 99.0; b.to = b.p + Vector2(3, 0)
+		pl.active = false; pl.global_position = Vector3(b.p.x, 5, b.p.y + 6); pl.body.root.visible = false
+		pl.cam.fov = 40
+		for i in 4: await get_tree().process_frame
+		var at = Vector3(b.p.x, Game.water_level + .1, b.p.y)
+		pl.cam.look_at_from_position(at + Vector3(.6, .75, 2.2), at); await shot(q[1])
+func s_probe():
+	var b = m.get_node("Wildlife").birds[18]; print("bird ", b.p, " depth ", Game.lake_depth(b.p))
+	for n in m.find_children("*", "GeometryInstance3D", true, false):
+		var a: AABB = n.global_transform * n.get_aabb()
+		if a.size.length() < 30 and Vector2(a.get_center().x, a.get_center().z).distance_to(b.p) < 5: print(n.get_path(), a.get_center(), a.size)
+	for i in Game.lake.size():
+		if Game.lake[i].distance_to(b.p) < 8: print(i, Game.lake[i])

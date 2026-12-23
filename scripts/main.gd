@@ -74,25 +74,23 @@ func _splash() -> void:
 	_loading.layer = 20
 	add_child(_loading)
 	var r := ColorRect.new()
-	r.color = Color(0.93, 0.40, 0.18)
+	r.color = Color8(250, 238, 208)
 	r.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_loading.add_child(r)
-	var l := Label.new()
-	l.text = "Liberty Park"
-	l.add_theme_font_override("font", load("res://assets/fonts/shrikhand-400.woff2"))
-	l.add_theme_font_size_override("font_size", 118)
-	l.add_theme_color_override("font_color", Color(0.98, 0.94, 0.84))
+	# same picture as the engine's startup screen, so one turns into the other
+	var l := TextureRect.new()
+	l.texture = load("res://assets/splash.png")
+	l.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	l.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	l.set_anchors_preset(Control.PRESET_FULL_RECT)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_loading.add_child(l)
 	var sub := Label.new()
 	sub.text = "Finding parking..."
 	sub.add_theme_font_override("font", load("res://assets/fonts/barlow-600.woff2"))
 	sub.add_theme_font_size_override("font_size", 24)
-	sub.add_theme_color_override("font_color", Color(0.98, 0.94, 0.84))
+	sub.add_theme_color_override("font_color", Color8(28, 36, 84))
 	sub.set_anchors_preset(Control.PRESET_FULL_RECT)
-	sub.offset_top = 210
+	sub.offset_top = 480
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_loading.add_child(sub)

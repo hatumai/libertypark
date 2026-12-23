@@ -97,10 +97,20 @@ func _label(p: Node, text: String, size: int, font := "", col := CREAM) -> Label
 func _main() -> void:
 	for id in ["main", "pause"]:
 		var v := _page(id)
-		_label(v, "Liberty Park" if id == "main" else "Paused", 74 if id == "main" else 52, "shrikhand-400")
-		var sub := _label(v, "Salt Lake City. Sunday, July 16, 2000, a little after five.", 20, "barlow-400", Color(1.0, 0.82, 0.58))
+		if id == "main":
+			v.offset_top = 14
+			v.offset_bottom = -14
+			v.add_theme_constant_override("separation", 3)
+			var logo := TextureRect.new()
+			logo.texture = load("res://assets/logo.png")
+			logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
+			logo.custom_minimum_size.y = 250
+			v.add_child(logo)
+		else: _label(v, "Paused", 52, "shrikhand-400")
+		var sub := _label(v, "Salt Lake City. Sunday, July 16, 2000, a little after five.", 18, "barlow-400", Color(1.0, 0.82, 0.58))
 		sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		v.add_child(_gap(14))
+		v.add_child(_gap(6))
 		if id == "main":
 			_first = _btn(v, "Walk in", func(): start.emit())
 			var h := HBoxContainer.new()
@@ -114,15 +124,23 @@ func _main() -> void:
 		var q: Button
 		q = _btn(v, "", func():
 			Game.quality = (Game.quality + 1) % 3
-			Game.save_quality()
+			Game.save_settings()
 			world.apply_quality()
 			_refresh())
 		q.name = "Quality"
 		_slider(v, "Volume", 0.0, 1.0, 0.9, func(x): AudioServer.set_bus_volume_db(0, linear_to_db(maxf(x, 0.0001))))
-		_slider(v, "Look speed", 0.0006, 0.005, 0.0022, func(x): if Game.player: Game.player.sens = x)
+		_slider(v, "Look speed", 0.0006, 0.005, Game.look_speed, func(x):
+			Game.look_speed = x
+			Game.player.sens = x
+			Game.save_settings())
+		_slider(v, "Walk speed", 0.5, 1.6, Game.pace, func(x):
+			Game.pace = x
+			Game.save_settings())
 		_btn(v, "Full screen", func(): DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN))
-		_btn(v, "Controls", func(): show_page("controls"))
-		_btn(v, "Credits and licenses", func(): show_page("credits"))
+		var row := HBoxContainer.new()
+		v.add_child(row)
+		_btn(row, "Controls", func(): show_page("controls"))
+		_btn(row, "Credits and licenses", func(): show_page("credits"))
 		_btn(v, "Quit", func(): get_tree().quit())
 	_refresh()
 

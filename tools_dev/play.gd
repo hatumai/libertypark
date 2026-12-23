@@ -62,13 +62,13 @@ func t_walk():
 	await wait(2.0)
 	Input.action_release("forward")
 	var w: float = a.distance_to(pl.global_position)
-	ok("walk", w > 2.5 and w < 5, str(w))
+	ok("walk", w > 4.5 and w < 6.5, str(w))
 	await wait(.5)
 	a = pl.global_position
 	Input.action_press("forward"); Input.action_press("jog")
 	await wait(2.0)
 	Input.action_release("forward"); Input.action_release("jog")
-	ok("jog", a.distance_to(pl.global_position) > 6, str(a.distance_to(pl.global_position)))
+	ok("jog", a.distance_to(pl.global_position) > 9, str(a.distance_to(pl.global_position)))
 	ok("on ground", absf(pl.global_position.y - Game.h(pl.global_position.x, pl.global_position.z)) < 0.2)
 	# try to walk into the pond
 	await go(25, 192, Vector2(90, 260))

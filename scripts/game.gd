@@ -16,6 +16,9 @@ const DOCK_W := 3.0
 enum Quality { LOW, MEDIUM, HIGH }
 
 var quality: int = Quality.MEDIUM
+## Walking speed multiplier and mouse look speed, both set in the menu.
+var pace := 1.0
+var look_speed := 0.0022
 var data: Dictionary
 var heights: PackedFloat32Array
 var gx0 := 0.0
@@ -46,6 +49,8 @@ func _enter_tree() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load("user://settings.cfg") == OK:
 		quality = cfg.get_value("video", "quality", Quality.MEDIUM)
+		pace = cfg.get_value("play", "pace", 1.0)
+		look_speed = cfg.get_value("play", "look_speed", 0.0022)
 	elif RenderingServer.get_video_adapter_type() != RenderingDevice.DEVICE_TYPE_DISCRETE_GPU:
 		quality = Quality.LOW
 	for a in OS.get_cmdline_user_args():
@@ -54,9 +59,11 @@ func _enter_tree() -> void:
 	load_map()
 
 
-func save_quality() -> void:
+func save_settings() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("video", "quality", quality)
+	cfg.set_value("play", "pace", pace)
+	cfg.set_value("play", "look_speed", look_speed)
 	cfg.save("user://settings.cfg")
 
 

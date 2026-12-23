@@ -1,8 +1,8 @@
 extends CharacterBody3D
 ## You. Walks, jogs, rides things, sits at the bongos. First person by default with a visible body.
 
-const WALK := 1.9
-const JOG := 4.2
+const WALK := 2.9
+const JOG := 5.8
 const EYE := 0.075          # eyes above the head bone
 var yaw := 0.0
 var pitch := 0.0
@@ -10,7 +10,7 @@ var third := false
 var cam: Camera3D
 var body: Dictionary
 var active := false          # false while the title screen is up
-var sens := 0.0022
+var sens := Game.look_speed
 var seat: Node3D             # what we are riding
 var seat_xf: Transform3D
 var ride: Object
@@ -183,7 +183,7 @@ func _physics_process(d: float) -> void:
 	var v := Input.get_vector("left", "right", "forward", "back")
 	jogging = Input.is_action_pressed("jog") and v.y < 0.1 and v.length() > 0.3
 	var b := Basis(Vector3.UP, yaw)
-	var want := b * Vector3(v.x, 0, v.y) * (JOG if jogging else WALK)
+	var want := b * Vector3(v.x, 0, v.y) * (JOG if jogging else WALK) * Game.pace
 	velocity.x = move_toward(velocity.x, want.x, d * 14.0)
 	velocity.z = move_toward(velocity.z, want.z, d * 14.0)
 	if is_on_floor():
@@ -204,14 +204,14 @@ func _physics_process(d: float) -> void:
 	var sp := Vector2(global_position.x - old.x, global_position.z - old.z).length() / d
 	if sp > 0.4 and is_on_floor():
 		_step += sp * d
-		if _step > (1.35 if jogging else 0.78):
+		if _step > (1.75 if jogging else 1.05):
 			_step = 0.0
 			_foot(jogging)
 	if is_on_floor() and not _land: _foot(true)
 	_land = is_on_floor()
 	if sp > 0.3:
-		var a := "jog" if sp > 2.6 else ("walk2" if sp > 1.45 else "walk")
-		_play(a, clampf(sp / float(People.info(a).speed), 0.6, 1.6) * (-1.0 if v.y > 0.4 else 1.0))
+		var a := "jog" if sp > 3.6 or jogging else ("walk2" if sp > 1.45 else "walk")
+		_play(a, clampf(sp / float(People.info(a).speed), 0.6, 2.0) * (-1.0 if v.y > 0.4 else 1.0))
 		var facing := atan2(velocity.x, velocity.z) + (PI if v.y > 0.4 else 0.0) if third else yaw + PI
 		body.root.rotation.y = lerp_angle(body.root.rotation.y, facing, minf(1.0, d * 9.0))
 	else:

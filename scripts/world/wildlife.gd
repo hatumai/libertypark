@@ -119,7 +119,28 @@ func _flee(s: Dictionary, me: Vector3) -> void:
 	if rng.randf() < 0.5: Game.play_at("squirrel", s.n.global_position, -6, rng.randf_range(0.95, 1.15), 30)
 
 
+## Soft rings on the water around a floating bird.
+func _ripple() -> Mesh:
+	var im := Image.create(64, 64, true, Image.FORMAT_RGBA8)
+	for y in 64:
+		for x in 64:
+			var r := Vector2(x - 31.5, y - 31.5).length() / 32.0
+			var a := maxf(0.0, sin(r * 22.0)) * smoothstep(1.0, 0.45, r) * 0.38
+			im.set_pixel(x, y, Color(0.86, 0.92, 0.95, a))
+	im.generate_mipmaps()
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = ImageTexture.create_from_image(im)
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.roughness = 0.2
+	m.render_priority = 1
+	var q := PlaneMesh.new()
+	q.size = Vector2(0.62, 0.72)
+	q.material = m
+	return q
+
+
 func _birds() -> void:
+	var ripple := _ripple()
 	for i in 26:
 		var goose := i >= 18
 		var n := Node3D.new()
@@ -132,7 +153,13 @@ func _birds() -> void:
 			var dep := Game.lake_depth(p)
 			if goose and i % 2 and dep < -2.0 and dep > -9.0 and Game.surface(p.x, p.y) == "grass": break
 			if not (goose and i % 2) and dep > 1.2 and dep < 9.0 and not Game.on_dock(p, 1.5): break
-		birds.append({"n": n, "goose": goose, "p": p, "home": p, "to": p, "yaw": rng.randf() * TAU, "t": rng.randf() * 5.0, "ph": rng.randf() * TAU})
+		var ring := MeshInstance3D.new()
+		ring.mesh = ripple
+		ring.top_level = true
+		ring.visibility_range_end = 60
+		ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		n.add_child(ring)
+		birds.append({"ring": ring, "n": n, "goose": goose, "p": p, "home": p, "to": p, "yaw": rng.randf() * TAU, "t": rng.randf() * 5.0, "ph": rng.randf() * TAU})
 
 
 func _bird(b: Dictionary, d: float) -> void:
@@ -152,7 +179,15 @@ func _bird(b: Dictionary, d: float) -> void:
 	elif food:
 		_eat(food)
 		if rng.randf() < 0.7: Game.play_at("duck", b.n.global_position, -6, 0.7 if b.goose else rng.randf_range(0.95, 1.1), 40)
-	var y := Game.water_level - 0.035 + sin(t * 1.6 + b.ph) * 0.008 if wet else Game.h(b.p.x, b.p.y)
+	# float with the belly under and, for geese, the legs well out of sight
+	var float_y: float = Game.water_level - (0.27 if b.goose else 0.045) + sin(t * 1.6 + b.ph) * 0.008
+	var y: float = lerpf(b.n.position.y, float_y if wet else Game.h(b.p.x, b.p.y), minf(1.0, d * 5.0)) if b.get("set") else (float_y if wet else Game.h(b.p.x, b.p.y))
+	b.set = true
+	b.ring.visible = wet
+	if wet:
+		var speed := minf(to.length() * 2.0, 1.0)
+		var grow := 1.0 + 0.06 * sin(t * 2.3 + b.ph)
+		b.ring.global_transform = Transform3D(Basis(Vector3.UP, b.yaw).scaled_local(Vector3(grow, 1, grow * (1.0 + speed * 0.9)) * (1.7 if b.goose else 1.0)), Vector3(b.p.x, Game.water_level + 0.012, b.p.y) - Vector3(sin(b.yaw), 0, cos(b.yaw)) * speed * 0.16)
 	b.n.position = Vector3(b.p.x, y, b.p.y)
 	b.n.rotation = Vector3(0.0 if wet else sin(t * 2 + b.ph) * 0.05, b.yaw, 0.0 if wet or to.length() < 0.25 else sin(t * 11 + b.ph) * 0.09)
 
