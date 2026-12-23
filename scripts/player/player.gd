@@ -18,6 +18,10 @@ var look := 0.0              # head turn while seated
 var crowd: Node
 var bongos: Node
 var near: Dictionary = {}
+var near_talk: Dictionary = {}   # someone in earshot while seated on a ride or boat
+var chatting := false
+var _gest := 0.0
+var _was_third := false
 var jogging := false
 var _anim := ""
 var _step := 0.0
@@ -120,6 +124,9 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_turn(-e.relative.x * sens, -e.relative.y * sens)
 	elif e.is_action_pressed("use"): use()
+	elif e.is_action_pressed("talk") and not (bongos and bongos.playing):
+		if seat and near_talk: near_talk.do.call()
+		elif not seat and near and near.node is NPC: near.do.call()
 	elif e.is_action_pressed("view") and not (bongos and bongos.playing): third = not third
 	elif e.is_action_pressed("toss") and not (bongos and bongos.playing): _toss()
 
@@ -140,6 +147,15 @@ func use() -> void:
 	elif near: near.do.call()
 
 
+## Do a move where you stand, seen from outside, then carry on.
+func gesture(a: String, secs: float) -> void:
+	if seat: return
+	if _gest <= 0.0: _was_third = third
+	third = true
+	_gest = secs
+	_play(a, 1.0, 0.3)
+
+
 func _toss() -> void:
 	if Game.bag.popcorn <= 0:
 		if Game.bag.snowcone > 0:
@@ -157,22 +173,25 @@ func _toss() -> void:
 
 func _find_near() -> void:
 	near = {}
-	if seat: return
+	near_talk = {}
+	if chatting: return
 	var best := 1e9
 	var f := -cam.global_basis.z
 	for i in Game.interactables:
 		if not is_instance_valid(i.node): continue
+		if seat and not i.node is NPC: continue
 		var p: Vector3 = i.node.global_position + i.off
 		var d := p - (global_position + Vector3(0, 1.1, 0))
 		var flat := Vector2(d.x, d.z).length()
-		if flat > i.r or absf(d.y) > 2.6: continue
+		if flat > i.r or absf(d.y) > (3.6 if seat else 2.6): continue
 		var facing := Vector2(d.x, d.z).normalized().dot(Vector2(f.x, f.z).normalized())
 		if flat > 0.9 and facing < 0.35: continue
 		if label_of(i) == "": continue
-		var score := flat - facing * 1.2
+		var score := flat - facing * 1.2 + (0.7 if i.node is NPC else 0.0)
 		if score < best:
 			best = score
-			near = i
+			if seat: near_talk = i
+			else: near = i
 
 
 func _physics_process(d: float) -> void:
@@ -180,14 +199,19 @@ func _physics_process(d: float) -> void:
 	if seat: return
 	var pad := Vector2(Input.get_joy_axis(0, JOY_AXIS_RIGHT_X), Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y))
 	if pad.length() > 0.18: _turn(-pad.x * d * 2.6, -pad.y * d * 2.0)
-	var v := Input.get_vector("left", "right", "forward", "back")
+	var v := Input.get_vector("left", "right", "forward", "back") if not chatting else Vector2.ZERO
+	if _gest > 0.0:
+		_gest -= d
+		if _gest <= 0.0 or v.length() > 0.3:
+			_gest = 0.0
+			third = _was_third
 	jogging = Input.is_action_pressed("jog") and v.y < 0.1 and v.length() > 0.3
 	var b := Basis(Vector3.UP, yaw)
 	var want := b * Vector3(v.x, 0, v.y) * (JOG if jogging else WALK) * Game.pace
 	velocity.x = move_toward(velocity.x, want.x, d * 14.0)
 	velocity.z = move_toward(velocity.z, want.z, d * 14.0)
 	if is_on_floor():
-		if Input.is_action_just_pressed("jump"): velocity.y = 3.6
+		if Input.is_action_just_pressed("jump") and not chatting: velocity.y = 3.6
 	else: velocity.y -= 9.8 * d
 	_people_push(d)
 	var old := global_position
@@ -214,7 +238,7 @@ func _physics_process(d: float) -> void:
 		_play(a, clampf(sp / float(People.info(a).speed), 0.6, 2.0) * (-1.0 if v.y > 0.4 else 1.0))
 		var facing := atan2(velocity.x, velocity.z) + (PI if v.y > 0.4 else 0.0) if third else yaw + PI
 		body.root.rotation.y = lerp_angle(body.root.rotation.y, facing, minf(1.0, d * 9.0))
-	else:
+	elif _gest <= 0.0:
 		_play("stand2")
 		if not third: body.root.rotation.y = lerp_angle(body.root.rotation.y, yaw + PI, minf(1.0, d * 6.0))
 
@@ -287,5 +311,6 @@ func _camera(d: float) -> void:
 		var old := cam.global_position
 		if not seat and old.distance_to(e) < 0.6: e.y = lerpf(old.y, e.y, minf(1.0, d * 16.0))
 		cam.global_transform = Transform3D(rot, e)
+	cam.h_offset = lerpf(cam.h_offset, 0.42 if chatting and not third and not seat else 0.0, minf(1.0, d * 5.0))
 	if body.phones: body.phones.visible = third and Discman.is_on()
 	if body.disc: body.disc.visible = third

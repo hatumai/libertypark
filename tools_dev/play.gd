@@ -80,18 +80,58 @@ func t_walk():
 	ok("dock height", absf(pl.global_position.y - Game.dock_y()) < 0.15, str(pl.global_position.y - Game.dock_y()))
 
 func t_talk():
-	var c := 0
+	var ui = Game.talk
+	var all: Array = m.get_node("Crowd").npcs
+	var listed := {}
 	for i in Game.interactables:
-		if i.node is NPC:
-			c += 1
-	ok("talkers", c > 12, str(c))
-	var n: NPC = Game.interactables.filter(func(i): return i.node is NPC and i.node.title == "Dread drummer")[0].node
-	var p := n.global_position + n.global_basis.z * -1.6
+		if i.node is NPC: listed[i.node] = true
+	var bad := []; var uses := {}; var stuck := []; var clash := 0
+	for n in all:
+		var u := {}
+		for s in n.scripts: u[s] = true; uses[s] = uses.get(s, 0) + 1
+		if u.size() < 4 or n.greeting == "" or n.person == "" or not listed.has(n): bad.append(n.who)
+		for o in all:
+			if o != n and o.global_position.distance_to(n.global_position) < 6.0:
+				for s in n.scripts: if s in o.scripts: clash += 1
+	ok("every person has 4+", bad.is_empty(), "%d people, %d different scripts used, most reused %d times, same script within 6 m: %d %s" % [all.size(), uses.size(), uses.values().max(), clash / 2, bad])
+	# hold every conversation in the park
+	var said := 0
+	for n in all:
+		Game.cash = 50.0
+		ui.open(n)
+		for k in ui.options().size() - 1:
+			if ui.npc != n: stuck.append(n.who); break
+			ui._t = 99.0
+			ui.pick(k); said += 1
+			if ui.text == "" or ui.text.contains("{"): stuck.append(n.who + str(k))
+			for q in 4:
+				if not ui.menu: ui._next()
+			if not ui.menu: stuck.append(n.who + "!" + str(k))
+		ui.close()
+		if n.busy: stuck.append(n.who + " busy")
+	ok("every conversation runs and ends", stuck.is_empty(), "%d said %s" % [said, stuck])
+	print("  finds ", Game.finds.size())
+	Game.finds.clear()
+	# the way a player does it, with keys
+	var n: NPC = all.filter(func(q): return q.who == "gramps" and q.route.size() > 1)[0]
+	var p := n.global_position + n.global_basis.z * 1.6
 	await go(p.x, p.z, Vector2(n.global_position.x, n.global_position.z))
-	ok("prompt", pl.near.size() > 0 and pl.near.node == n, str(pl.label_of(pl.near)) if pl.near else "none")
+	ok("prompt", pl.near.size() > 0, pl.label_of(pl.near) if pl.near else "none")
 	await tap("use")
-	ok("line shown", m.hud._msg_t > 0, m.hud._msg)
-	await snap("talk")
+	ok("opened", ui.npc != null)
+	if ui.npc == null: return
+	n = ui.npc
+	var at := n.global_position
+	await wait(2.5); await snap("talk")
+	await tap("back"); ok("moves down", ui.sel == 1)
+	await tap("use"); ok("answers", ui.you != "", ui.text)
+	Input.action_press("forward"); await wait(1.0); Input.action_release("forward")
+	ok("stays put", n.global_position.distance_to(at) < 0.3)
+	await wait(3); while ui.npc and not ui.menu: ui._next()
+	ui._t = 99.0; ui.pick(ui.options().size() - 2); await wait(1.0); await snap("talk_do")
+	ui.close(); await wait(1.5)
+	ok("walks on", n.route.is_empty() or n.global_position.distance_to(at) > 0.4, str(n.global_position.distance_to(at)))
+	ok("you can walk", not pl.chatting)
 
 func ride(nm: String, t_max := 60.0):
 	var r: Ride = m.get_node("Rides/" + nm)
@@ -107,6 +147,13 @@ func ride(nm: String, t_max := 60.0):
 	if not pl.is_mounted(): return r
 	await wait(1.5)
 	await snap(nm + "_seat")
+	var heard := false
+	for i in 60:
+		if pl.near_talk: heard = true; break
+		await wait(.2)
+	print("  someone in earshot on the ride: ", heard)
+	if heard:
+		await tap("talk"); ok("talk on ride", Game.talk.npc != null and pl.is_mounted()); Game.talk.close()
 	return r
 
 func off(r: Ride):

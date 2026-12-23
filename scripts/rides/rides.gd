@@ -50,7 +50,7 @@ func _stand(crowd: Node) -> void:
 		l.position = o + Vector3(0, 0.62, -1.28)
 		l.shaded = false
 		add_child(l)
-	crowd.add("vendor", "stand", -27.2, 143.6 - 0.4, PI, "Stand worker", ["Eighteen summers I have run this stand. I have seen everything twice.", "Popcorn is for you, not the squirrels. But I am not the squirrel police."])
+	crowd.add("vendor", "stand", -27.2, 143.6 - 0.4, PI, "Stand worker")
 	for it in [["popcorn", 1.25, -1.3, "Buy popcorn ($1.25)"], ["snowcone", 1.50, 0.7, "Buy a snow cone ($1.50)"]]:
 		var n := Node3D.new()
 		n.position = o + Vector3(it[2], 0, -2.4)
@@ -109,7 +109,7 @@ func _dock(crowd: Node) -> void:
 	l.transform = hx * Transform3D(Basis(Vector3.UP, PI), Vector3(0, 2.13, -1.02))
 	add_child(l)
 	var hp := hx * Vector3(1.9, 0, -1.4)
-	crowd.add("college", "stand2", hp.x, hp.z, yaw + 2.4, "Boat dock kid", ["Four bucks a half hour. Any color, they all steer the same: badly.", "Seven boats, one summer job, zero shade."])
+	crowd.add("college", "stand2", hp.x, hp.z, yaw + 2.4, "Boat dock kid")
 	var boats: Array = []
 	var spots := [["red", 1, 3.0], ["blue", 1, 0.2], ["yellow", -1, 3.0], ["green", -1, 0.2]]
 	for s in spots:

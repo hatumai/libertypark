@@ -10,23 +10,28 @@ var rate := 1.0
 var beat_locked := false
 var route: Array[Vector3] = []
 var route_i := 0
-var lines: Array = []
+var scripts: Array[String] = []   # "question|answer" conversations, dealt by Talk
+var asked := {}
+var greeting := ""
+var person := ""                   # first name
+var look := ""                     # how you would point them out before you know the name
+var met := false
+var busy := false                 # in a conversation
 var title := ""
-var hail_t := 0.0
+var _was := ""
+var _gesture := 0.0
 var frozen := false
 var _shadow := true
 var home_yaw := 0.0
 var _acc := 0.0
-var _line := 0
 
 
-func setup(who_: String, act_: String, xf: Transform3D, title_ := "", lines_: Array = []) -> NPC:
+func setup(who_: String, act_: String, xf: Transform3D, title_ := "") -> NPC:
 	who = who_
 	act = act_
 	transform = xf
 	home_yaw = rotation.y
 	title = title_
-	lines = lines_
 	p = People.make(who)
 	add_child(p.root)
 	play(act)
@@ -59,7 +64,8 @@ func walk(r: Array[Vector3], a := "walk") -> void:
 ## Called by the crowd manager; skips work for people far from the camera.
 func tick(d: float, cam: Vector3, frame: int) -> void:
 	var dist := global_position.distance_to(cam)
-	if route.size() > 1: _walk(d)
+	if busy: _attend(d)
+	elif route.size() > 1: _walk(d)
 	if (frame & 15) == 0:
 		var near: bool = dist < [16.0, 40.0, 100.0][Game.quality]
 		if near != _shadow:
@@ -76,12 +82,6 @@ func tick(d: float, cam: Vector3, frame: int) -> void:
 
 
 func _walk(d: float) -> void:
-	if hail_t > 0.0:
-		hail_t -= d
-		if hail_t <= 0.0:
-			play("walk", 0.3)
-			p.anim.speed_scale = rate
-		return
 	var t := route[route_i]
 	var to := Vector2(t.x - position.x, t.z - position.z)
 	var step := speed * rate * scale.x * float(People.cast[who].hip) / 0.94 * d
@@ -96,12 +96,50 @@ func _walk(d: float) -> void:
 	position.y = Game.h(position.x, position.z)
 
 
+func riding() -> bool:
+	return not get_parent() is Node3D or not get_parent().has_method("put")
+
+
+func label() -> String:
+	if busy or Game.talk.npc: return ""
+	return "Talk to " + (person if met else look)
+
+
 func talk() -> void:
-	if lines.is_empty(): return
-	Game.say(lines[_line % lines.size()], title, 5.5)
-	_line += 1
-	if route.size() > 1:
-		if hail_t <= 0.0: play("talk", 0.3)
-		hail_t = 5.0
-		var c := Game.player.global_position
-		rotation.y = atan2(c.x - global_position.x, c.z - global_position.z)
+	Game.talk.open(self)
+
+
+## Stop what we are doing, if it is the kind of thing you can stop.
+func listen() -> void:
+	busy = true
+	met = true
+	_was = act
+	home_yaw = rotation.y
+	if riding(): return
+	if act == "bike": p.anim.speed_scale = 0.0
+	elif route.size() > 1 or act in ["stand", "stand2", "nod", "clap", "talk", "talk2", "hacky", "frisbee"]: play("talk", 0.35)
+
+
+func done() -> void:
+	busy = false
+	_gesture = 0.0
+	if riding(): return
+	if act != _was: play(_was, 0.35)
+	if route.size() > 1: p.anim.speed_scale = rate if _was != "bike" else 1.0
+	else: create_tween().tween_property(self, "rotation:y", rotation.y + angle_difference(rotation.y, home_yaw), 0.8)
+
+
+## Clap or dance for a few seconds in the middle of a conversation.
+func react(a: String, secs: float) -> void:
+	if riding() or act.begins_with("sit") or act in ["bench", "lie", "bike", "didge", "guitar"] or act.begins_with("drum"): return
+	play(a, 0.3)
+	_gesture = secs
+
+
+func _attend(d: float) -> void:
+	if _gesture > 0.0:
+		_gesture -= d
+		if _gesture <= 0.0: play("talk", 0.3)
+	if riding() or _was in ["bench", "lie", "sitcross", "sitback", "sitground", "didge", "guitar", "bike"] or _was.begins_with("drum"): return
+	var c: Vector3 = Game.player.global_position
+	rotation.y = lerp_angle(rotation.y, atan2(c.x - global_position.x, c.z - global_position.z), minf(1.0, d * 5.0))

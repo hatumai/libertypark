@@ -7,6 +7,7 @@ var rng := RandomNumberGenerator.new()
 var graph := AStar2D.new()
 var drums: MB
 var _frame := 0
+var _bark_t := 25.0
 var _riders := []
 
 const DRUM := {
@@ -31,12 +32,20 @@ func build() -> void:
 
 
 
-func add(who: String, act: String, x: float, z: float, yaw: float, title := "", lines: Array = [], up := 0.0) -> NPC:
+func add(who: String, act: String, x: float, z: float, yaw: float, title := "", up := 0.0) -> NPC:
+	# nobody stands inside a tree
+	if act != "bench" and not act.begins_with("drum"):
+		for t in get_parent().get_node("World").tree_xf:
+			var from := Vector2(x - t[0].origin.x, z - t[0].origin.z)
+			var r: float = (0.75 if t[1].begins_with("cotton") else 0.32) * t[0].basis.get_scale().x + 0.55
+			if from.length() < r:
+				from = from.normalized() * r if from.length() > 0.01 else Vector2(r, 0)
+				x = t[0].origin.x + from.x
+				z = t[0].origin.z + from.y
 	var n := NPC.new()
 	add_child(n)
-	n.setup(who, act, Transform3D(Basis(Vector3.UP, yaw), Game.at(x, z, up)), title, lines)
+	n.setup(who, act, Transform3D(Basis(Vector3.UP, yaw), Game.at(x, z, up)), title)
 	npcs.append(n)
-	if lines.size(): Game.add_interact(n, Vector3(0, 1, 0), 2.6, "Talk to " + (title if title else "them"), n.talk)
 	return n
 
 
@@ -63,18 +72,12 @@ func _circle() -> void:
 	# the ring of drummers, thickest on the hill side
 	var players := ["dreadman", "drumgirl", "afroman", "oldhippie", "shirtless", "hippie", "latino", "bandtee", "dreadgirl", "poly", "raverboy", "hippie", "dreadman", "shirtless", "skater", "drumgirl", "afroman", "latino"]
 	var clips := ["drumA", "drumB", "drumC", "drumA", "drumB"]
-	var said := {
-		0: ["Dread drummer", ["You feel that? Everybody just locked in.", "Grab a drum if there is one open. Nobody owns the beat."]],
-		2: ["Djembe player", ["Been coming every Sunday since it was six of us and a dog.", "Stay on the one. When you get lost, listen for the big drum."]],
-		3: ["Older drummer", ["They sent fifty cops in riot gear last April. For drums.", "New mayor says he will leave us be. We will see."]],
-	}
 	var stool := Color(0.45, 0.33, 0.22)
 	for i in players.size():
 		var a := TAU * (i + 0.5) / 20.0 - 2.07  # leaves an open seat for you
 		var p := c + Vector2(sin(a), cos(a)) * rng.randf_range(7.9, 8.5)
 		var yaw := atan2(c.x - p.x, c.y - p.y)
-		var L: Array = said.get(i, ["", []])
-		add(players[i], clips[i % clips.size()], p.x, p.y, yaw, L[0], L[1])
+		add(players[i], clips[i % clips.size()], p.x, p.y, yaw)
 		var y := Game.h(p.x, p.y)
 		var f := Vector2(sin(yaw), cos(yaw))
 		drum("djembe" if i % 3 else "conga", p.x + f.x * 0.36, p.y + f.y * 0.36, y)
@@ -105,20 +108,20 @@ func _circle() -> void:
 		var p := c + Vector2(sin(a), cos(a)) * r
 		var yaw := atan2(c.x - p.x, c.y - p.y) + rng.randf_range(-0.35, 0.35)
 		add(crowd[rng.randi() % crowd.size()], sit[i % sit.size()] if seated else stand[rng.randi() % stand.size()], p.x, p.y, yaw)
-	var di := add("dreadgirl", "didge", c.x - 10.2, c.y + 2.0, 1.4, "Didgeridoo player", ["(She taps the long wooden pipe and grins. It is a yes.)"])
+	var di := add("dreadgirl", "didge", c.x - 10.2, c.y + 2.0, 1.4, "Didgeridoo player")
 	var pipe := MB.new()
 	pipe.tube("wood", Vector3(0, 0.70, 0.17), Vector3(0, 0.05, 1.45), 0.024, 0.052, Color(0.45, 0.27, 0.14), 10)
 	pipe.tube("cloth", Vector3(0, 0.40, 0.76), Vector3(0, 0.34, 0.88), 0.041, 0.043, Color(0.75, 0.30, 0.15), 10, false)
 	pipe.node(di, Vector3.ZERO, false, 90.0)
 	add("mom", "bench", c.x + 17.5, c.y - 9, -2.0)
 	drums.b("wood", Game.at(c.x + 17.5, c.y - 9, 0.2), Vector3(0.6, 0.42, 0.5), stool, -2.0)
-	add("oldhippie", "talk", c.x - 13, c.y - 7, 1.1, "\"It's church\" regular", ["People ask why I skip church. I tell them I am standing in it.", "Mount Gust over there? Best place to hear the whole circle at once."])
-	add("dealer", "stand2", c.x - 19, c.y + 11, 1.9, "Guy in the beanie", ["You looking? ...Not right now, man. Bike cops just rolled through.", "Come find me later. Five bucks. You will know when."])
+	add("oldhippie", "talk", c.x - 13, c.y - 7, 1.1, "\"It's church\" regular")
+	add("dealer", "stand2", c.x - 19, c.y + 11, 1.9, "Guy in the beanie")
 	_vendor(c + Vector2(-15.5, 1.5))
 
 
 func _vendor(p: Vector2) -> void:
-	add("tiered", "sitcross", p.x - 1.1, p.y, 1.57, "Craft seller", ["Hemp necklaces, three bucks. Tie-dyes are fifteen, I did them in my bathtub.", "The bead ones glow under a black light. Just saying."])
+	add("tiered", "sitcross", p.x - 1.1, p.y, 1.57, "Craft seller")
 	var o := Game.at(p.x + 0.5, p.y, 0.02)
 	drums.b("cloth", o, Vector3(1.6, 0.03, 2.4), Color(0.45, 0.16, 0.38))
 	for i in 40: drums.b("gloss", o + Vector3(rng.randf_range(-0.7, 0.7), 0.03, rng.randf_range(-1.1, 1.1)), Vector3(0.10, 0.02, 0.02), Color.from_hsv(rng.randf(), 0.7, 0.8), rng.randf() * TAU)
@@ -142,7 +145,7 @@ func _lawns() -> void:
 		_blanket(s, cols[i % 4])
 		add(pairs[i][0], ["sitback", "sitcross", "sitground"][i % 3], s.x - 0.5, s.y + 0.1, 0.5)
 		add(pairs[i][1], ["lie", "sitcross", "sitback"][i % 3], s.x + 0.6, s.y - 0.1, -0.3 if i % 3 else 0.6)
-	var g := add("bandtee", "guitar", 52, 78, 0.8, "Guitar player", ["I only know four songs. Three of them are the same song.", "Drums are over by the hill. Follow your feet."])
+	var g := add("bandtee", "guitar", 52, 78, 0.8, "Guitar player")
 	var gb := MB.new()
 	gb.lathe("gloss", Transform3D(Basis(Vector3.RIGHT, PI / 2), Vector3(0, 0, 0)), [[0.0, -0.05], [0.19, -0.05], [0.19, 0.05], [0.0, 0.05]], Color(0.72, 0.45, 0.20), 16)
 	gb.lathe("gloss", Transform3D(Basis(Vector3.RIGHT, PI / 2), Vector3(0.22, 0, 0)), [[0.0, -0.045], [0.14, -0.045], [0.14, 0.045], [0.0, 0.045]], Color(0.72, 0.45, 0.20), 16)
@@ -152,7 +155,7 @@ func _lawns() -> void:
 	var hc := Vector2(24, 112)
 	for i in 4:
 		var a := TAU * i / 4.0 + 0.3
-		var n := add(["skater", "bandtee", "raverboy", "shirtless"][i], "hacky", hc.x + sin(a) * 1.5, hc.y + cos(a) * 1.5, a + PI, "Hacky sack kid" if i == 0 else "", ["No sorry. That is the rule. You drop it, you do not say sorry."] if i == 0 else [])
+		var n := add(["skater", "bandtee", "raverboy", "shirtless"][i], "hacky", hc.x + sin(a) * 1.5, hc.y + cos(a) * 1.5, a + PI)
 		n.p.anim.advance(i * Game.BEAT)
 	var hs := preload("res://scripts/people/hacky.gd").new()
 	hs.center = Game.at(hc.x, hc.y)
@@ -166,7 +169,7 @@ func _lawns() -> void:
 	add_child(fr)
 	# birthday party near the pavilions
 	for q in [["poly", "talk", 48, -298, 0.6], ["abuela", "bench", 53.2, -300.4, 0.2], ["latino", "stand2", 59.2, -303.5, 2.6], ["kid2", "flowB", 56, -296, 0], ["girl", "flowC", 57.5, -294.5, 3], ["boy", "clap", 54.5, -294, 2], ["mom", "talk2", 49.5, -296.5, -2.4], ["gramps", "stand", 62.5, -299, -1.2]]:
-		add(q[0], q[1], q[2], q[3], q[4], "Birthday uncle" if q[0] == "poly" else "", ["Eat something! There is way too much food.", "She is seven today. She has asked about the ferris wheel nine times."] if q[0] == "poly" else [])
+		add(q[0], q[1], q[2], q[3], q[4])
 	for i in 9:
 		var o := Game.at(52 + sin(i) * 1.2, -300 + cos(i * 2.0) * 0.8, 2.0 + 0.1 * (i % 3))
 		drums.lathe("gloss", Transform3D(Basis(), o), [[0.0, -0.17], [0.10, -0.10], [0.14, 0.02], [0.10, 0.13], [0.0, 0.17]], Color.from_hsv(i * 0.13, 0.75, 0.9), 10)
@@ -230,14 +233,6 @@ func _wander() -> Array[Vector3]:
 
 func _walkers() -> void:
 	var folk := ["dad", "mom", "college", "skater", "gramps", "abuela", "raver", "tiered", "latino", "poly", "girl", "boy", "dealer", "halter", "bandtee", "jogger", "hippie", "drumgirl"]
-	var chat := {
-		"dad": ["Sunday stroll. The kids get one ride. One.", "We come after sacrament meeting. The shoes were a mistake."],
-		"gramps": ["This used to be a zoo, you know. Before they moved it up the canyon.", "Cottonwoods were already old when I was a boy."],
-		"skater": ["Is the fountain still broken? Weak.", "You been to the circle yet? It goes till dark."],
-		"abuela": ["Such a beautiful day. Not too hot under the trees."],
-		"mom": ["Have you seen a boy in a striped shirt? No, of course. There are six of them."],
-		"college": ["I am supposed to be studying. This is sociology, right?"],
-	}
 	for i: int in [22, 40, 54][Game.quality]:
 		var w: String = folk[i % folk.size()]
 		var r := _wander()
@@ -245,10 +240,10 @@ func _walkers() -> void:
 		var st := rng.randi() % (r.size() - 1)
 		var rr: Array[Vector3] = []
 		rr.assign(r.slice(st) + r.slice(0, st))
-		var n := add(w, "walk", rr[0].x, rr[0].z, 0, {"dad": "Dad in a white shirt", "gramps": "Old-timer", "skater": "Skater", "abuela": "Grandmother", "mom": "Mom", "college": "College student"}.get(w, ""), chat.get(w, []))
+		var n := add(w, "walk", rr[0].x, rr[0].z, 0)
 		n.rate = rng.randf_range(0.82, 1.05)
 		n.walk(rr, ["walk", "stroll", "walk"][i % 3])
-		if i % 4 == 0 and chat.get(w, []).is_empty(): # someone beside them
+		if i % 4 == 0: # someone beside them
 			var m := add(folk[(i + 7) % folk.size()], "walk", rr[0].x + 0.8, rr[0].z, 0)
 			var r2: Array[Vector3] = []
 			for q in rr: r2.append(q + Vector3(0.75, 0, 0.35))
@@ -273,7 +268,7 @@ func _benches() -> void:
 		if rng.randf() > [0.16, 0.26, 0.32][Game.quality]: continue
 		var xf: Transform3D = s[i]
 		var o := xf * Vector3(rng.randf_range(-0.45, 0.45), 0, 0.02)
-		add(who[i % who.size()], "bench", o.x, o.z, xf.basis.get_euler().y, "", [], xf.origin.y - Game.h(o.x, o.z))
+		add(who[i % who.size()], "bench", o.x, o.z, xf.basis.get_euler().y, "", xf.origin.y - Game.h(o.x, o.z))
 
 
 func bike_mesh() -> Mesh:
@@ -320,16 +315,38 @@ func _bike_cops() -> void:
 	var c := Vector2(Game.data.pit[0], Game.data.pit[1])
 	for i in 2:
 		var p := c + Vector2(23.5 + i * 1.6, -10 + i * 1.8)
-		add("cop", ["stand2", "stand"][i], p.x, p.y, atan2(c.x - p.x, c.y - p.y), "Bike cop" if i == 0 else "", ["Afternoon. Enjoy the music. Keep it legal.", "Six of us on bikes today. Quiet one, so far."] if i == 0 else [])
+		add("cop", ["stand2", "stand"][i], p.x, p.y, atan2(c.x - p.x, c.y - p.y))
 		var mi := MeshInstance3D.new()
 		mi.mesh = m
 		mi.transform = Transform3D(Basis(Vector3.UP, 0.7 + i) * Basis(Vector3.BACK, 0.12), Game.at(p.x + 1.0, p.y - 0.8))
 		add_child(mi)
 
 
+## Once everyone is in place: names and conversations for all of them.
+func give_voices() -> void:
+	Talk.load_all()
+	for n in npcs:
+		Talk.give(n)
+		var ride := n.riding()
+		Game.add_interact(n, Vector3(0, 1.0, 0), (6.5 if n.get_parent() is PaddleBoat else 4.5) if ride else (3.6 if n.route.size() > 1 else 2.6), n.label, n.talk)
+
+
+## Now and then somebody you pass says hello first.
+func _bark(d: float) -> void:
+	_bark_t -= d
+	if _bark_t > 0.0 or Game.talk.npc or not Game.player.active or Game.player.is_mounted(): return
+	for n in npcs:
+		if n.met or n.riding() or n.global_position.distance_to(Game.player.global_position) > 3.2: continue
+		if n.greeting.begins_with("("): continue
+		Game.say(n.greeting, n.look.capitalize() if n.look.length() < 5 else n.look[0].to_upper() + n.look.substr(1), 3.0)
+		_bark_t = rng.randf_range(18.0, 34.0)
+		return
+
+
 func _process(d: float) -> void:
 	_frame += 1
 	var cam := get_viewport().get_camera_3d()
 	if cam == null: return
+	if Game.player and Game.talk: _bark(d)
 	var c := cam.global_position
 	for i in npcs.size(): npcs[i].tick(d, c, _frame + i)

@@ -80,7 +80,7 @@ func build(crowd: Node) -> void:
 	poles.node(deck)
 	hs.free()
 	seat_off = Transform3D(Basis(), Vector3(0, 0.20, -0.12))
-	crowd.add("vendor", "stand2", position.x + 8.6, position.z + 4.6, 1.2, "Carousel operator", ["Herschell built these animals in the thirties. Some are wood, some are metal. Knock and see.", "Pick a pony. The outside ones go faster."])
+	crowd.add("vendor", "stand2", position.x + 8.6, position.z + 4.6, 1.2, "Carousel operator")
 	music = Game.loop_at("carousel", self, Vector3(0, 3, 0), -5, 4.0, 60)
 	finish_setup("Ride the carousel")
 

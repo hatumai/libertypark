@@ -3,6 +3,7 @@ extends Node
 
 signal message(text: String, who: String, secs: float)
 signal money_changed
+signal found(what: String)
 
 const START_CASH := 20.0
 ## Drum circle tempo. The recorded loop and every drumming animation use this.
@@ -33,6 +34,8 @@ var cash := START_CASH
 var bag := {"popcorn": 0, "snowcone": 0, "tickets": 0}
 var interactables: Array[Dictionary] = []
 var player: Node3D
+var talk: Node                    # the conversation screen
+var finds: Array[String] = []     # little things people have given you
 var player_look := "bandtee"
 var lake: PackedVector2Array
 var islands: Array[PackedVector2Array] = []

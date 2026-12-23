@@ -1,0 +1,338 @@
+# Question|Answer. "//" starts a second beat. {tags}: give popcorn N, pay N Thing, find Thing, dance, clap.
+# Lines starting with > are greetings for that group.
+@kid
+>Hi. My shoes light up.
+>Guess how old I am.
+>Are you a grown-up?
+>I'm not supposed to talk to strangers but you look okay.
+>Watch this. Did you watch?
+>I'm IT. Don't tell anyone.
+How old are you?|Six and three quarters. //In October I'll be seven and nothing.
+What did you eat today?|A snow cone, a hot dog, and a leaf. //The leaf was a dare.
+Have you been on the ferris wheel?|Three times. //At the top I spit, but only one time and it missed.
+What's your favorite ride?|The black horse. His name is Midnight. //I named him, so it's official.
+What are you looking for?|A roly-poly. They live under rocks. //I found four but one was a rock.
+Who are you here with?|My mom. She's the one yelling my name.
+Did you see the squirrels?|They're red and they're super mad. //One yelled at me for an hour. Well, a minute.
+What do you want to be?|A marine biologist. //Or a garbage truck.
+Do you like the drums?|They make my tummy buzz!
+Can you do a cartwheel?|Yes. //...I don't want to right now.
+What's in your pocket?|Two bottle caps, a string, and a secret. {find Lucky bottle cap}//You can have a bottle cap.
+Did you lose a tooth?|It fell out in a corn dog. The tooth fairy gave me fifty cents anyway.
+What's school like?|It's SUMMER. //You're not allowed to say that word.
+Why is the fountain empty?|Somebody drank it. //My brother says it's broken but he's only eight.
+Do you like ducks?|The green-head ones are boys. The brown ones do all the work. That's what my grandma says.
+Know any jokes?|Why did the duck cross the pond? //To get to the other quack. I made that up.
+Another joke?|Knock knock. //You're supposed to say who's there. Never mind, I forgot it.
+What's your best trick?|I can burp the alphabet to G.
+Do you have a pet?|A hamster named Pizza. //He escaped, so now he's a wild hamster.
+Can I have a high five?|Up high! Down low! //Too slow! {clap}
+Is it your birthday?|No, but it's somebody's birthday over there and they have a pinata. I'm waiting to be invited.
+Are you having fun?|This is the best day of my whole life. //Yesterday was too.
+What's the scariest thing here?|The geese. They have teeth on their TONGUE.
+What are you drawing in the dirt?|A map. This is the park, this is Mom, and this is lava.
+Are you thirsty?|I had red pop and now I can't stop moving!
+What do you collect?|Stickers and scabs.
+Did you ride the paddleboats?|My feet don't reach. Dad does the feet and I do the driving. //We crashed.
+Do you know that dog?|No, but he knows me. We're best friends since lunch.
+Where's your other shoe?|It's in the tree. We don't talk about it.
+Who taught you to dance?|Nobody. It just comes out.
+Do you believe in monsters?|There's one in the pond. My cousin saw its back. //It might've been a boat.
+What's the best snow cone?|Blue. It's not even a flavor. It's just blue.
+Are you tired?|NO. //I'm just lying down for a second.
+What do you do on Sundays?|Church, then nap, then park if we were reverent. //I was mostly reverent.
+Are you lost?|No, my mom is.
+Do you have a best friend?|Tyler. No, Kaylee. No, that squirrel.
+Can you whistle?|Fffff. Fffff. //Almost.
+What's that on your face?|Is it chocolate or mud? //I can't remember either.
+Is the merry-go-round old?|It's a hundred years old and nobody has ever fallen off except my uncle.
+What's the loudest you can yell?|My mom said I already used it up today.
+Want some popcorn?|I have some! You can have the ones I didn't lick. {give popcorn 3}
+Seen the peacock?|You can't see him but he goes AAAAH. AAAAH. //That's peacock for hello.
+Do you play video games?|My cousin has one but I only get to hold the controller that isn't plugged in.
+@parent
+>Oh, hi. Sorry, I'm counting heads. Three, four... okay.
+>Hey there. Do you have any napkins? No? Nobody does.
+>Afternoon! Don't mind the stroller.
+>Hi. If a small person runs by, grab a sleeve.
+>Hey. Is that sunscreen on my nose or mustard?
+How's your Sunday?|Loud. But the good loud. //Ask me again at bedtime.
+How many kids have you got?|Four. Five today, we picked up a cousin somewhere.
+Do you come here a lot?|Since before they could walk. My own dad pushed me on those same swings.
+What's in the cooler?|Fruit punch, string cheese, and one soda with my name on it. //They will never find out about the soda.
+Are the rides expensive?|Two dollars a kid a ride. You do the math, I already cried about it.
+Any plans for the twenty-fourth?|The parade finishes right here in the park. We're putting blankets on the curb the night before like everybody else.
+Excited for the Olympics?|Two years out and I already can't get anywhere because of the freeway. //But yes. Secretly, yes.
+How's the drive in?|The freeway's a mess till they finish rebuilding it. We took State the whole way.
+What do the kids think of the drums?|My youngest calls it the thunder party. She wants to go every week now.
+Do the drum circle folks bother you?|Honestly, they're nicer to my kids than half the soccer parents.
+Did you come from church?|Straight from. I've got a tie in my pocket and a toddler with one sock.
+Any parenting advice?|Always know which one is quiet. That's the one you worry about.
+What's for dinner?|Funeral potatoes. Don't worry, nobody died, we just like them.
+Got any sunscreen?|Do I! Forty-five, the thick kind. Here, you're getting pink. {find Dab of sunscreen}
+You look tired.|I was up at five because someone wanted to know if fish sleep.
+What do you do for work?|I fix copiers. On Sundays I fix sandwiches.
+What's the best thing here?|Free grass. As much as they want. Our yard is the size of a towel.
+Did you grow up here?|Two blocks over. When the wind was right you could hear the lions back when the zoo was here. That's what my mother says, anyway.
+Do you ever get a minute alone?|I once drove around the block four times just to finish a song.
+What are they fighting about?|Who gets to hold the balloon. There is no balloon.
+How was the tornado last year?|Last August, right downtown! We were in the basement with a flashlight and a hamster. //You don't expect that here.
+Do your kids like the aviary?|They like the gift shop. The birds are on the way to the gift shop.
+Are you going on a boat?|I did. My knees have filed a complaint.
+Is it always this busy?|On a nice Sunday, sure. Come on a Tuesday morning and it's just you and the ducks.
+What did you do before kids?|Slept. Read books with chapters. //I wouldn't trade it. Ask me tomorrow, though.
+Do they get along?|They will. My brother broke my arm and now he's my best friend.
+Can I help you carry that?|You're sweet. No, if I put anything down I'll never get it all back up.
+Did you bring a camera?|Twenty-four pictures and I've already used nineteen on ducks.
+Want a granola bar?|Take one, please. They've each had half of one and refused the rest. {find Granola bar}
+What music do you like?|Whatever's stuck in the tape deck. Going on three years now.
+Do you let them have sugar?|On Sundays there are no laws.
+What's your secret?|Baby wipes. For everything. I washed the car with them once.
+@elder
+>Well, hello there. Sit if you like.
+>Afternoon. You're young enough to walk fast. Don't.
+>Good day to you. Isn't this light something?
+>Ah, company. Good.
+>Hello, dear. Mind the sun.
+Have you lived here long?|Seventy-one years in the same six blocks. I went to Ogden once.
+What was the park like before?|There was a zoo right here. An elephant, if you can believe it. They moved up to the canyon in the thirties.
+What are you reading?|The paper. I start with the obituaries, and if I'm not in them, I make coffee.
+How did you meet your spouse?|Right by that pond. I offered a boat ride and couldn't steer. Forty-nine years.
+What's your secret to a long life?|A nap, a peach, and never arguing with anyone holding a rake.
+What do you think of the drumming?|First I hated it. Then I noticed I was tapping my foot. I'm still annoyed about it.
+Were these trees always this big?|They were big when I was small. Cottonwoods don't care about you. That's restful.
+Do you come every day?|Every day it isn't snowing, and some days it is.
+What did you do for work?|Railroad. Thirty-four years. I still wake up when the freight goes by late.
+Any grandkids?|Eleven. I keep the list in my wallet. The names now, my heavens. Nobody's called Ruth.
+What's the best season here?|October. Everything goes yellow and the children go back where they belong.
+Do you play chess?|Badly, and I cheat. Come by Wednesday.
+Who built that old house?|The Chase family. Adobe, made by hand, and a mill besides. This was a farm once, all of it.
+What did you pay for lunch?|I brought it. A sandwich costs four dollars now! For bread!
+What do you remember best?|My father lifting me onto the carousel horse. I can still feel the paint.
+Are your feet sore?|They've been sore since Eisenhower.
+Ever been in trouble?|I once borrowed a rowboat from this very pond at midnight. //I returned it. Eventually.
+What do you make of young people?|Same as ever. Loud, hungry, and beautiful. Only the pants got bigger.
+Would you like some popcorn?|My teeth say no. Take mine, I bought it out of habit. {give popcorn 4}
+What do you miss?|Streetcars. You could ride out to the lake and float like a cork. They've just built a new train downtown and everybody acts like they invented it.
+How's the garden?|Tomatoes are coming. Here, I carry one in case I meet somebody nice. {find Garden tomato}
+Do you still dance?|In the kitchen, when the radio behaves.
+What did you do in the war?|Peeled potatoes in Alaska. Very few medals for it.
+Are you waiting for someone?|I was. Then I decided I was just sitting. It's much nicer.
+What's your favorite bird here?|The magpie. Handsome, rude, never apologizes.
+Got any advice?|Buy the comfortable shoes first. Skip the years of the other ones.
+Do you feed the squirrels?|Of course not. //One almond. Two. Don't look at me like that.
+Did you see the parade as a child?|Every twenty-fourth of July. My sister rode a float dressed as a beehive. We have the photograph. She'd kill me.
+What do you cook best?|Whatever takes all day. The house should know it's Sunday.
+Do you like the summer heat?|It's a dry heat. So is an oven, but I've gotten used to it.
+Who taught you patience?|Four sons and one bathroom.
+What are you thinking about?|That I've sat on this bench under nine mayors, and it's still the best office in the city.
+What was here in the depression?|Men sleeping on the grass, and my mother bringing soup. We never said it was charity. We said we'd made too much.
+Can I sit with you a moment?|I'd be insulted if you didn't.
+@hippie
+>Hey, friend. Good light today, huh?
+>Welcome, welcome. You're right on time. Everybody is.
+>Peace. You look like you walked here. That's the way to do it.
+>Hey hey. Hug? No pressure.
+>Mm. Hi. I was listening to that tree.
+How long have you been coming?|Since it was a dozen people and one coffee can. //The coffee can was the best drummer.
+What does the circle mean to you?|One day a week nobody asks me what I do.
+Where do you live?|A house on Ninth with six people, two dogs, and a mystery cat.
+What's that smell?|Sage. It's just the sage. //...Mostly the sage.
+What happened last April?|Somebody got arrested, people got loud, and then there were fifty cops dressed like robots walking through the drums. //We came back the next Sunday. That was the whole answer.
+What do you think of the new mayor?|He said out loud that riot gear was too much. I nearly fell off my blanket.
+Did you make that shirt?|Rubber bands, a bucket, and patience. The bathtub hasn't forgiven me.
+Do you eat meat?|Not since eighty-six. I still dream about bacon. I let the dream go by.
+What are you reading?|A book about mushrooms. The legal chapters.
+Ever been to a big festival?|I followed a bus for two summers. I never did find out where it was going.
+What do you do for money?|I bake bread at four in the morning. Flour is the most honest thing I know.
+What's in the jar?|Sun tea. Been brewing on the hood of the car. Mint's from my window. {find Cup of sun tea}
+Got a spare bead?|Hold out your hand. This one's been to Oregon and back. {find Wooden bead}
+What's your sign?|Everybody jokes about it, and then everybody tells me theirs.
+Do the police hassle you?|They ride by, we wave, they wave. Bicycles make everybody more polite.
+Are you going to dance?|I am dancing. I'm just doing it very slowly.
+What do you want for the world?|Longer lunches. I think it'd fix most of it.
+What did you do before this?|Accounting. Six years. I'm not kidding. I still do everyone's taxes.
+Is it a religion?|No collection plate, no parking lot, and everyone's off key. So, close.
+Do you have kids?|One, grown. She sells insurance in Provo. We love each other very much and don't discuss it.
+Who starts the drumming?|Whoever gets bored first.
+What's the best rhythm?|The one your feet pick before you do.
+How do you stay so calm?|I'm not. I just got good at breathing while it happens.
+Where are your shoes?|I left them somewhere in June.
+Is that a real dreadlock?|Four years. There's a bead in there I haven't seen since ninety-eight.
+What's your dog's name?|Biscuit, but he answers to anyone holding one.
+Any wisdom?|Drink water. Call your mom. Everything else is decoration.
+What are you protesting?|Today? Nothing. Day off.
+Can I have a flower?|Dandelion okay? They're free and nobody mows them on Sunday. {find Dandelion}
+What did you think of Y2K?|We filled the bathtub and bought beans. Now I have so many beans.
+Ever see something strange here?|A guy played one note on a conch for an hour once. People wept. //Then he sneezed and left.
+What's a good way to spend a day?|This. You've nailed it.
+Do you miss the sixties?|I was nine. I miss being nine.
+Do you grow anything?|Basil. Everyone always asks me that with the same face. It's basil.
+What's the moon doing tonight?|Full. There's an eclipse too, but it's on the other side of the world. I'm trying to be happy for them.
+Do you ever get rained out?|We get rained on. That's different.
+Can we dance?|Friend, I thought you'd never ask. {dance}
+What song is that?|It doesn't have one. It'll be gone in a minute. That's what's good about it.
+@raver
+>Hiiii. Is it still Saturday?
+>Hey! I love your whole deal.
+>Whoa, hey. Sorry, my ears are still ringing.
+>Hi! Do you need a bracelet? You look like you need a bracelet.
+>Heyyy. I've been awake a super long time.
+Where were you last night?|A warehouse out west of the tracks. You had to call a number to get another number.
+Did you sleep?|I closed my eyes on the bus. That counts.
+What's with the beads?|Kandi! You trade them with people you like. Here. It says SMILE but I ran out of L's. {find Kandi bracelet}
+Are those pants comfortable?|Thirty-two inch cuffs. I can't see my own feet. I haven't in a year.
+What music do you like?|Trance. The kind where nothing happens for nine minutes and then EVERYTHING happens.
+Why come to a drum circle?|It's the same thing. It's just a DJ with twenty people in him.
+Do your parents know?|They think I'm in the youth choir. I mean, I was. I sang at it.
+What's PLUR?|Peace, love, unity, respect. I know how it sounds. But then you're in the middle of it, and it isn't dumb at all.
+Do you ever wear normal clothes?|I work at a bank. I have, like, a blazer.
+Got any gum?|I have SO much gum. {find Stick of gum}
+How do you find the parties?|Flyers at the record shop on Broadway. The prettier the flyer, the worse the sound.
+Can you do that glowstick thing?|In daylight it's just a person waving at nothing. I'll do it anyway.
+What's your favorite color?|All of them, but like, at the same time.
+What do you do on Mondays?|Be extremely quiet.
+Is it hard to dance in that?|You kind of let the pants go first and then follow them.
+Who's your hero?|The lady who brings orange slices. She comes to every party. No one knows her name.
+Do you drink water?|SO much water. My friend pages me to check.
+Best party ever?|Out on the salt flats. The sun came up and the ground was white and the sky was white, and I cried about a kick drum.
+Are you okay?|I'm perfect. I'm just looking at the leaves. They're really doing it today.
+What are you going to do next?|A snow cone. Then a nap in the shade. Then I'll page the universe.
+Want to trade something?|My lucky sticker for your good vibes. Deal? Deal. {find Holographic sticker}
+How old is that backpack?|Second grade. It's a frog. His name is Gerald and he holds my keys.
+Does everybody have a rave name?|I was Pixel for a year. Then there were four Pixels.
+Do you mix?|I have two turntables and one record. I'm very good at that record.
+Dance with me?|YES. Okay. Follow my hands. No, my other hands. {dance}
+What do people get wrong about ravers?|They think it's about being wild. Mostly it's about carrying your friend's shoes.
+Do you like the park?|It's got a chill-out room the size of a park.
+@young
+>Hey. What's up.
+>Hey, do I know you from somewhere? East High?
+>What's going on?
+>Hey, man. Nice day.
+>Hi! Are you with the drum people?
+>'Sup. Just hanging out.
+What do you do around here?|Work at the video store. Be kind, rewind. I say that forty times a day and I mean it.
+Go to school?|The U, in the fall. I haven't picked anything. My dad picked something. We'll see.
+What are you listening to?|A burned disc my roommate made. Track six is just him coughing.
+Seen any good movies?|I've seen every movie. I work nights at the dollar theater. Ask me about the floor.
+What's there to do at night?|Cruise State, get a scone, cruise State. Then you've done it.
+Where should I eat?|Anywhere with fry sauce. If they don't have fry sauce, you've left the state.
+What's fry sauce?|Ketchup and mayo. That's it. That's the secret. Don't tell anyone from Idaho.
+Got any plans for summer?|Save up for a car that goes in reverse.
+What do you drive?|An eighty-four wagon. It's three colors and one of them is tape.
+Do you snowboard?|All winter. I wash dishes up the canyon for the pass. My hands are eighty years old.
+Are you on the internet?|When my sister's off the phone. It took me an hour to download one song and it was the wrong song.
+Do you have a band?|Three of us, no drummer. That's why I'm here. I'm scouting.
+What's your band called?|This week, Lawn Darts. Last week we were Beige Alert.
+Are you from here?|Born at the hospital up the hill. I've been leaving any day now for six years.
+What's the best thing about Salt Lake?|You can be at the top of a mountain or in the middle of nowhere in thirty minutes. Pick.
+What's the worst thing?|February. You can't see the mountains or the end of the street. Just soup.
+Do you have a cell phone?|My boss does. It's the size of a shoe. He yells into it like a shoe, too.
+What's on your pager?|My mom. My mom. My mom. A guy named Rick, wrong number. My mom.
+Are you two together?|We're... we came in the same car. Let's say that.
+Where'd you get that?|The thrift store on State. A dollar a pound. This outfit is like a dollar ten.
+What's your job?|I make smoothies. I've seen things done to a banana.
+Do you skate here?|The fountain's perfect because it's dry. Until the guy in the cart comes. There's always a guy in the cart.
+How's the Olympics thing going?|They're building stuff everywhere. I applied to be the mascot. I didn't hear back.
+Are you religious?|My whole family is. I'm sort of... at the park.
+What do your parents think of this place?|Mom thinks it's all drugs. Then she came once and learned to play a shaker. She's got her own shaker now.
+Did you see the police thing last year?|I was up in that tree. For, like, two hours. Nobody ever looks up.
+Can I borrow a quarter?|Sure. Pay it forward or whatever. {pay -0.25 A quarter}
+What are you scared of?|Turning into the guy who tells you what gas used to cost. It was a dollar five, by the way.
+What's your favorite spot?|Top of the hill by the drums. You can hear all of it and nobody asks you to dance.
+Do you know how to fix a Discman?|Hit it. Not hard. Like you're disappointed in it.
+Any good hikes?|Go up Millcreek on an odd day and the dogs can run loose. Or an even day. Ask a dog.
+What did you do for New Year's?|Stood on a roof waiting for the lights to go out. They didn't. We were kind of bummed.
+What's in the backpack?|A towel, half a burrito, and a library book from ninety-six.
+Want half a burrito?|It's still kind of warm. That might be the backpack. {find Half a burrito}
+Is there anything to do on Sundays?|Here. Everything else closes. That's kind of why here's so good.
+What do you think of the drums?|It sounds like a dryer full of shoes, and then ten minutes later it doesn't.
+Do you smoke?|Quitting. This gum's my new personality.
+What's your sister like?|Taller than me and meaner than me and I'd take a bus for her.
+Were you at the lake?|Once. You float, you smell like an egg, you shower twice. Everybody should do it one time.
+Do you know anyone here?|I know their dogs.
+What are you good at?|Parallel parking. No one ever sees it.
+Ever ride the ferris wheel?|I asked somebody out at the top. She said she'd think about it. That's a really long ride down.
+What did she say?|Who? Oh, ferris wheel girl? She's right over there. She said yes, after a snow cone.
+Did the Jazz break your heart?|Every single May. I've already forgiven them. See you in May.
+What's the plan tonight?|Somebody's got a porch and somebody's got a couch, and we're going to put the couch on the porch.
+What's a good prank?|Put a sign on a normal bench that says Bench. People stop and read it.
+Tell me something true.|I'm really happy today and I don't know why, and I'm trying not to look right at it.
+Want to hang out?|I'm hanging out right now. You're in it.
+Know any constellations?|The big spoon, the little spoon, and the one that's a plane.
+Teach me something.|If you hold your hand under the sun, every finger is about fifteen minutes till sunset. So we've got loads.
+What'd you want to be as a kid?|A stuntman. Then I fell off a porch and got some perspective.
+Do you like your job?|I like the discount.
+What's your best story?|I got locked in the mall overnight. It's not like the movies. I sat in a massage chair and got scared of the mannequins.
+@latino
+>Hey, what's up! You hungry?
+>Hola, hola. Good day for it, no?
+>Hey, how you doing?
+Is that your family over there?|That one, and that one, and everyone past the second cooler.
+What's cooking?|Carne asada. My uncle won't let anyone else touch the grill. He was born holding those tongs.
+Where's your family from?|My grandparents came up from Zacatecas for the railroad. So we've been here longer than most of the traffic.
+What do you do for work?|Drywall. Half those Olympic buildings, that's my mud on the walls. Two years from now, everybody on TV, looking at my walls.
+Do you play music?|Accordion, a little. My dad plays it for real. I play it so he'll laugh.
+What team do you follow?|The national team, always. My blood pressure too.
+Where can I get good food?|West side, any of it. Or the taco cart on State. If there's no line, it's closed.
+Do you like the drum circle?|My cousin brought his conga last week. They didn't want to let him go home.
+Do you work Sundays?|Never. My mother would find out. She finds out about everything.
+What are you drinking?|Tamarindo. My aunt makes it. Take a cup, she'll be offended. {find Cup of tamarindo}
+Best day of your life?|My daughter being born. Second best, honestly, a Sunday like this one.
+What do you want to do next?|Open a shop with my brother. Lowriders and oil changes. We've got the name and no money.
+@poly
+>Hey, hey! Come eat with us.
+>Malo e lelei! That means hello. Now you say it.
+>What's up, uso?
+What does your family do on Sundays?|Church, then food, then more church, then volleyball. Today they gave me the second church off.
+Where's your family from?|Tonga. Big community here. People move for the church, or for cousins, and I have a lot of cousins.
+Do you play football?|Offensive line, West High. I'm not mad at anybody. I just like standing where I want to stand.
+Can you sing?|Everybody in my family sings. If you can't, you sing quieter. I sing quieter.
+What's that shirt?|My auntie sews them. She makes one size, and you grow into it.
+What's the food today?|Lu, pork, chop suey, and a potato salad nobody will admit to making.
+Can I have a plate?|You're not leaving without one. That's not a joke, she's watching. {find Heaping plate of food}
+Do you miss home?|I was born here, so I miss a place I've been twice. It's funny how that works.
+What do you think of the drummers?|They hit hard. My grandpa says they'd be all right if they'd sit up straight.
+What's volleyball like with your cousins?|Violent. The aunties are worse.
+What do you do for work?|I load planes. Everybody's bag weighs forty-nine point nine pounds.
+Any advice?|Greet the oldest person first. It works everywhere, and there's always more food after.
+@jogger
+>Hey. Hold on. Whoo. Okay. Hi.
+>Hi! Walk with me, I can't stop or I'll never start.
+>Oh good, an excuse to stop.
+How far do you run?|Around the outside is about a mile and a half. I do it three times and tell people five miles.
+What are you training for?|The marathon on the twenty-fourth. It's at dawn. Whose idea was that? Mine, apparently.
+How do you run in this heat?|Slowly, and past the sprinklers.
+Any tips for a beginner?|Slower than you think. If you can't say a whole sentence, you're racing.
+What do you listen to?|My own breathing and some really bad radio.
+Do you always run here?|It's the shade. Forty years of trees beats any gym.
+Do the drums help?|I hit the hill side right when they get going and I swear I drop ten seconds.
+Do the geese bother you?|There's one at the south end. We have a history.
+How's the altitude?|Forty-three hundred feet. My sister came from Texas and had to sit down after the parking lot.
+What do you eat before a run?|Toast. After a run, everything that isn't nailed down.
+Want to race?|To that tree? You won. I let you. No I didn't.
+Why do you run?|Because at the end of it, for about ten minutes, nothing's wrong.
+Do people stop you a lot?|Just you. It's nice, actually. My knees say thanks.
+What's your best time?|Three fifty-two for a marathon in ninety-four. I had hair and no job.
+Got any water?|Here, take the spare. I carry it like a security blanket. {find Bottle of water}
+What's hardest?|The first sock.
+Do you stretch?|I think about it a lot.
+@cop
+>Afternoon.
+>Hi there. Everything all right?
+>Hey. Enjoying the park?
+How's it going today?|Quiet. One lost kid, found. One lost dog, not lost, just friendly.
+How many of you are here?|Six, on a normal Sunday. In pairs. Mostly we give directions to the bathroom.
+Do you like the bike?|Better than a car. People say hello to a bicycle.
+What do you think of the drums?|My wife bought me a hand drum for a joke. I practice in the garage. That stays between us.
+Were you here last April?|I was off that day. I've heard about it from both sides, and I don't think anyone went home proud.
+Do you write a lot of tickets?|I'd rather talk to somebody for five minutes. Less paper.
+Where's the lost and found?|Try the office on the west side. They've got nine hats and one crutch.
+Is it safe here at night?|Park closes at eleven. Before that, stick to the lit paths and use your head.
+What's the worst call you ever got here?|A goose in the women's room. It took three of us.
+Do your legs get tired?|I've got calves like cantaloupes. That's the whole retirement plan.
+Can I ride your bike?|Nope. But you can ring the bell. {clap}
+Any advice?|Wear sunscreen and don't buy anything from a guy who won't look at you.
+Did you grow up around here?|Rose Park. I learned to swim in that pool over there. Got thrown out of it, too.
+What do you do after your shift?|Sit on a couch that doesn't have pedals.

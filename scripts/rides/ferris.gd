@@ -71,7 +71,7 @@ func build(crowd: Node) -> void:
 			for k in 2: crowd.put(s, riders[i][k], "bench", Transform3D(Basis(Vector3.UP, PI / 2), Vector3(0.0, -1.72, -0.30 + 0.60 * k)))
 		else: free_seats.append(i)
 	seat_off = Transform3D(Basis(Vector3.UP, PI / 2), Vector3(0.0, -1.72, 0.22))
-	crowd.add("college", "stand2", position.x - 2.4, position.z - 2.9 + 1.2, 2.2, "Ride operator", ["Two bucks. Four times around, five if I am not paying attention.", "Drums all day long. I hear them in my sleep.", "From the top you can see clear to Olympus."])
+	crowd.add("college", "stand2", position.x - 2.4, position.z - 2.9 + 1.2, 2.2, "Ride operator")
 	Game.loop_at("motor", self, Vector3(0, 1, 0), -16, 2.0, 25)
 	finish_setup("Ride the ferris wheel")
 

@@ -17,6 +17,7 @@ var world: Node
 var _theme: Theme
 var _look_label: Label
 var _first: Button
+var _pockets: Label
 signal look_changed(who: String)
 
 
@@ -120,7 +121,10 @@ func _main() -> void:
 			_look_label.custom_minimum_size.x = 170
 			_look_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			_btn(h, ">", func(): _pick(1)).tooltip_text = "Next look"
-		else: _btn(v, "Back to the park", func(): start.emit())
+		else:
+			_pockets = _label(v, "", 17, "barlow-400")
+			_pockets.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			_btn(v, "Back to the park", func(): start.emit())
 		var q: Button
 		q = _btn(v, "", func():
 			Game.quality = (Game.quality + 1) % 3
@@ -212,6 +216,7 @@ func _back() -> void:
 
 func show_page(id: String) -> void:
 	visible = true
+	if id == "pause": _pockets.text = "In your pockets: " + (", ".join(Game.finds) if Game.finds.size() else "lint. Talk to people.")
 	for k in pages: pages[k].visible = k == id
 	for b in pages[id].find_children("*", "Button", true, false):
 		if b.text != "<":

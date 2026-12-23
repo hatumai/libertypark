@@ -89,3 +89,16 @@ func s_probe():
 		if a.size.length() < 30 and Vector2(a.get_center().x, a.get_center().z).distance_to(b.p) < 5: print(n.get_path(), a.get_center(), a.size)
 	for i in Game.lake.size():
 		if Game.lake[i].distance_to(b.p) < 8: print(i, Game.lake[i])
+func s_talk():
+	var all: Array = m.get_node("Crowd").npcs
+	for q in [["oldhippie","\"It's church\" regular"],["tiered","Craft seller"]]:
+		var n = all.filter(func(x): return x.title == q[1])[0]
+		var p: Vector3 = n.global_position + n.global_basis.z * 1.9
+		await go(p.x, p.z, Vector2(n.global_position.x, n.global_position.z))
+		if q[0] == "tiered": pl.pitch = -.35
+		Game.talk.open(n); Game.talk.pick(0) if q[0] == "tiered" else null; Game.talk._t = 99
+		await shot("talk_" + q[0], 4); Game.talk.close()
+	var n2 = all.filter(func(x): return x.who == "halter" and x.route.size() > 1)[0]
+	var p2: Vector3 = n2.global_position + n2.global_basis.z * 2.0
+	await go(p2.x, p2.z, Vector2(n2.global_position.x, n2.global_position.z))
+	Game.talk.open(n2); Game.talk.pick(4); Game.talk._t = 99; pl.cam.h_offset=0; await shot("talk_dance", 5)

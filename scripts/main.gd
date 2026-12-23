@@ -21,7 +21,7 @@ func _ready() -> void:
 	_build()
 	_loading.queue_free()
 	for a in OS.get_cmdline_user_args():
-		if a in ["--shots", "--play", "--stills"]:
+		if a in ["--shots", "--play", "--stills", "--count"]:
 			add_child(load("res://tools_dev/%s.gd" % a.substr(2)).new())
 
 
@@ -53,6 +53,8 @@ func _build() -> void:
 	hud = _add("ui/hud", "Hud")
 	hud.bongos = bongos
 	hud.discman = disc
+	_add("ui/talk_ui", "Talk")
+	crowd.give_voices()
 	# start on the promenade north of the rides, drums already audible to the east
 	player.global_position = Game.at(9, 90, 0.1)
 	player.yaw = PI + 0.98

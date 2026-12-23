@@ -1,0 +1,312 @@
+@drummer
+>(Nods at you without missing a beat.)
+>Hey! Talk loud, I'm mid-groove.
+>Hey. Sit, sit. Mind the drum.
+How do I join in?|Listen for one minute. Then play less than you want to. There's an open pair of bongos right over there.
+What rhythm is this?|Started as a fanga about an hour ago. Now it's its own animal.
+Do your hands hurt?|First month, yes. Now they only hurt when I stop.
+What kind of drum is that?|Goatskin over one piece of wood. You tune it by swearing at the ropes.
+How do you all stay together?|Somebody plays the simple thing and never, ever gets clever. That person's holding up the whole sky.
+What's the hardest part?|Knowing when to quit. Nobody tells you. It's like a yawn, it goes around.
+Do you take requests?|Ha! Request something, and we'll play whatever this is.
+How long will you go tonight?|Till dark. Till the hands go. Till somebody's ride leaves.
+Did you make that drum?|From a stump and a kit. It took one winter, and I've got the scar.
+Do you ever practice?|This is practice. For next Sunday.
+What are you thinking about when you play?|Lunch, honestly. And then nothing. The nothing's the good part.
+Is there a leader?|There's a big drum. That's as close as we get.
+Does it ever sound bad?|Every week around three o'clock. Then somebody laughs and it comes right.
+What's the secret?|Play for the dancers. If their feet stop, it's your fault.
+Can I hit it once?|Flat hand, middle of the skin, and get off it like it's hot. Yes! Hear that? {clap}
+Who taught you?|A guy named Oz who only came for one summer. I never knew his real name. I play him every week.
+Do your neighbors complain?|That's the reason there are thirty of us in a park.
+What's a bass, a tone and a slap?|Middle, edge, and edge with an attitude. Everything's made out of those three.
+Do you get tired?|Look at the guy across from you. If he's still going, you're still going. He's doing the same thing to me.
+What was the best circle ever?|A storm came in last June. Everybody stayed. You couldn't tell which was the thunder.
+How did you get started?|I sat down to tie my shoe. That was four years ago.
+Do you play anywhere else?|The steering wheel, the sink, and my brother's back.
+Is that tape on your fingers?|Medical tape. Two bucks. Cheaper than new fingers.
+What do beginners do wrong?|They play loud because they're scared. Play quiet. We can feel you.
+@dancer
+>(Spinning.) Hi! Bye! Hi again!
+>Come on in, the dirt's fine!
+>You're standing. Why are you standing?
+Can I dance too?|Nobody's ever asked. You just do. Come on! {dance}
+How do you know the steps?|There aren't any. If you make a mistake, do it twice.
+Aren't you hot?|Boiling. It's wonderful.
+Doesn't the dirt hurt your feet?|A thousand people have stomped it soft. It's better than carpet.
+Do you do this every week?|Every week it isn't snowing. One week it was.
+Do you ever get shy?|Every single time, for about eight seconds.
+What do you do the rest of the week?|I sit at a desk so still that the lights turn off.
+What does it feel like?|Like when you laugh so hard that you forget what was funny.
+Who are you dancing with?|Everybody. Him, though, I've never seen before in my life.
+Show me a move.|This one's called Stirring the Lake. {dance}
+Do you want some water?|You're an angel. Take this, I made it out of grass. {find Braided grass ring}
+What's your favorite part?|When the drums drop out and there's just feet.
+@watcher
+>Hey. Good spot, right?
+>Hi. I just came to look. That was two hours ago.
+>Hey there. First time?
+>Shh. Wait for it... okay. Hi.
+How long has this been going on today?|Since two or so. The good part's starting now, when the light comes in low.
+Is it always this big?|This is about normal. When there's a festival you can't see the dirt.
+Do you know any of them?|I know that guy's name is either Rain or Wayne.
+Why aren't you dancing?|I'm dancing on the inside. My knees voted.
+What happened with the cops last year?|April. Riot shields and everything, for a drum circle. My mom saw me on the news.
+Is it safe?|The worst thing that's ever happened to me here was a sunburn.
+Who's in charge here?|Nobody. I kept looking for them my first month.
+Do they mind if I sit down?|Nobody minds anything. Just don't step over a drum. That's the only rule I know.
+What brings you here?|I had a bad week. I don't have it right now, though.
+Is it really church for some people?|Ask the gray-haired fellow near the trees. He'll give you the short version. It's not short.
+Which drummer's the best?|The one you don't notice. Watch the big drum. See? She hasn't changed it once.
+Did you hear that?|When they all landed on it together? My arms went up in goosebumps. Look.
+Do people get hurt in there?|Somebody got a hula hoop in the teeth in May. She laughed the hardest.
+Should I tip them?|With what, applause? Clap. They like it. {clap}
+What's up on the hill?|People call it Mount Gust. Kids roll down it, and then you find out what they had for lunch.
+Are you here alone?|I came alone. I don't think I am now.
+What's the best time to come?|Now. Late sun, long shadows, and everybody has stopped trying.
+Do you play anything?|The radio.
+Where do they all go in winter?|Somebody's basement. It smells like wet goat.
+Is that guy okay?|The one hugging the tree? He's great. He's better than us.
+What do you think it's all about?|It's free and nobody checks if you're good at it. Name one other thing like that.
+Can I share your spot?|Scoot in. You can see the feet from here.
+What are you eating?|Trail mix, minus the good parts. I'm sorry. Here. {find Handful of trail mix}
+Would you bring your mother?|I did. She's in there. The one with the scarf, going the wrong way.
+How do they know when to stop?|They don't. Listen, it'll fall apart, somebody will hoot, and it'll start again.
+@bench
+>Hello. Seat's free, mostly.
+>Hey. Just resting the feet.
+>Hi. Don't mind me.
+How long have you been sitting here?|What day is it?
+What are you looking at?|That man's trying to fold a stroller. It's the best show in town.
+Is this your regular bench?|Tuesdays and Sundays. A fellow named Walt has it Thursdays. We've never met. He leaves the sports page.
+Are you waiting for somebody?|They said five minutes, about forty minutes ago.
+What's the news?|Hot tomorrow, hot Tuesday, and somebody in Magna grew a really large squash.
+Is the shade always this good?|You have to move over about once an hour. That's all the exercise I get.
+Seen anything good today?|A wedding couple in the full getup eating corn dogs. Not a drop on them.
+Do you talk to everybody?|Everybody who stops. That's fewer than you'd think.
+Do you mind the noise?|From here the drums and the merry-go-round line up about every ten minutes. I'm waiting for the next one.
+What have you got there?|Yesterday's crossword. What's six letters for a slow walk? //Stroll! Well, look at you.
+Do the squirrels come close?|The little red one, that's Napoleon. He thinks this is his tree and that I'm renting.
+Would you like company?|Company, yes. Conversation, optional.
+Are you all right?|Better than all right. My shoes are untied and I don't care.
+What do you think about out here?|If I'd have been any good at the trumpet.
+Which way is the pond?|South, follow the kids holding bread. Pretend you don't see the sign about bread.
+What time is it?|Look how gold it is. Must be after five.
+Can you watch my things?|You don't have any things. But all right, I'm watching them.
+What did you have for lunch?|Egg salad. I've been apologizing to this bench ever since.
+Ever fall asleep out here?|I woke up in May with a pigeon on my hat. We were both embarrassed.
+What's the best people watching?|Right here at the fork. Everybody stops, and points two different ways. That's marriage.
+@picnic
+>Hey! Pull up some blanket.
+>Hi. Careful, there's potato salad somewhere.
+>Hello! We brought way too much.
+What did you bring?|Fried chicken, grapes, and a cake that rode in the back with the dog. We don't talk about the cake.
+Is this a special occasion?|It's Sunday and nobody's working. That's a holiday.
+Are the ants bad?|They have a system. We give them the corner with the chips.
+Can I have a grape?|Take a bunch. {find Bunch of grapes}
+What are you two talking about?|Whether that cloud's a boot or Italy.
+How do you know each other?|We had the same bad roommate. He's gone, and we kept each other.
+Did you nap?|One of us did. The other one built a small tower of crackers on them.
+How long are you staying?|Till the shade gets to the cooler. Then we move the cooler.
+What's the game?|We guess what people do for a living. You're... a lighthouse. No, hold on.
+Anything left in the cooler?|Ice, a lemon, and one root beer. It's yours, I like your face. {find Root beer}
+Did you hear the drums?|You can feel them in the ground when you lie down. Try it.
+What's the best blanket food?|Anything you can drop and still eat. So, crackers. So, not soup. We learned that.
+Is it a date?|Shh. We're both waiting for the other one to say so.
+What do you see up there?|Leaves. And way behind the leaves, one airplane, being very quiet about it.
+@walker
+>Hi there.
+>Hey, how's it going?
+>Afternoon! Lovely, isn't it?
+>Hello. Are we going the right way?
+Where are you headed?|Around. If we get back to where we started, we did it right.
+Do you know where the rides are?|West side of the big walk. Follow the organ music.
+What's that music?|The merry-go-round and the drums at the same time. It almost works.
+Have you seen the pond?|Just came from there. A man was losing an argument with a goose.
+How far is it all the way around?|Mile and a half, about. Farther with an ice cream.
+Is the fountain on?|Dry as toast. Supposed to look like the seven canyons. Today it looks like seven puddles that gave up.
+What's that big old house?|The Chase place. They've got scaffolding all over it. Folk art inside, when it's open.
+Do you walk here a lot?|Every Sunday. We solve all of our problems by the second lap.
+What do you like about it?|Everybody's here. You don't see everybody anywhere else.
+Did you see the gate?|The big stone one at the top? I always feel like I should bow.
+Is the snow cone stand open?|Open, and there's a line. Get the tiger's blood. Don't wear white.
+What's with the scaffolding?|They're fixing up the old house. Slowly. The way an old house likes it.
+Are those mountains always there?|Ha! In January you'd wonder. Today, look at them. Like you could lean on them.
+Have you ever been in the aviary?|Once. An emu looked at me as if I owed it money.
+Did you bring a map?|You can't get lost. If you hit a street, turn around.
+Do you know what time it closes?|Eleven, I think. We've never once made it past nine.
+Can you take my picture?|I'd love to, but you haven't got a camera out. I'll remember you instead. Okay, got it.
+What's the prettiest spot?|Right down the middle here, when the cottonwoods close over the top. It's like a cathedral with squirrels.
+Any chance of rain?|There's always one cloud over the lake that thinks it's going to do something.
+Seen any celebrities?|I saw the weatherman once. He was wearing shorts. I haven't believed him since.
+What's in your bag?|Bread. For no reason. Certainly not for any ducks.
+Nice shoes.|Thanks! They hurt terribly.
+What's the last good thing you saw?|A little girl gave her balloon to a kid who'd lost his. Then she cried about it. Then he gave it back.
+Do you live close?|Close enough to walk, far enough to complain.
+Do you want to walk with us?|Sure. We're slow and we stop for every dog.
+How are you today?|You know, nobody waits for the answer to that. I'm good. I'm really good.
+@ferris
+>Hey over there! Hi!
+>Whoo! Hello!
+Is this your first time up?|Third! I don't like heights at all. I like the going around part.
+What can you see?|The whole dirt patch full of dancers. They look like popcorn.
+Are you scared?|I'm FINE. Don't rock it. Don't you rock it!
+Can you see the mountains?|All of them. You could name them, if I knew their names.
+How many carriages does this thing have?|Eight. I counted while we were stuck at the top.
+Did you get stuck?|Only for a minute. The guy was eating his sandwich.
+What's it smell like up there?|Popcorn and leaves.
+Would you do it again?|I've got two more dollars and no plans.
+What do you think of when you're at the top?|I think, don't drop your shoe. Then I drop my shoe.
+Can you hear the drums from up there?|Better than on the ground! It comes up through the seat.
+@carousel
+>Giddyup! Hi!
+>Hello from horse land!
+What's your horse's name?|Thunder. Hers is Regular Thunder.
+Is it fast?|It's faster on the outside. That's science.
+Did you pick that one yourself?|I ran for it. I passed a grown man.
+How many times have you been on?|All the times.
+Is it wood or metal?|Knock on the neck. Mine goes bonk. So, wood?
+Are you too old for this?|There's no such thing, and there isn't a sign, I checked.
+What's that song?|It's the one that's in your head till Thursday.
+Would you race me?|I'm already winning.
+Who's ahead?|Everybody is behind somebody. My dad said that, and then he had to sit down.
+Do you want to trade horses?|Not for a million dollars. //Maybe for a snow cone.
+@swings
+>AAAAH! Hi!
+>Hello! Goodbye! Hello!
+How is it?|I left my stomach by the popcorn!
+Are you dizzy?|Only when it stops!
+Is it safe?|The chains sing a little! I think that's good!
+Can you steer?|Nope! That's the best part!
+What do you see?|Tree, tree, you, tree, tree, you!
+Would you go again?|I haven't gotten off since four!
+Did you lose anything?|One flip-flop! If it hits you, it's a size nine!
+How do you talk while you're doing that?|Loudly!
+@boat
+>Ahoy!
+>Hey! Coming through! Sorry! No brakes!
+>Hi! Isn't this great? My legs are on fire!
+Who's steering?|We both are. That's the problem.
+How's the water?|Green. Very green. I dropped my hand in and it came back cooler and a bit suspicious.
+Are your legs tired?|I can't feel them, so no.
+Where are you going?|To the island. Then away from the island, on account of the geese.
+Want to race?|To the dock and back! Loser buys snow cones!
+How long have you been out here?|We paid for half an hour. So, an hour and ten.
+Is it deep?|Deep enough to lose a pair of sunglasses. Guess how I know.
+Did you name your boat?|The Slow Regret. She's a fine vessel.
+Do you know each other well?|We did. Now we know each other in a boat.
+Are there fish?|A boy says there's a carp as big as him. He was a pretty small boy.
+Any trouble with the ducks?|They follow us. We don't have any bread. We can't make them understand it.
+Which way's the dock?|North end, by the teal shack. Aim early. Really, really early.
+What do you love about this?|You're in the middle of a city, and you can hear drops coming off the pedals.
+Ever fall in?|Not yet today.
+@hacky
+>Hey, you in? Get in here.
+>Up! Up! Sorry. Hey.
+What's the record?|Forty-one kicks. In April. There were witnesses.
+Can I play?|Always. No hands and no saying sorry. {clap}
+Why can't you say sorry?|It's bad luck. And it takes too long.
+What's a hack?|When everybody touches it once. We've had two today. I almost cried.
+Where'd you learn?|Behind the cafeteria. I can't do algebra, but I can do this.
+What's in the bag?|Rice, I think. It got wet once and it sort of cooked.
+Any tricks?|I can stall it on the back of my neck. Then I can't move. That's the whole trick.
+Do you play for money?|We played for a burrito once. It changed people.
+@frisbee
+>Heads up! Oh, hey.
+>Hi! Don't stand right there. Okay, there's good.
+Whose dog is that?|No idea. He joined about an hour ago. He's better than both of us.
+What's the trick to it?|All wrist. And don't look at the pond, or that's where it goes.
+How far can you throw?|To that tree, if nobody's watching.
+Have you lost many?|There's four up in the cottonwoods. In fall it rains discs.
+Can I have a throw?|Next one's yours. Snap it flat. {clap}
+@party
+>Hey, come in, come in! Have you eaten?
+>Welcome! We don't know you, but have some cake.
+Whose birthday is it?|Marisol's. She's seven. She's told every single person here, and one duck.
+What's in the pinata?|Candy, and some socks. Her aunt's very practical.
+Can I have some cake?|Take a corner. The corner's the best part. {find Slice of birthday cake}
+How many people are here?|Forty invited. So, sixty.
+Who brought the balloons?|Her uncle. He blew up every one himself and then had to lie down.
+What did she wish for?|She won't say. She keeps looking at the ferris wheel, though.
+Is there music?|My cousin has the speakers. He's been looking for the extension cord since noon.
+Are your families related?|Neighbors for twenty years. After a while, no one checks.
+Do you need help with anything?|Stand there and block the wind for the candles. Perfect. You're family now.
+Who won the pinata?|Grandma. One swing. Nobody saw it coming.
+@standworker
+>What'll it be?
+>Hi, hon. Hot day.
+How long have you worked here?|Eighteen, nineteen summers. I've sold cones to kids, and then to their kids.
+What have you seen?|Two weddings, one birth, almost, and a man on stilts who couldn't get down till dark.
+What's the best flavor?|Tiger's blood outsells everything. Nobody can tell you what it is. I've stopped wondering.
+Who buys the most popcorn?|People who say they aren't feeding it to the squirrels.
+Do the drummers come over?|They pay in quarters, and they always say thank you. I've got no complaints.
+Do you ever go on the rides?|I've been here since the last wheel. I know every bolt. So, no.
+@ferrisop
+>Two bucks a ride. Watch your step.
+>Hey. Next one's coming around.
+Do you like your job?|It goes around. I sit still. It's not a bad arrangement.
+What's the strangest thing left behind?|A set of teeth. He came back for them on the Tuesday.
+How high does it go?|High enough to see the mountains, low enough that I can hear you scream.
+Do people propose up there?|Two so far. One yes. And one real quiet ride down.
+Do you hear drums in your sleep?|Every Sunday night. I wake up and my foot's going.
+Do you ever ride it?|First thing in the morning, when nobody's here. Once around. That's my coffee.
+@carouselop
+>Pick a pony, any pony.
+>Hello there! Outside ones go faster.
+How old is the carousel?|These animals were built in the thirties. They came to this park in eighty-four, and they've been running ever since.
+Are they wood or metal?|Some of each. Knock on a leg and listen.
+Who paints them?|Winters, two of us. That gray's got eleven coats on him. He's mostly paint.
+Which one's your favorite?|Third row, the one with the chipped ear. Nobody picks him, so I pat him at closing.
+Do you ever change the music?|There's one roll. I've learned to hear the wind instead.
+What do adults say when they get on?|They say it's for the kids. Then they pick the biggest horse.
+@dockkid
+>Boats are four bucks for a half hour.
+>Hey. They all steer the same. Badly.
+Has anyone ever sunk one?|Not sunk. Leaned. We don't use that one now.
+What's the worst part of the job?|Rescuing people who stopped pedaling to see what would happen.
+How deep is the pond?|To here on me. I know because of last Tuesday.
+Which boat's the fastest?|The red one, but that's just because people believe in it.
+Do the geese bite?|Not if you respect them. I bow. I'm completely serious.
+What are you saving up for?|A drum kit. My mom's hoping I get tired first.
+@crafts
+>Everything's handmade. Even the mistakes.
+>Hi! Touch whatever you like.
+Can I buy a necklace?|Three dollars. Hemp, with a little glass bead. {pay 3 Hemp necklace}
+How much is a tie-dye?|Fifteen, and it'll outlive you. Wash it alone the first time. Please. {pay 15 Tie-dye shirt}
+Anything for a dollar?|Bead bracelet. I made it while we were talking. {pay 1 Bead bracelet}
+How long do these take?|A necklace is one phone call long. The big ones are a whole breakup.
+Where do you get the beads?|Yard sales. That blue one was somebody's grandmother's lamp.
+Do you have a permit?|I have a blanket, and when they ride past I have a picnic.
+@didge
+>(Smiles around the end of the pipe.)
+>Mmmm. Hi.
+How do you breathe?|In through the nose while you push with your cheeks. It took me a year. My roommate moved out.
+What's it made from?|Eucalyptus, hollowed out by termites. All I did was thank them.
+Can you make it talk?|Listen. That's a dog. That's a truck. And that one's my landlord.
+Why do you play over here?|If I sit close it eats the bongos. From here it just holds everybody up.
+Can I try it?|Loose lips, like a horse. No, looser. There! That was... a noise. {clap}
+@guitar
+>Hey. Any requests? I know four songs.
+>Oh, hey. I was just between songs. For about ten minutes.
+What was that last one?|That was the first one, but slower.
+Do you write your own?|I've got nineteen beginnings.
+Why not play at the circle?|I tried. A guitar at a drum circle is like a whisper at a fire drill.
+Is it hard to learn?|Three chords in a weekend. The fourth one takes your whole life.
+Play me something?|This is for you. It's called Sunday. It doesn't have an end yet. {dance}
+@church
+>Good afternoon. Welcome to the service.
+>Shh. Listen to that. All right. Hello.
+Why do you call it church?|People come in heavy and go home light. I don't know what else you'd call that.
+Did you ever go to a regular one?|Thirty years. I still love the singing. I just needed more sky.
+Do people argue with you about it?|My brother does, every Christmas. Then last month he came and held my sweater for two hours.
+What do you pray for?|I don't ask for anything. I just say thank you in four-four time.
+Is there a sermon?|That little boy dancing over there with one shoe on. That's today's.
+Were you here the day of the riot gear?|I was sitting right here. I stayed sitting. A young officer asked if I was all right, and I said, are you? He didn't know, either.
+@dealer
+>'Sup. Just enjoying the music.
+>Hey. You're not with the bike guys, right?
+Are you looking for something?|You looking? Not right now, man. The bike cops just rolled through. //Come find me some other Sunday.
+Why do you keep looking around?|Bird watching.
+Do you come here a lot?|I'm here when I'm here. If I'm not here, I wasn't.
+Is it always this hot?|You ask a lot of regular questions. It's making me nervous.
+What do you do for work?|Customer service.

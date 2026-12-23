@@ -13,6 +13,8 @@ var _msg := ""
 var _who := ""
 var _msg_t := 0.0
 var _money_t := 6.0
+var _found := ""
+var _found_t := 0.0
 var _spin := 0.0
 var _rec := 0.0
 var _flash := 0.0
@@ -44,6 +46,9 @@ func _ready() -> void:
 		_msg = t
 		_who = w
 		_msg_t = s)
+	Game.found.connect(func(x):
+		_found = x
+		_found_t = 3.5)
 	Game.money_changed.connect(func(): _money_t = 6.0)
 
 
@@ -75,6 +80,7 @@ func _photo() -> void:
 func _process(d: float) -> void:
 	_msg_t -= d
 	_money_t -= d
+	_found_t -= d
 	_rec += d
 	_flash = maxf(0.0, _flash - d * 3.0)
 	if Discman.is_on(): _spin += d * 9.0
@@ -95,6 +101,7 @@ func _panel(r: Rect2, col: Color, rad := 10) -> void:
 
 func _draw_all() -> void:
 	var S := c.size
+	if Game.talk == null: return
 	var pl: Node = Game.player
 	if _flash > 0.0: c.draw_rect(Rect2(Vector2.ZERO, S), Color(1, 1, 1, _flash * 0.7))
 	if pl == null or not pl.active: return
@@ -110,7 +117,16 @@ func _draw_all() -> void:
 		_text(body, Vector2(x + 9, y + 1), "E", 21, INK, HORIZONTAL_ALIGNMENT_LEFT, -1, false)
 		_text(body, Vector2(x + 40, y + 1), prompt, 21, CREAM)
 	elif not pl.seat and not pl.third: c.draw_circle(S / 2, 2.0, Color(CREAM, 0.55))
-	if _msg_t > 0.0:
+	if pl.seat and not pl.near_talk.is_empty() and not Game.talk.npc:
+		var t: String = pl.label_of(pl.near_talk)
+		var tw := body.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x
+		var tx := S.x / 2 - (tw + 40) / 2
+		_panel(Rect2(tx, S.y * 0.64 - 21, 29, 29), CREAM, 6)
+		_text(body, Vector2(tx + 9, S.y * 0.64 + 1), "T", 21, INK, HORIZONTAL_ALIGNMENT_LEFT, -1, false)
+		_text(body, Vector2(tx + 40, S.y * 0.64 + 1), t, 21, CREAM)
+	if _found_t > 0.0:
+		_text(disp, Vector2(0, 74), "You got: " + _found, 27, Color(1.0, 0.82, 0.32, clampf(_found_t, 0, 1)), HORIZONTAL_ALIGNMENT_CENTER, S.x)
+	if _msg_t > 0.0 and _msg != "" and not Game.talk.npc:
 		var a := clampf(_msg_t * 2.0, 0, 1)
 		var w := minf(640.0, S.x - 80)
 		var h := body.get_multiline_string_size(_msg, HORIZONTAL_ALIGNMENT_CENTER, w, 23).y
@@ -121,6 +137,7 @@ func _draw_all() -> void:
 	var bag := ""
 	if Game.bag.popcorn > 0: bag += "Popcorn %d" % Game.bag.popcorn
 	if Game.bag.snowcone > 0: bag += ("   " if bag else "") + "Snow cone %d" % Game.bag.snowcone
+	if Game.finds.size() > 0: bag += ("   " if bag else "") + "Pocket finds %d" % Game.finds.size()
 	if _money_t > 0.0 or bag != "":
 		var x := 26.0
 		if _money_t > 0.0: _text(disp, Vector2(x, S.y - 30), "$%.2f" % Game.cash, 30, Color(CREAM, clampf(_money_t, 0, 1)))

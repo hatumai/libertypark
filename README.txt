@@ -14,6 +14,7 @@ If it runs slowly, set Graphics to Low on the first screen.
 TO DO IN THE PARK
 Drum circle: east of the start, at the foot of the hill. An open pair of bongos is waiting.
 Rides: ferris wheel, carousel, chain swings, west of the promenade.
+People: press E to talk to anyone, T while you are on a ride or boat.
 Stand: popcorn (toss it with F for squirrels and ducks) and snow cones.
 Pond: paddleboats at the dock.
 Discman: Q. Camcorder: C. Third person: V. Jog too long and the CD skips.
