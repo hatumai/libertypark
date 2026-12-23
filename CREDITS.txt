@@ -1,0 +1,29 @@
+LIBERTY PARK
+
+A small game about one summer Sunday. The park is modelled on the real one in Salt Lake City. The people in it are invented; any resemblance to real people is accidental. This game is not affiliated with Salt Lake City, Tracy Aviary, or any ride or product maker.
+
+MAP
+Map data from OpenStreetMap, (c) OpenStreetMap contributors, by way of the Overture Maps Foundation. Available under the Open Database License (ODbL), openstreetmap.org/copyright. The adapted map file in this game (assets/data/park.json) is offered under the same license.
+Park terrain: U.S. Geological Survey 3D Elevation Program (public domain).
+Mountain skyline: Terrain Tiles, hosted on AWS, using data courtesy of the U.S. Geological Survey, including SRTM and NED/3DEP.
+
+PEOPLE
+Body shapes, clothes, hair and skins made with MakeHuman and MPFB assets, released under CC0. Thank you to the MakeHuman team and community artists Margaret Toigo, Elvaerwyn, culturalibre, RehmanPolanski, aethelraed, mindfront and wdg.
+Some movement comes from motion capture: The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. BVH conversion by B. Hahne (cgspeed).
+
+TREES
+Grown with ez-tree, (c) 2024 Daniel Greenheck, MIT License. Bark textures from Poly Haven (CC0) and TextureCan (CC0).
+
+FONTS
+Shrikhand, VT323 and Barlow, SIL Open Font License 1.1. License texts are included with the game.
+
+MUSIC, SOUND, RIDES, ANIMALS, BUILDINGS
+Made for this game.
+
+ENGINE
+This game uses Godot Engine, available under the following license:
+Copyright (c) 2014-present Godot Engine contributors. Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.
+
+MIT License (applies to Godot Engine and ez-tree)
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

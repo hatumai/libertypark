@@ -1,0 +1,251 @@
+extends Node
+## Dev only: plays the game by itself. --play [--only=a,b] [--out=prefix]. Works headless (no pictures).
+var out := "/tmp/p_"
+var only := ""
+var m: Node
+var pl: Node
+var fails := 0
+
+func ok(name: String, v: bool, extra := ""):
+	print("  PASS " if v else "  FAIL ", name, " ", extra)
+	if not v: fails += 1
+
+func wait(s: float): await get_tree().create_timer(s).timeout
+
+func snap(n: String):
+	if DisplayServer.get_name() == "headless": return
+	for i in 3: await get_tree().process_frame
+	get_viewport().get_texture().get_image().save_png(out + n + ".png")
+	print("  snap ", n)
+
+func tap(a: String):
+	var e := InputEventAction.new()
+	e.action = a
+	e.pressed = true
+	Input.parse_input_event(e)
+	await get_tree().process_frame
+	e = e.duplicate()
+	e.pressed = false
+	Input.parse_input_event(e)
+	await get_tree().process_frame
+
+func go(x: float, z: float, look: Vector2):
+	pl.global_position = Vector3(x, Game.floor_y(x, z) + 0.1, z)
+	pl.velocity = Vector3.ZERO
+	pl.yaw = atan2(-(look.x - x), -(look.y - z))
+	pl.pitch = -0.05
+	for i in 4: await get_tree().physics_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
+
+func _ready():
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--out="): out = a.substr(6)
+		if a.begins_with("--only="): only = a.substr(7)
+	m = get_parent()
+	pl = m.player
+	for i in 5: await get_tree().process_frame
+	await snap("title")
+	m.menu.start.emit()
+	await wait(0.2)
+	for t in ["walk", "talk", "ferris", "carousel", "swings", "boat", "bongo", "disc", "animals", "misc"]:
+		if only != "" and not t in only.split(","): continue
+		print(t)
+		await call("t_" + t)
+	print("DONE fails=", fails, " fps=", Engine.get_frames_per_second())
+	get_tree().quit()
+
+func t_walk():
+	await snap("start")
+	var a: Vector3 = pl.global_position
+	Input.action_press("forward")
+	await wait(2.0)
+	Input.action_release("forward")
+	var w: float = a.distance_to(pl.global_position)
+	ok("walk", w > 2.5 and w < 5, str(w))
+	await wait(.5)
+	a = pl.global_position
+	Input.action_press("forward"); Input.action_press("jog")
+	await wait(2.0)
+	Input.action_release("forward"); Input.action_release("jog")
+	ok("jog", a.distance_to(pl.global_position) > 6, str(a.distance_to(pl.global_position)))
+	ok("on ground", absf(pl.global_position.y - Game.h(pl.global_position.x, pl.global_position.z)) < 0.2)
+	# try to walk into the pond
+	await go(25, 192, Vector2(90, 260))
+	Input.action_press("forward"); await wait(4.0); Input.action_release("forward")
+	ok("stays out of pond", Game.standable(Vector2(pl.global_position.x, pl.global_position.z)))
+	await go(30, 186, Game.DOCK[1])
+	Input.action_press("forward"); await wait(3.0); Input.action_release("forward")
+	ok("walks on dock", Game.on_dock(Vector2(pl.global_position.x, pl.global_position.z)), str(pl.global_position))
+	ok("dock height", absf(pl.global_position.y - Game.dock_y()) < 0.15, str(pl.global_position.y - Game.dock_y()))
+
+func t_talk():
+	var c := 0
+	for i in Game.interactables:
+		if i.node is NPC:
+			c += 1
+	ok("talkers", c > 12, str(c))
+	var n: NPC = Game.interactables.filter(func(i): return i.node is NPC and i.node.title == "Dread drummer")[0].node
+	var p := n.global_position + n.global_basis.z * -1.6
+	await go(p.x, p.z, Vector2(n.global_position.x, n.global_position.z))
+	ok("prompt", pl.near.size() > 0 and pl.near.node == n, str(pl.label_of(pl.near)) if pl.near else "none")
+	await tap("use")
+	ok("line shown", m.hud._msg_t > 0, m.hud._msg)
+	await snap("talk")
+
+func ride(nm: String, t_max := 60.0):
+	var r: Ride = m.get_node("Rides/" + nm)
+	var c := Vector2(r.global_position.x, r.global_position.z)
+	await go(r.gate.x, r.gate.z, c)
+	ok("prompt", pl.near.size() > 0 and pl.label_of(pl.near).begins_with("Ride"), pl.label_of(pl.near) if pl.near else "none")
+	var cash: float = Game.cash
+	await tap("use")
+	ok("paid", Game.cash < cash)
+	var t := 0.0
+	while not pl.is_mounted() and t < t_max: await wait(.25); t += .25
+	ok("mounted", pl.is_mounted(), "%.1fs" % t)
+	if not pl.is_mounted(): return r
+	await wait(1.5)
+	await snap(nm + "_seat")
+	return r
+
+func off(r: Ride):
+	await tap("use")
+	var t := 0.0
+	while pl.is_mounted() and t < 60: await wait(.25); t += .25
+	ok("off", not pl.is_mounted(), "%.1fs" % t)
+	ok("off spot", pl.global_position.distance_to(r.gate) < 1.0 and Game.standable(Vector2(pl.global_position.x, pl.global_position.z)))
+
+func t_ferris():
+	var r = await ride("Ferris")
+	var top := 0.0
+	var y0: float = pl.global_position.y
+	var shot := false
+	for i in 120:
+		await wait(.25)
+		top = maxf(top, pl.global_position.y - y0)
+		if not shot and pl.global_position.y - y0 > 10.2:
+			shot = true
+			await snap("ferris_top")
+			pl.third = true; await wait(.3); await snap("ferris_third"); pl.third = false
+	ok("went up", top > 10, str(top))
+	await off(r)
+	await go(-44, 140, Vector2(-56, 151)); pl.pitch = 0.2
+	await snap("ferris_out")
+
+func t_carousel():
+	var r = await ride("Carousel")
+	await wait(5)
+	await snap("carousel_ride")
+	pl.third = true; await wait(.3); await snap("carousel_third"); pl.third = false
+	await off(r)
+	await snap("carousel_off")
+
+func t_swings():
+	var r = await ride("Swings")
+	await wait(9)
+	await snap("swing_ride")
+	pl.third = true; await wait(.3); await snap("swing_third"); pl.third = false
+	await off(r)
+	await go(-42, 130, Vector2(-42, 119)); pl.pitch = 0.15
+	await snap("swing_out")
+
+func t_boat():
+	var boats: Array = Game.interactables.filter(func(i): return i.node is PaddleBoat)
+	ok("boats moored", boats.size() >= 3, str(boats.size()))
+	var b: PaddleBoat = boats[0].node
+	var e: Vector2 = Game.DOCK[1]
+	await go(e.x, e.y, Vector2(b.global_position.x, b.global_position.z))
+	var bp := Vector2(b.global_position.x, b.global_position.z)
+	var q: Vector2 = e
+	for k in 20:
+		var s: Vector2 = Game.DOCK[0].lerp(Game.DOCK[1], k / 20.0)
+		if s.distance_to(bp) < q.distance_to(bp): q = s
+	await go(q.x, q.y, bp)
+	ok("prompt", pl.near.size() > 0 and pl.label_of(pl.near).contains("addleboat"), pl.label_of(pl.near) if pl.near else "none")
+	await snap("dock")
+	await tap("use")
+	ok("aboard", pl.is_mounted())
+	var a := b.position
+	Input.action_press("forward")
+	await wait(8)
+	await snap("boat")
+	ok("pedals", a.distance_to(b.position) > 6, str(a.distance_to(b.position)))
+	Input.action_press("left"); await wait(3); Input.action_release("left")
+	pl.third = true; await wait(.4); await snap("boat_third"); pl.third = false
+	var bad := false
+	for i in 80:
+		await wait(.25)
+		if Game.lake_depth(Vector2(b.position.x, b.position.z)) < 0.8: bad = true
+	Input.action_release("forward")
+	ok("stays on water", not bad)
+	ok("at shore", b.leave_label() != "", str(Game.lake_depth(Vector2(b.position.x, b.position.z))))
+	await tap("use")
+	ok("ashore", not pl.is_mounted() and Game.standable(Vector2(pl.global_position.x, pl.global_position.z)))
+
+func t_bongo():
+	var b: Node = m.get_node("Bongos")
+	var p: Vector3 = b.global_transform * Vector3(0, 0, -1.2)
+	await go(p.x, p.z, Vector2(b.global_position.x, b.global_position.z))
+	ok("prompt", pl.near.size() > 0 and pl.label_of(pl.near).contains("bongos"), pl.label_of(pl.near) if pl.near else "none")
+	await snap("circle")
+	await tap("use")
+	ok("sat", b.playing)
+	await wait(1.2)
+	await snap("bongo")
+	var last := -1
+	var end := Time.get_ticks_msec() + 14000
+	while Time.get_ticks_msec() < end:
+		var k := int(Game.beat() * 2.0)
+		if k != last:
+			last = k
+			b.hit(["low", "high", "low", "slap"][k % 4])
+		await get_tree().process_frame
+	print("  groove ", b.groove, " err ", b.last.err)
+	await snap("bongo_play")
+	if DisplayServer.get_name() == "headless": ok("groove builds", b.groove > 0.5, str(b.groove))
+	await tap("use")
+	ok("up", not pl.is_mounted())
+
+func t_disc():
+	await go(3, 84, Vector2(3, 200))
+	await tap("discman"); await wait(1.5)
+	ok("on", Discman.is_on() and m.hud.discman.at() > 0.5, str(m.hud.discman.at()))
+	ok("world ducked", AudioServer.get_bus_volume_db(AudioServer.get_bus_index("World")) < -8)
+	await tap("track")
+	ok("next", m.hud.discman.track == 1)
+	pl.third = true; await wait(.6); await snap("disc_third"); pl.third = false
+	await tap("camcorder"); await snap("camcorder"); await tap("camcorder")
+	await tap("discman"); ok("off", not Discman.is_on())
+
+func t_animals():
+	Game.cash = 20
+	await go(-28.3, 140.0, Vector2(-28.3, 144))
+	ok("popcorn prompt", pl.near.size() > 0 and pl.label_of(pl.near).contains("popcorn"), pl.label_of(pl.near) if pl.near else "none")
+	await snap("stand")
+	await tap("use")
+	ok("bought", Game.bag.popcorn > 5)
+	var w: Node = m.get_node("Wildlife")
+	var s: Dictionary = w.squirrels[0]
+	var sp: Vector3 = s.n.global_position
+	await go(sp.x + 5, sp.z, Vector2(sp.x, sp.z)); pl.pitch = -0.2
+	await tap("toss"); await wait(.8)
+	ok("corn down", w.corn.size() > 0, str(w.corn.size()))
+	var n: int = w.corn.size()
+	await wait(9)
+	ok("eaten", w.corn.size() < n, str(w.corn.size()))
+	await snap("squirrel")
+	pl.global_position = s.n.global_position + Vector3(1.2, .1, 0); await wait(3)
+	var st := {}
+	for q in w.squirrels: st[q.st] = st.get(q.st, 0) + 1
+	print("  squirrels ", st)
+	await snap("squirrel_climb")
+
+func t_misc():
+	await tap("pause"); ok("paused", get_tree().paused)
+	m.menu.start.emit(); await wait(.1); ok("resumed", not get_tree().paused)
+	var bad := []
+	for n in m.get_node("Crowd").npcs:
+		if n.route.size() > 1 and (not is_finite(n.position.x) or Game.surface(n.position.x, n.position.z) == "water"): bad.append(n.who)
+	ok("nobody in the water", bad.is_empty(), str(bad))
+	print("  people ", m.get_node("Crowd").npcs.size())

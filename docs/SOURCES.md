@@ -1,0 +1,30 @@
+# Sources and licenses
+
+Everything here can be used in a game that is sold. Nothing was bought.
+
+| What | Source | License | What it asks of us |
+|---|---|---|---|
+| Engine | Godot 4.8 | MIT | Notice in credits (done) |
+| Bodies, clothes, hair, skins | MakeHuman and MPFB assets | CC0 | Nothing; credited anyway |
+| Some walk, dance, sit and frisbee moves | CMU motion capture database, BVH conversion by B. Hahne | Free for commercial products | Do not resell the raw data; acknowledgement in credits (done) |
+| Drumming, bongo, bike, pedal, hula, hacky sack moves | Made here | Ours | |
+| Trees | ez-tree by Daniel Greenheck | MIT | Notice in credits (done) |
+| Bark | Poly Haven; TextureCan | CC0 | Nothing |
+| Map shapes | OpenStreetMap through Overture Maps | ODbL | Credit (done); `park.json` must stay under ODbL |
+| Terrain | USGS 3DEP | Public domain | Credited |
+| Mountain skyline | Terrain Tiles on AWS (USGS, SRTM) | Open, attribution | Credited |
+| Fonts | Shrikhand, VT323, Barlow | OFL 1.1 | License files ship with the game (done) |
+| Four Discman songs, drums, bongos, all sounds | Made here | Ours | |
+| Rides, boats, horses, animals, buildings, ground textures | Made here | Ours | |
+
+## Check before the Steam release
+- The leaf pictures and two of the bark pictures arrive inside ez-tree. The leaf pictures' original photographer is not stated. Replace them or get confirmation.
+- (Checked 23 Dec 2026: TextureCan terms say CC0, commercial use allowed.)
+- "Tracy Aviary" and "The Chase Mill" are names of real places. The game does not show them on signs.
+
+## Guesses in this version
+- The drum circle's exact spot, and the seat plan of the rides on the plaza.
+- Ride colors, sizes and prices ($2 rides, $4 boats, $1.25 popcorn, $1.50 snow cone).
+- The ferris wheel had eight carriages according to a 2002 report; the rest of its look is invented.
+- The mountains are drawn 1.75 times taller than life so they show above the trees.
+- What people say.

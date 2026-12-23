@@ -1,0 +1,410 @@
+extends Node3D
+## Ground, water, sky, skyline, trees and the grass that follows the player.
+
+const TREE_LOD0 := [24.0, 38.0, 60.0]
+const SHADOW_DIST := [42.0, 95.0, 150.0]
+const LEAF := {
+	"cottonwoodA": ["cottonwood", "willow", Color(1.0, 1.0, 1.0)], "cottonwoodB": ["cottonwood", "willow", Color(0.92, 1.0, 0.95)],
+	"planeA": ["ash", "oak", Color(1.0, 1.0, 0.9)], "planeB": ["oak", "oak", Color(0.95, 0.95, 0.9)], "planeC": ["oak", "willow", Color(1.1, 1.05, 0.9)],
+	"small": ["ash", "oak", Color(0.9, 0.85, 0.7)], "pineA": ["pine", "pine", Color(0.8, 0.9, 0.85)], "pineB": ["pine", "pine", Color(0.85, 0.95, 0.9)], "bush": ["ash", "oak", Color(0.8, 0.9, 0.8)],
+}
+var rect := Vector4()
+var noise: Texture2D
+var sun: DirectionalLight3D
+var env: Environment
+var blades: MultiMeshInstance3D
+var blade_mat: ShaderMaterial
+var tree_xf := []  # [Transform3D, kind] for squirrels to use
+var sun_dir := Vector3.ZERO
+var _trees_lod0: Array[MeshInstance3D] = []
+var _trees_lod1: Array[MeshInstance3D] = []
+
+
+func build() -> void:
+	noise = load("res://assets/tex/noise.png")
+	rect = Vector4(Game.gx0, Game.gz0, (Game.gnx - 1) * Game.gstep, (Game.gnz - 1) * Game.gstep)
+	_sky()
+	_ground()
+	_water()
+	_skyline()
+	_trees()
+	_blades()
+	apply_quality()
+
+
+func _sky() -> void:
+	# A July Sunday a little after five: sun in the west, still warm.
+	var az := deg_to_rad(262.0)
+	var el := deg_to_rad(35.0)
+	sun_dir = Vector3(sin(az) * cos(el), sin(el), -cos(az) * cos(el))
+	sun = DirectionalLight3D.new()
+	add_child(sun)
+	sun.look_at_from_position(sun_dir * 10.0, Vector3.ZERO)
+	sun.light_color = Color(1.0, 0.875, 0.70)
+	sun.light_energy = 2.35
+	sun.light_angular_distance = 0.6
+	sun.shadow_enabled = true
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+	sun.directional_shadow_blend_splits = true
+	sun.shadow_bias = 0.04
+	sun.shadow_normal_bias = 1.2
+	sun.shadow_blur = 1.0
+	env = Environment.new()
+	var sky := Sky.new()
+	var sm := ShaderMaterial.new()
+	sm.shader = load("res://shaders/sky.gdshader")
+	sm.set_shader_parameter("noise_t", noise)
+	sky.sky_material = sm
+	sky.radiance_size = Sky.RADIANCE_SIZE_128
+	env.sky = sky
+	env.background_mode = Environment.BG_SKY
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_energy = 0.95
+	env.tonemap_mode = Environment.TONE_MAPPER_AGX
+	env.tonemap_exposure = 1.18
+	env.fog_enabled = true
+	env.fog_light_color = Color(0.72, 0.74, 0.72)
+	env.fog_light_energy = 0.9
+	env.fog_sun_scatter = 0.22
+	env.fog_density = 0.00075
+	env.fog_sky_affect = 0.0
+	env.fog_aerial_perspective = 0.35
+	env.adjustment_enabled = true
+	env.adjustment_contrast = 1.07
+	env.adjustment_saturation = 1.16
+	env.glow_enabled = true
+	env.glow_intensity = 0.45
+	env.glow_bloom = 0.04
+	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SOFTLIGHT
+	var we := WorldEnvironment.new()
+	we.environment = env
+	add_child(we)
+
+
+func _ground() -> void:
+	var sm := ShaderMaterial.new()
+	sm.shader = load("res://shaders/ground.gdshader")
+	var tex := {"mask_a": "data/mask_a.png", "mask_b": "data/mask_b.png", "grass_t": "tex/grass.jpg", "grass_n": "tex/grass_n.jpg", "asph_t": "tex/asphalt.jpg", "asph_n": "tex/asphalt_n.jpg", "conc_t": "tex/concrete.jpg", "dirt_t": "tex/dirt.jpg", "dirt_n": "tex/dirt_n.jpg", "noise_t": "tex/noise.png"}
+	for k in tex:
+		sm.set_shader_parameter(k, load("res://assets/" + tex[k]))
+	sm.set_shader_parameter("map_rect", rect)
+	sm.set_shader_parameter("shade_from", SHADOW_DIST[Game.quality])
+	var c := 25
+	for cz in range(0, Game.gnz - 1, c):
+		for cx in range(0, Game.gnx - 1, c):
+			_chunk(cx, cz, mini(c, Game.gnx - 1 - cx), mini(c, Game.gnz - 1 - cz), sm)
+	# skirt of city ground out to the mountains
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var ring_in := []
+	for i in Game.gnx: ring_in.append(Vector2i(i, 0))
+	for i in range(1, Game.gnz): ring_in.append(Vector2i(Game.gnx - 1, i))
+	for i in range(Game.gnx - 2, -1, -1): ring_in.append(Vector2i(i, Game.gnz - 1))
+	for i in range(Game.gnz - 2, 0, -1): ring_in.append(Vector2i(0, i))
+	var v := PackedVector3Array()
+	for q in ring_in:
+		var x: float = Game.gx0 + q.x * Game.gstep
+		var z: float = Game.gz0 + q.y * Game.gstep
+		var y: float = Game.heights[q.y * Game.gnx + q.x]
+		v.append(Vector3(x, y, z))
+		var o := Vector2(x, z)
+		var f := o.normalized() * 1500.0
+		v.append(Vector3(f.x, 4.0 + f.x * 0.012, f.y))
+	for i in ring_in.size():
+		var j := (i + 1) % ring_in.size()
+		for k in [i * 2, i * 2 + 1, j * 2 + 1, i * 2, j * 2 + 1, j * 2]:
+			st.set_normal(Vector3.UP)
+			st.add_vertex(v[k])
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.material_override = sm
+	add_child(mi)
+	# physics uses the very same grid
+	var hs := HeightMapShape3D.new()
+	hs.map_width = Game.gnx
+	hs.map_depth = Game.gnz
+	var hm := PackedFloat32Array(Game.heights)
+	for i in hm.size(): hm[i] /= Game.gstep
+	hs.map_data = hm
+	var cs := CollisionShape3D.new()
+	cs.shape = hs
+	cs.scale = Vector3.ONE * Game.gstep
+	var sb := StaticBody3D.new()
+	sb.position = Vector3(rect.x + rect.z * 0.5, 0, rect.y + rect.w * 0.5)
+	sb.add_child(cs)
+	add_child(sb)
+
+
+func _chunk(cx: int, cz: int, nx: int, nz: int, mat: Material) -> void:
+	var v := PackedVector3Array()
+	var n := PackedVector3Array()
+	var ix := PackedInt32Array()
+	var H := Game.heights
+	var W := Game.gnx
+	for z in nz + 1:
+		for x in nx + 1:
+			var gx := cx + x
+			var gz := cz + z
+			v.append(Vector3(Game.gx0 + gx * 2.0, H[gz * W + gx], Game.gz0 + gz * 2.0))
+			var l := H[gz * W + maxi(gx - 1, 0)]
+			var r := H[gz * W + mini(gx + 1, W - 1)]
+			var u := H[maxi(gz - 1, 0) * W + gx]
+			var d := H[mini(gz + 1, Game.gnz - 1) * W + gx]
+			n.append(Vector3(l - r, 4.0, u - d).normalized())
+	for z in nz:
+		for x in nx:
+			var a := z * (nx + 1) + x
+			ix.append_array([a, a + 1, a + nx + 1, a + 1, a + nx + 2, a + nx + 1])
+	var arr := []
+	arr.resize(Mesh.ARRAY_MAX)
+	arr[Mesh.ARRAY_VERTEX] = v
+	arr[Mesh.ARRAY_NORMAL] = n
+	arr[Mesh.ARRAY_INDEX] = ix
+	var tg := PackedFloat32Array()
+	for i in v.size(): tg.append_array([1.0, 0.0, 0.0, -1.0])
+	arr[Mesh.ARRAY_TANGENT] = tg
+	var uv := PackedVector2Array()
+	uv.resize(v.size())
+	arr[Mesh.ARRAY_TEX_UV] = uv
+	var m := ArrayMesh.new()
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	m.surface_set_material(0, mat)
+	var mi := MeshInstance3D.new()
+	mi.mesh = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mi)
+
+
+func _water() -> void:
+	var sm := ShaderMaterial.new()
+	sm.shader = load("res://shaders/water.gdshader")
+	sm.set_shader_parameter("noise_t", noise)
+	sm.set_shader_parameter("mask_a", load("res://assets/data/mask_a.png"))
+	sm.set_shader_parameter("map_rect", rect)
+	for f in Game.data.features:
+		if f.layer != "water" or f.type != "polygon" or f.kind == "swimming_pool": continue
+		var p := Game.pts(f.xz)
+		var y: float = Game.water_level
+		if f.kind != "lake":
+			y = 1e9
+			for q in p: y = minf(y, Game.h(q.x, q.y))
+			y += 0.02
+		var b := MB.new()
+		b.flat("glass", p, 0.0, Color.WHITE)
+		var mi := b.node(self, Vector3(0, y, 0), false, 0.0, false)
+		mi.material_override = sm
+	# In 2000 the pond still had its concrete rim.
+	var rim := MB.new()
+	for poly: PackedVector2Array in [Game.lake] + Game.islands:
+		var out: Array = Geometry2D.offset_polygon(poly, 0.28)
+		var inn: Array = Geometry2D.offset_polygon(poly, -0.28)
+		if out.is_empty() or inn.is_empty(): continue
+		var col := Color(0.62, 0.60, 0.55)
+		var o: PackedVector2Array = out[0]
+		var y0: float = Game.water_level
+		rim.prism("stone", o, y0 - 0.5, y0 + 0.24, col, false)
+		rim.prism("stone", inn[0], y0 - 0.6, y0 + 0.24, col, false)
+		for i in poly.size():
+			var a := poly[i]
+			var c := poly[(i + 1) % poly.size()]
+			var nn := (c - a).orthogonal().normalized() * 0.3
+			rim.quad("stone", Vector3(a.x - nn.x, y0 + 0.24, a.y - nn.y), Vector3(c.x - nn.x, y0 + 0.24, c.y - nn.y), Vector3(c.x + nn.x, y0 + 0.24, c.y + nn.y), Vector3(a.x + nn.x, y0 + 0.24, a.y + nn.y), col)
+	rim.node(self, Vector3.ZERO, false, 0.0, false)
+
+
+func _skyline() -> void:
+	var raw := FileAccess.get_file_as_bytes("res://assets/data/mountains.bin").to_float32_array()
+	var nr := 90
+	var na := 900
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(0)
+	for r in nr:
+		for a in na:
+			var i := (r * na + a) * 3
+			st.add_vertex(Vector3(raw[i], raw[i + 1], raw[i + 2]))
+	for r in nr - 1:
+		for a in na:
+			var b := (a + 1) % na
+			for k in [r * na + a, (r + 1) * na + a, (r + 1) * na + b, r * na + a, (r + 1) * na + b, r * na + b]:
+				st.add_index(k)
+	st.generate_normals()
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	var sm := ShaderMaterial.new()
+	sm.shader = load("res://shaders/mountains.gdshader")
+	sm.set_shader_parameter("noise_t", noise)
+	sm.set_shader_parameter("sun", sun_dir)
+	mi.material_override = sm
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.extra_cull_margin = 1000.0
+	# taller than life, so the Wasatch clears the trees the way you remember it
+	mi.scale = Vector3(1, 1.75, 1)
+	add_child(mi)
+
+
+func _tree_meshes(kind: String) -> Array:
+	var sc: Node = (load("res://assets/trees/%s.glb" % kind) as PackedScene).instantiate()
+	var out := []
+	var info: Array = LEAF[kind]
+	var bark := StandardMaterial3D.new()
+	bark.albedo_texture = load("res://assets/trees/bark_%s_color.jpg" % info[1])
+	bark.normal_enabled = true
+	bark.normal_texture = load("res://assets/trees/bark_%s_normal.jpg" % info[1])
+	bark.roughness = 0.95
+	bark.vertex_color_use_as_albedo = true
+	bark.uv1_scale = Vector3.ONE if kind.begins_with("pine") else Vector3(2.0 if kind.begins_with("cotton") else 1.0, 0.22, 1.0)
+	bark.albedo_color = Color(0.86, 0.80, 0.74)
+	for lod in 2:
+		var src: MeshInstance3D = sc.find_child("LOD%d" % lod, true, false)
+		var m: ArrayMesh = src.mesh.duplicate()
+		var leaf := ShaderMaterial.new()
+		leaf.shader = load("res://shaders/leaf.gdshader")
+		leaf.set_shader_parameter("tex", load("res://assets/trees/leaf_%s.png" % info[0]))
+		leaf.set_shader_parameter("tint", Vector3(info[2].r, info[2].g, info[2].b))
+		leaf.set_shader_parameter("sway", 1.0 if lod == 0 else 0.6)
+		m.surface_set_material(0, bark)
+		m.surface_set_material(1, leaf)
+		out.append(m)
+	sc.free()
+	return out
+
+
+func _trees() -> void:
+	var meshes := {}
+	for k in LEAF: meshes[k] = _tree_meshes(k)
+	var far := {}
+	var body := StaticBody3D.new()
+	add_child(body)
+	for t in Game.data.trees:
+		var kind: String = t[3]
+		var xf := Transform3D(Basis(Vector3.UP, t[4]).scaled(Vector3.ONE * float(t[5])), Vector3(t[0], t[1], t[2]))
+		if t.size() > 6:
+			far.get_or_add(kind, []).append(xf)
+			continue
+		tree_xf.append([xf, kind])
+		for lod in 2:
+			var mi := MeshInstance3D.new()
+			mi.mesh = meshes[kind][lod]
+			mi.transform = xf
+			mi.layers = 1
+			add_child(mi)
+			(_trees_lod0 if lod == 0 else _trees_lod1).append(mi)
+		var cs := CollisionShape3D.new()
+		var cy := CylinderShape3D.new()
+		var big := kind.begins_with("cotton")
+		cy.radius = (0.75 if big else 0.32) * float(t[5])
+		cy.height = 4.0
+		cs.shape = cy
+		cs.position = xf.origin + Vector3(0, 2, 0)
+		body.add_child(cs)
+	for k in far:
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = meshes[k][1]
+		mm.instance_count = far[k].size()
+		for i in far[k].size(): mm.set_instance_transform(i, far[k][i])
+		var mmi := MultiMeshInstance3D.new()
+		mmi.multimesh = mm
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(mmi)
+
+
+func bush_mesh() -> Mesh:
+	return _tree_meshes("bush")[1]
+
+
+func _blades() -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var r := RandomNumberGenerator.new()
+	r.seed = 3
+	for i in 7:
+		var o := Vector3(r.randf_range(-0.11, 0.11), 0, r.randf_range(-0.11, 0.11))
+		var a := r.randf() * TAU
+		var side := Vector3(cos(a), 0, sin(a)) * 0.0045
+		var bend := Vector3(-sin(a), 0, cos(a)) * r.randf_range(0.012, 0.05)
+		var hh := r.randf_range(0.045, 0.095)
+		var mid := o + bend * 0.3 + Vector3(0, hh * 0.6, 0)
+		var top := o + bend + Vector3(0, hh, 0)
+		for q in [[o - side, 0.0], [o + side, 0.0], [mid + side * 0.8, 0.6], [o - side, 0.0], [mid + side * 0.8, 0.6], [mid - side * 0.8, 0.6], [mid - side * 0.8, 0.6], [mid + side * 0.8, 0.6], [top, 1.0]]:
+			st.set_uv(Vector2(0, q[1]))
+			st.set_normal(Vector3.UP)
+			st.add_vertex(q[0])
+	blade_mat = ShaderMaterial.new()
+	blade_mat.shader = load("res://shaders/blades.gdshader")
+	var hi := Image.create_from_data(Game.gnx, Game.gnz, false, Image.FORMAT_RF, Game.heights.to_byte_array())
+	blade_mat.set_shader_parameter("height_t", ImageTexture.create_from_image(hi))
+	blade_mat.set_shader_parameter("mask_a", load("res://assets/data/mask_a.png"))
+	blade_mat.set_shader_parameter("mask_b", load("res://assets/data/mask_b.png"))
+	blade_mat.set_shader_parameter("noise_t", noise)
+	blade_mat.set_shader_parameter("map_rect", rect)
+	blade_mat.set_shader_parameter("grid_n", Vector2(Game.gnx, Game.gnz))
+	blades = MultiMeshInstance3D.new()
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_custom_data = true
+	mm.mesh = st.commit()
+	var n: int = [0, 26000, 62000][Game.quality]
+	var span: float = [20.0, 26.0, 36.0][Game.quality]
+	mm.instance_count = n
+	for i in n:
+		mm.set_instance_transform(i, Transform3D(Basis(), Vector3(r.randf() * span, 0, r.randf() * span)))
+		mm.set_instance_custom_data(i, Color(r.randf(), r.randf(), r.randf(), r.randf()))
+	blade_mat.set_shader_parameter("span", span)
+	blades.multimesh = mm
+	blades.material_override = blade_mat
+	blades.custom_aabb = AABB(Vector3(-600, -50, -900), Vector3(1200, 100, 1800))
+	blades.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(blades)
+
+
+func apply_quality() -> void:
+	var q := Game.quality
+	for m in _trees_lod0:
+		m.visibility_range_end = TREE_LOD0[q]
+		m.visibility_range_end_margin = 3.0
+	for m in _trees_lod1:
+		m.visibility_range_begin = TREE_LOD0[q]
+		m.visibility_range_begin_margin = 3.0
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if q == 0 else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+	sun.directional_shadow_max_distance = SHADOW_DIST[q]
+	sun.light_angular_distance = 0.6 if q == 2 else 0.0
+	RenderingServer.directional_shadow_atlas_set_size([2048, 4096, 8192][q], true)
+	RenderingServer.directional_soft_shadow_filter_set_quality([RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW, RenderingServer.SHADOW_QUALITY_SOFT_LOW, RenderingServer.SHADOW_QUALITY_SOFT_HIGH][q])
+	env.ssao_enabled = q >= 1
+	env.ssao_radius = 1.3
+	env.ssao_intensity = 2.2
+	env.ssil_enabled = q >= 2
+	env.ssr_enabled = q >= 2
+	env.volumetric_fog_enabled = q >= 2
+	env.volumetric_fog_density = 0.0045
+	env.volumetric_fog_albedo = Color(1.0, 0.95, 0.86)
+	env.volumetric_fog_anisotropy = 0.65
+	env.volumetric_fog_length = 90.0
+	env.volumetric_fog_ambient_inject = 0.25
+	env.volumetric_fog_sky_affect = 0.0
+	var vp := get_viewport()
+	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2 if q == 2 else Viewport.SCALING_3D_MODE_FSR
+	vp.fsr_sharpness = 1.4
+	vp.scaling_3d_scale = [0.67, 0.85, 1.0][q]
+	vp.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_DISABLED][q]
+	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if q < 2 else Viewport.SCREEN_SPACE_AA_DISABLED
+	if RenderingServer.get_current_rendering_method() == "gl_compatibility":
+		# older laptops without Vulkan land here: simpler renderer, so lift the shade by hand
+		vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
+		vp.scaling_3d_scale = [0.75, 1.0, 1.0][q]
+		vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
+		env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+		env.ambient_light_color = Color(0.80, 0.84, 0.86)
+		env.ambient_light_energy = 0.75
+		env.adjustment_contrast = 0.90
+		env.adjustment_brightness = 1.10
+		env.adjustment_saturation = 0.88
+	vp.mesh_lod_threshold = [3.0, 1.5, 1.0][q]
+
+
+func _process(_d: float) -> void:
+	if Game.quality > 0:
+		var cam := get_viewport().get_camera_3d()
+		if cam: blade_mat.set_shader_parameter("center", cam.global_position)

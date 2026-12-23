@@ -1,0 +1,7 @@
+.godot/
+builds/
+*.x86_64
+*.exe
+*.pck
+node_modules/
+__pycache__/

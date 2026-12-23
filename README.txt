@@ -1,0 +1,22 @@
+LIBERTY PARK, first playable version
+
+LINUX (Linux Mint)
+1. Unzip LibertyPark-linux.zip.
+2. Right click LibertyPark.x86_64, Properties, Permissions, allow executing (if it is not already on).
+3. Double click it.
+4. If it will not start, is very slow or looks broken, run older-laptop.sh instead. It uses simpler graphics (OpenGL) for older laptops such as a MacBook Air.
+
+WINDOWS
+Unzip LibertyPark-windows.zip and run LibertyPark.exe. Windows may warn that the publisher is unknown; that goes away once the game is signed or comes from Steam.
+
+If it runs slowly, set Graphics to Low on the first screen.
+
+TO DO IN THE PARK
+Drum circle: east of the start, at the foot of the hill. An open pair of bongos is waiting.
+Rides: ferris wheel, carousel, chain swings, west of the promenade.
+Stand: popcorn (toss it with F for squirrels and ducks) and snow cones.
+Pond: paddleboats at the dock.
+Discman: Q. Camcorder: C. Third person: V. Jog too long and the CD skips.
+
+TO EDIT IT
+Open the "source" folder in Godot 4.8. "asset_tools" holds the scripts that made the people, trees, map, sounds and animals.

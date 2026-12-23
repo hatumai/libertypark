@@ -1,0 +1,193 @@
+extends CanvasLayer
+## Everything drawn over the picture: prompt, messages, wallet, Discman, groove strip, camcorder.
+
+var disp: Font = load("res://assets/fonts/shrikhand-400.woff2")
+var body: Font = load("res://assets/fonts/barlow-600.woff2")
+var lcd: Font = load("res://assets/fonts/vt323-400.woff2")
+var c: Control
+var cam_rect: ColorRect
+var camcorder := false
+var bongos: Node
+var discman: Discman
+var _msg := ""
+var _who := ""
+var _msg_t := 0.0
+var _money_t := 6.0
+var _spin := 0.0
+var _rec := 0.0
+var _flash := 0.0
+
+const CREAM := Color(0.98, 0.94, 0.84)
+const INK := Color(0.13, 0.10, 0.08)
+const POPPY := Color(0.93, 0.40, 0.18)
+
+
+func _ready() -> void:
+	layer = 5
+	var back := CanvasLayer.new()
+	back.layer = 3
+	add_child(back)
+	cam_rect = ColorRect.new()
+	cam_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cam_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/camcorder.gdshader")
+	cam_rect.material = m
+	cam_rect.visible = false
+	back.add_child(cam_rect)
+	c = Control.new()
+	c.set_anchors_preset(Control.PRESET_FULL_RECT)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(c)
+	c.draw.connect(_draw_all)
+	Game.message.connect(func(t, w, s):
+		_msg = t
+		_who = w
+		_msg_t = s)
+	Game.money_changed.connect(func(): _money_t = 6.0)
+
+
+func set_camcorder(v: bool) -> void:
+	camcorder = v
+	cam_rect.visible = v
+
+
+func _unhandled_input(e: InputEvent) -> void:
+	if not Game.player or not Game.player.active: return
+	if e.is_action_pressed("camcorder"):
+		set_camcorder(not camcorder)
+		Game.play_at("click", Game.player.global_position + Vector3(0, 1.5, 0), -10, 0.8)
+	elif e.is_action_pressed("photo"): _photo()
+
+
+func _photo() -> void:
+	c.visible = camcorder
+	await RenderingServer.frame_post_draw
+	var im := get_viewport().get_texture().get_image()
+	c.visible = true
+	DirAccess.make_dir_recursive_absolute("user://photos")
+	var p := "user://photos/liberty_%d.png" % Time.get_unix_time_from_system()
+	im.save_png(p)
+	_flash = 1.0
+	Game.say("Photo saved to " + ProjectSettings.globalize_path(p), "", 4.0)
+
+
+func _process(d: float) -> void:
+	_msg_t -= d
+	_money_t -= d
+	_rec += d
+	_flash = maxf(0.0, _flash - d * 3.0)
+	if Discman.is_on(): _spin += d * 9.0
+	c.queue_redraw()
+
+
+func _text(f: Font, p: Vector2, s: String, size: int, col: Color, align := HORIZONTAL_ALIGNMENT_LEFT, w := -1.0, shade := true) -> void:
+	if shade: c.draw_string_outline(f, p, s, align, w, size, 5, Color(INK, 0.55 * col.a))
+	c.draw_string(f, p, s, align, w, size, col)
+
+
+func _panel(r: Rect2, col: Color, rad := 10) -> void:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = col
+	sb.set_corner_radius_all(rad)
+	c.draw_style_box(sb, r)
+
+
+func _draw_all() -> void:
+	var S := c.size
+	var pl: Node = Game.player
+	if _flash > 0.0: c.draw_rect(Rect2(Vector2.ZERO, S), Color(1, 1, 1, _flash * 0.7))
+	if pl == null or not pl.active: return
+	if camcorder: _draw_cam(S)
+	var prompt := ""
+	if pl.seat and pl.ride and pl.ride.has_method("leave_label"): prompt = pl.ride.leave_label()
+	elif not pl.near.is_empty(): prompt = pl.label_of(pl.near)
+	if prompt != "":
+		var w := body.get_string_size(prompt, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x
+		var x := S.x / 2 - (w + 40) / 2 if not pl.seat else S.x - w - 76
+		var y := S.y * 0.64 if not pl.seat else (S.y - 180.0 if Discman.is_on() else S.y - 34.0)
+		_panel(Rect2(x, y - 21, 29, 29), CREAM, 6)
+		_text(body, Vector2(x + 9, y + 1), "E", 21, INK, HORIZONTAL_ALIGNMENT_LEFT, -1, false)
+		_text(body, Vector2(x + 40, y + 1), prompt, 21, CREAM)
+	elif not pl.seat and not pl.third: c.draw_circle(S / 2, 2.0, Color(CREAM, 0.55))
+	if _msg_t > 0.0:
+		var a := clampf(_msg_t * 2.0, 0, 1)
+		var w := minf(640.0, S.x - 80)
+		var h := body.get_multiline_string_size(_msg, HORIZONTAL_ALIGNMENT_CENTER, w, 23).y
+		var y := S.y - 62 - h if not (bongos and bongos.playing) else 150.0
+		if _who: _text(body, Vector2(S.x / 2 - w / 2, y - 6), _who, 18, Color(1.0, 0.76, 0.45, a), HORIZONTAL_ALIGNMENT_CENTER, w)
+		c.draw_multiline_string_outline(body, Vector2(S.x / 2 - w / 2, y + 22), _msg, HORIZONTAL_ALIGNMENT_CENTER, w, 23, -1, 6, Color(INK, 0.6 * a))
+		c.draw_multiline_string(body, Vector2(S.x / 2 - w / 2, y + 22), _msg, HORIZONTAL_ALIGNMENT_CENTER, w, 23, -1, Color(CREAM, a))
+	var bag := ""
+	if Game.bag.popcorn > 0: bag += "Popcorn %d" % Game.bag.popcorn
+	if Game.bag.snowcone > 0: bag += ("   " if bag else "") + "Snow cone %d" % Game.bag.snowcone
+	if _money_t > 0.0 or bag != "":
+		var x := 26.0
+		if _money_t > 0.0: _text(disp, Vector2(x, S.y - 30), "$%.2f" % Game.cash, 30, Color(CREAM, clampf(_money_t, 0, 1)))
+		if bag: _text(body, Vector2(x, S.y - 70 if _money_t > 0.0 else S.y - 30), bag, 18, CREAM)
+	if Discman.is_on(): _draw_disc(S)
+	if bongos and bongos.playing: _draw_groove(S)
+
+
+func _draw_disc(S: Vector2) -> void:
+	var o := Vector2(S.x - 92, S.y - 96)
+	c.draw_circle(o + Vector2(2, 4), 64, Color(0, 0, 0, 0.28), true, -1, true)
+	c.draw_circle(o, 63, Color(0.16, 0.30, 0.55), true, -1, true)
+	c.draw_circle(o, 57, Color(0.24, 0.42, 0.70), true, -1, true)
+	c.draw_circle(o, 43, Color(0.10, 0.13, 0.18), true, -1, true)
+	c.draw_circle(o, 40, Color(0.80, 0.82, 0.86), true, -1, true)
+	for i in 6:
+		var a := _spin * 0.35 + i * TAU / 6
+		var pts := PackedVector2Array([o])
+		for k in 7: pts.append(o + Vector2.from_angle(a + k * 0.09) * 40)
+		c.draw_colored_polygon(pts, Color.from_hsv(fmod(i / 6.0 + 0.1, 1.0), 0.45, 1.0, 0.42))
+	c.draw_circle(o, 13, Color(0.93, 0.93, 0.95), true, -1, true)
+	c.draw_circle(o, 6, Color(0.10, 0.13, 0.18), true, -1, true)
+	var r := Rect2(S.x - 372, S.y - 78, 206, 44)
+	_panel(r, Color(0.62, 0.70, 0.56), 5)
+	var t := int(discman.at())
+	var nm: String = Discman.TRACKS[discman.track][1]
+	if discman.skipping > 0: nm = "S-S-SKIP"
+	_text(lcd, r.position + Vector2(9, 19), "TRACK %d    %d:%02d" % [discman.track + 1, t / 60, t % 60], 20, Color(0.10, 0.14, 0.08), HORIZONTAL_ALIGNMENT_LEFT, -1, false)
+	_text(lcd, r.position + Vector2(9, 37), nm.to_upper(), 20, Color(0.10, 0.14, 0.08), HORIZONTAL_ALIGNMENT_LEFT, -1, false)
+
+
+func _draw_groove(S: Vector2) -> void:
+	# one bar scrolling past a fixed line, plus the groove bar
+	var w := 460.0
+	var o := Vector2(S.x / 2 - w / 2, 58)
+	_panel(Rect2(o - Vector2(16, 34), Vector2(w + 32, 92)), Color(INK, 0.62), 14)
+	var b: float = Game.beat()
+	var line := o.x + w * 0.72
+	var per := w / 5.0
+	for i in range(int(b) - 4, int(b) + 3):
+		for k in 2:
+			var x := line + (i + k * 0.5 - b) * per
+			if x < o.x or x > o.x + w: continue
+			var big := k == 0
+			c.draw_line(Vector2(x, o.y - (12 if big else 6)), Vector2(x, o.y + (12 if big else 6)), Color(CREAM, 0.75 if big else 0.35), 3 if i % 4 == 0 and big else 1.5, true)
+	for m in bongos.marks:
+		var x: float = line + (m[0] - b) * per
+		if x < o.x: continue
+		var col: Color = POPPY if not m[2] else [Color(1.0, 0.80, 0.30), Color(0.50, 0.85, 0.62)][m[3]]
+		c.draw_circle(Vector2(x, o.y), 7 if m[2] else 4, col, true, -1, true)
+	c.draw_line(Vector2(line, o.y - 18), Vector2(line, o.y + 18), Color.WHITE, 2.5, true)
+	var g: float = bongos.groove
+	_panel(Rect2(o + Vector2(82, 30), Vector2(w - 82, 12)), Color(1, 1, 1, 0.14), 6)
+	if g > 0.03: _panel(Rect2(o + Vector2(82, 30), Vector2((w - 82) * g, 12)), POPPY.lerp(Color(1.0, 0.82, 0.30), g), 6)
+	_text(disp, o + Vector2(0, 44), "Groove", 21, CREAM, HORIZONTAL_ALIGNMENT_LEFT, -1, false)
+
+
+func _draw_cam(S: Vector2) -> void:
+	var W := Color(1, 1, 1, 0.92)
+	var m := 44.0
+	for q in [[Vector2(m, m), Vector2(1, 1)], [Vector2(S.x - m, m), Vector2(-1, 1)], [Vector2(m, S.y - m), Vector2(1, -1)], [Vector2(S.x - m, S.y - m), Vector2(-1, -1)]]:
+		c.draw_line(q[0], q[0] + Vector2(34 * q[1].x, 0), Color(W, 0.6), 2)
+		c.draw_line(q[0], q[0] + Vector2(0, 34 * q[1].y), Color(W, 0.6), 2)
+	if fmod(_rec, 1.4) < 0.9: c.draw_circle(Vector2(m + 30, m + 31), 8, Color(0.95, 0.12, 0.10), true, -1, true)
+	var s := int(_rec)
+	_text(lcd, Vector2(m + 48, m + 41), "REC  %d:%02d:%02d" % [s / 3600, s / 60 % 60, s % 60], 34, W)
+	_text(lcd, Vector2(S.x - m - 130, m + 41), "SP  62min", 30, W)
+	var mins := 10 + s / 60
+	_text(lcd, Vector2(m + 22, S.y - m - 44), "PM %d:%02d" % [5 + mins / 60, mins % 60], 36, W)
+	_text(lcd, Vector2(m + 22, S.y - m - 14), "SUN JUL. 16 2000", 36, W)

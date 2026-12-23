@@ -1,0 +1,74 @@
+extends "res://tools_dev/play.gd"
+## Dev only: sets up a scene and takes its picture without waiting. --stills --only=...
+func shot(n: String, k := 2):
+	for i in k: await get_tree().process_frame
+	get_viewport().get_texture().get_image().save_png(out + n + ".png")
+	print("snap ", n, " ", Time.get_ticks_msec(), "  tris ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME), " draws ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
+
+func on(nm: String, idx: int, ang: float):
+	var r: Ride = m.get_node("Rides/" + nm)
+	r.angle = ang; r._seat = idx; r.state = 3; r.clock = 5; r.omega = r.cruise
+	pl.mount(r.seats[idx], r.seat_off, r.seat_anim, r); r._mounted = true; pl._ease = 0.99
+	return r
+
+func _ready():
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--out="): out = a.substr(6)
+		if a.begins_with("--only="): only = a.substr(7)
+	m = get_parent(); pl = m.player
+	var L := only.split(",")
+	if "title" in L: await shot("title", 6)
+	m.menu.start.emit()
+	m.hud._msg_t = 0; m.hud._money_t = 0
+	await get_tree().process_frame
+	for t in L: if t != "title": await call("s_" + t)
+	get_tree().quit()
+
+func s_start(): await shot("start")
+func s_circle():
+	var b: Node = m.get_node("Bongos"); var p: Vector3 = b.global_transform * Vector3(0, 0, -2.4)
+	await go(p.x, p.z, Vector2(83,112)); await shot("circle")
+func s_bongo():
+	var b: Node = m.get_node("Bongos"); b.sit(); pl._ease = 0.99
+	for i in 6: b.hit(["low","high"][i%2]); await get_tree().process_frame
+	await shot("bongo", 1); b.leave()
+func s_ferris(): await go(-45, 138, Vector2(-56,151)); pl.pitch = .22; await shot("ferris")
+func s_ftop():
+	on("Ferris", 0, PI/2 - .1); await shot("ftop"); pl.third = true; pl.look = 0.9; await shot("ftop3", 2); pl.third = false
+	var r = m.get_node("Rides/Ferris"); r._mounted = false; pl.dismount(r.gate); r.state = 0
+func s_carousel(): await go(-59, 133, Vector2(-70,120)); pl.pitch = .06; await shot("carousel")
+func s_cride():
+	on("Carousel", 0, 1.0); await shot("cride"); pl.third = true; pl.look=.7; await shot("cride3", 2); pl.third = false
+	var r = m.get_node("Rides/Carousel"); r._mounted = false; pl.dismount(r.gate); r.state = 0
+func s_swings(): await go(-36, 131, Vector2(-42,119)); pl.pitch = .15; await shot("swings")
+func s_stand(): await go(-28, 138.2, Vector2(-27,143)); await shot("stand")
+func s_dock(): await go(29, 184, Vector2(60,215)); await shot("dock")
+func s_boat():
+	var b = Game.interactables.filter(func(i): return i.node is PaddleBoat)[1].node
+	b.position = Vector3(62, b.position.y, 215); b.rotation.y = 0.6; b.paid = true; b._board(); pl._ease=.99
+	await shot("boat"); pl.third = true; pl.look = 0.8; await shot("boat3", 2); pl.third = false
+	b.driver = ""; pl.dismount(Vector3(20, Game.h(20,180), 180))
+func s_disc():
+	await go(14, 60, Vector2(3, 0)); m.hud.discman.toggle(); pl.third = true; pl.yaw += 2.6; await shot("disc"); pl.third = false
+	m.hud.set_camcorder(true); await go(30, 100, Vector2(83,112)); await shot("camcorder"); m.hud.set_camcorder(false); m.hud.discman.toggle()
+func s_squirrel():
+	var w = m.get_node("Wildlife"); var s = w.squirrels[0]; s.t = 60.0
+	var p: Vector3 = s.n.position; await go(p.x + 1.3, p.z + 1.0, Vector2(p.x, p.z)); s.st = "sit"; pl.pitch = -.7
+	w.set_process(false); pl.cam.fov = 45; await shot("squirrel")
+	s.st="climb"; s.up=1.2; s.t=5.0; s.a = 0.6; w._sq(s, .01, Vector3.ZERO + s.n.position + Vector3(3,0,0), 0.0)
+	await go(s.tree.x + 1.6, s.tree.z + 1.6, Vector2(s.tree.x, s.tree.z)); pl.pitch = -.05; await shot("climb"); w.set_process(true); pl.cam.fov = 70
+func s_birds():
+	var w = m.get_node("Wildlife"); var b = w.birds[19]; await go(b.p.x + 2.5, b.p.y - 2.5, b.p); pl.pitch = -.25; await shot("birds")
+func s_dogs():
+	var w = m.get_node("Wildlife"); var p = w.dogs[0].n.position; await go(p.x - 1.8, p.z + 1.8, Vector2(p.x,p.z)); pl.pitch=-.35; await shot("dogs")
+func s_people():
+	await go(25, 107, Vector2(24,112)); await shot("hacky"); await go(38, 99.5, Vector2(36,96)); pl.pitch=-.3; await shot("blanket")
+	var c = m.get_node("Crowd").npcs.filter(func(n): return n.who == "cop")[0]; var q: Vector3 = c.global_transform * Vector3(2, 0, 2.6)
+	await go(q.x, q.z, Vector2(c.position.x, c.position.z)); await shot("cop", 1)
+	await go(49,80.5, Vector2(52,78)); await shot("guitar"); await go(50,-292, Vector2(53,-299)); await shot("party")
+const P := {"chase":[-12,14,-41,0],"fountain":[9,44,-3,68],"mill":[-4,222,-22,236],"green":[-34,84,-59,65],"pool":[-128,40,-165,64],"play_g":[132,-300,150,-314],"youth":[12,-104,29,-118],"prom":[3,-200,3,-100],"gate":[3,-398,3,-300],"tennis":[-120,-20,-143,-70],"plaza":[-6,136,-56,151]}
+func s_placesa(): await places(["chase","fountain","mill","green","pool"])
+func s_placesb(): await places(["play_g","gate","tennis","plaza","youth"])
+func places(l):
+	for k in l: await go(P[k][0],P[k][1],Vector2(P[k][2],P[k][3])); await shot(k)
+func s_vendor(): await go(66, 110, Vector2(67.5,113.5)); pl.pitch=-.25; await shot("vendor")
