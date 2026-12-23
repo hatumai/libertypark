@@ -163,7 +163,7 @@ func _draw_disc(S: Vector2) -> void:
 	var r := Rect2(S.x - 372, S.y - 78, 206, 44)
 	_panel(r, Color(0.62, 0.70, 0.56), 5)
 	var t := int(discman.at())
-	var nm: String = Discman.TRACKS[discman.track][1]
+	var nm: String = discman.title().left(23)
 	if discman.skipping > 0: nm = "S-S-SKIP"
 	_text(lcd, r.position + Vector2(9, 19), "TRACK %d    %d:%02d" % [discman.track + 1, t / 60, t % 60], 20, Color(0.10, 0.14, 0.08), HORIZONTAL_ALIGNMENT_LEFT, -1, false)
 	_text(lcd, r.position + Vector2(9, 37), nm.to_upper(), 20, Color(0.10, 0.14, 0.08), HORIZONTAL_ALIGNMENT_LEFT, -1, false)

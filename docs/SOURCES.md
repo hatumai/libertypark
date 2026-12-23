@@ -14,7 +14,8 @@ Everything here can be used in a game that is sold. Nothing was bought.
 | Terrain | USGS 3DEP | Public domain | Credited |
 | Mountain skyline | Terrain Tiles on AWS (USGS, SRTM) | Open, attribution | Credited |
 | Fonts | Shrikhand, VT323, Barlow | OFL 1.1 | License files ship with the game (done) |
-| Four Discman songs, drums, bongos, all sounds | Made here | Ours | |
+| Six Discman songs (State Street Skank to Hill North of the Pond) | Composed here, played with MuseScore General and FluidR3 SoundFont samples | Songs ours; samples MIT | Notice in credits (done) |
+| Four more Discman songs, drums, bongos, all sounds | Made here | Ours | |
 | Logo and icon | Drawn for this game (lettering in Shrikhand) | Ours | |
 | Rides, boats, horses, animals, buildings, ground textures | Made here | Ours | |
 

@@ -264,6 +264,21 @@ func t_disc():
 	pl.third = true; await wait(.6); await snap("disc_third"); pl.third = false
 	await tap("camcorder"); await snap("camcorder"); await tap("camcorder")
 	await tap("discman"); ok("off", not Discman.is_on())
+	var disc: Discman = m.hud.discman
+	for t in Discman.CD: ok("song " + t[0], Game.sound(t[0]) != null and Game.sound(t[0]).get_length() > 60.0)
+	# own songs: a good file plays first, a broken one is passed over
+	var a := Discman.OWN_DIR + "/0 test_song.wav"
+	var bad := Discman.OWN_DIR + "/00 broken.mp3"
+	var w := AudioStreamWAV.new(); w.format = AudioStreamWAV.FORMAT_16_BITS; w.mix_rate = 22050
+	var by := PackedByteArray(); by.resize(22050 * 2 * 4); w.data = by; w.save_to_wav(a)
+	var fb := FileAccess.open(bad, FileAccess.WRITE); fb.store_string("not music"); fb.close()
+	disc.track = 0; disc.pos = 0.0; disc.load_tracks()
+	ok("own first", disc.tracks[0][0] == bad and disc.tracks[1][0] == a, str(disc.tracks[0]))
+	disc.track = 0; disc.pos = 0.0
+	await tap("discman"); await wait(1.0)
+	ok("own plays, broken skipped", disc.title() == "0 test song" and disc.at() > 0.3, disc.title())
+	await tap("discman")
+	DirAccess.remove_absolute(a); DirAccess.remove_absolute(bad); disc.load_tracks()
 
 func t_animals():
 	Game.cash = 20

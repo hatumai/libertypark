@@ -140,7 +140,12 @@ func _main() -> void:
 		_slider(v, "Walk speed", 0.5, 1.6, Game.pace, func(x):
 			Game.pace = x
 			Game.save_settings())
-		_btn(v, "Full screen", func(): DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN))
+		var row0 := HBoxContainer.new()
+		v.add_child(row0)
+		_btn(row0, "Full screen", func(): DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN))
+		_btn(row0, "Add your own music", func():
+			DirAccess.make_dir_recursive_absolute(Discman.OWN_DIR)
+			OS.shell_open(ProjectSettings.globalize_path(Discman.OWN_DIR))).tooltip_text = "Opens a folder. Put mp3, ogg or wav files in it and the Discman plays them first."
 		var row := HBoxContainer.new()
 		v.add_child(row)
 		_btn(row, "Controls", func(): show_page("controls"))

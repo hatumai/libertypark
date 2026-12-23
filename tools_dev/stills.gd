@@ -102,3 +102,7 @@ func s_talk():
 	var p2: Vector3 = n2.global_position + n2.global_basis.z * 2.0
 	await go(p2.x, p2.z, Vector2(n2.global_position.x, n2.global_position.z))
 	Game.talk.open(n2); Game.talk.pick(4); Game.talk._t = 99; pl.cam.h_offset=0; await shot("talk_dance", 5)
+
+func s_pause():
+	m.hud.discman.toggle(); m.hud.discman.track = 5; await go(14, 60, Vector2(3, 0)); await shot("discnew")
+	Game.finds.assign(["Hemp necklace", "Slice of birthday cake", "Kandi bracelet"]); m._pause(); await shot("pause"); m.menu.start.emit()
