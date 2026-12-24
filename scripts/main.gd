@@ -38,8 +38,12 @@ func _build() -> void:
 	var world := _add("world/world", "World")
 	world.build()
 	_add("world/structures", "Structures").build()
+	_add("world/town", "Town").build()
+	_add("world/traffic", "Traffic").build()
 	var crowd := _add("people/crowd", "Crowd")
 	crowd.build()
+	Store.open(self)
+	_add("people/neighbors", "Neighbors").build(crowd)
 	_add("rides/rides", "Rides").build(crowd)
 	_add("world/wildlife", "Wildlife").build(crowd)
 	var bongos := _add("player/bongos", "Bongos")
@@ -54,6 +58,8 @@ func _build() -> void:
 	hud.bongos = bongos
 	hud.discman = disc
 	_add("ui/talk_ui", "Talk")
+	_add("ui/book", "Book")
+	_add("world/trip", "Trip").build()
 	Quests.cast(self)
 	crowd.give_voices()
 	GLColors.fix(self)

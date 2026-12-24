@@ -305,8 +305,49 @@ Were you here the day of the riot gear?|I was sitting right here. I stayed sitti
 @dealer
 >'Sup. Just enjoying the music.
 >Hey. You're not with the bike guys, right?
-Are you looking for something?|You looking? Not right now, man. The bike cops just rolled through. //Come find me some other Sunday.
+Are you looking for something?|The bike cops just rolled through, so I'm going to say this once, and it's about stationery. //I've got very small stationery. Five dollars. That's the whole pitch.
 Why do you keep looking around?|Bird watching.
 Do you come here a lot?|I'm here when I'm here. If I'm not here, I wasn't.
 Is it always this hot?|You ask a lot of regular questions. It's making me nervous.
 What do you do for work?|Customer service.
+@clerk
+>Hot enough for you?
+>Welcome to the Lucky Penny. Don't lean on the glass.
+How long have you worked here?|Since it was a different store with a different sign. I came with the building.
+Why the Lucky Penny?|The owner found one in the foundation. Then the plumbing bill came, and he put it back.
+What's the strangest thing you've sold?|One shoe. We don't sell shoes.
+Do the drummers come in?|All day long. They tap on everything. I've had whole conversations in rhythm.
+What's in the back?|Mops, and my hopes. Mostly mops.
+Do you ever get a day off?|I had one in '96. I came in anyway, to see how it was going.
+What's your favorite thing here?|Four in the afternoon. The light comes in through the root beer.
+@shopper
+>Just looking. Aren't we all?
+>Excuse me, are you in line?
+What are you getting?|I came in for milk. That was twenty minutes ago. I've learned a lot about jerky.
+Is it always this cold in here?|That's what I'm buying. The cold. The gum is just to be polite.
+Do you live around here?|Two blocks up. I could walk here with my eyes shut. I did once. I don't recommend 13th.
+Have you met Dot?|She knows my order, my mother and my middle name. I've never told her any of them.
+Seen any good snacks?|The dill seeds. Trust me. Tell no one.
+Off to the park after this?|Everybody is. You can hear it from the parking lot. Boom, boom, boom.
+@neighbor
+>Morning! Well. Afternoon.
+>Nice day to be on this side of a lawn.
+How long have you lived here?|Since the trees were short enough to argue with.
+Do you like living by the park?|It's the best backyard in the state, and somebody else mows it.
+Do the drums bother you?|I open the window for them. Don't tell the lady across the street.
+What's this neighborhood like?|Everybody's got a porch, and everybody's got an opinion about the parking.
+Who planted all these trees?|People who knew they'd never sit under them. I think about that when I rake.
+Is it always this quiet?|On Sundays. The rest of the week, it's mostly somebody's cousin fixing a truck.
+Is your house old?|Nineteen fifteen. The doors all know what the weather's going to be.
+What's down that alley?|Garages, cats, and one basketball hoop that has seen some things.
+Did you hear about the light rail?|Opened in December. My neighbor rode it to the end and back, just to say he did.
+Are you ready for the Olympics?|I'm ready for the traffic cones to go home. After that, bring on the skating.
+@ballplayer
+>Heads up!
+>You any good at third?
+What's the score?|We stopped keeping it in the fourth. It was getting personal.
+Who are you playing?|The other half of my family. There's a trophy. It's a toaster.
+Are you any good?|I'm loud. That's most of it.
+How long have you played here?|My dad played on this dirt. Same bench. I think it's the same splinter.
+What do you do after the game?|Everybody walks over to the park and lies down in the shade like dogs.
+Need another player?|Always. Can you run? No? Perfect, right field.

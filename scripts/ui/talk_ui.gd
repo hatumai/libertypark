@@ -41,6 +41,7 @@ func open(n: NPC) -> void:
 	_after = []
 	menu = false
 	beats = Array(Quests.hello(n).split("//"))
+	if n.title == "Rainbow family": _after = Talk.family_choices()
 	_next()
 	# somebody with a quest on their mind: start on that line
 	var qs := Quests.for_person(n)
@@ -64,12 +65,28 @@ func options() -> Array[String]:
 		return o
 	for s in npc.scripts: o.append(s.get_slice("|", 0))
 	for q in Quests.for_person(npc): o.append(q.option(npc))
+	for x in _extras(): o.append(x[0])
 	o.append(_together())
 	o.append("See you around.")
 	return o
 
 
+## Things you can offer or buy that belong to no quest: [what you say, what happens -> what they say]
+func _extras() -> Array:
+	var r := []
+	if npc.title == "Guy in the beanie" and not Book.has_paper():
+		r.append(["Five dollars for the very small stationery.", func() -> String:
+			if Game.cash < 5.0: return "It's five. I don't do installments, and I don't do bongos."
+			Game.cash -= 5.0
+			Game.play_at("coin", npc.global_position)
+			_got(Book.PAPER)
+			return "I sell paper. That's all I sell. //I don't know what it is, you don't know what it is, and that's what makes it a nice day. //Press B if you want a look at it."])
+	if Book.me.can_give(npc): r.append([Book.GIVE, func() -> String: return Book.me.give(npc)])
+	return r
+
+
 func _together() -> String:
+	if npc.title == "Brother Bear": return "Hug Brother Bear."
 	if npc.riding(): return "Wave at them."
 	if npc.who == "cop": return "Give a nod."
 	if npc.act in ["bench", "lie"] or npc.act.begins_with("sit") or npc.act.begins_with("drum") or Talk.PERSONA.get(npc.who, "") in ["kid", "elder", "parent"]: return "High five!"
@@ -77,7 +94,7 @@ func _together() -> String:
 
 
 func _show(s: String) -> void:
-	text = s
+	text = Trip.me.hear(s) if npc and not npc.title in ["Brother Bear", "Raven"] and _after.is_empty() else s
 	_t = 0.0
 
 
@@ -103,8 +120,8 @@ func pick(i: int) -> void:
 	elif i < npc.scripts.size():
 		var s := npc.scripts[i]
 		you = s.get_slice("|", 0)
-		beats = Array(s.get_slice("|", 1).split("//"))
-		npc.asked[i] = true
+		beats = [Talk.bear()] if npc.title == "Brother Bear" else Array(s.get_slice("|", 1).split("//"))
+		if npc.title != "Brother Bear": npc.asked[i] = true
 		menu = false
 		_next()
 	elif q < quests.size():
@@ -114,7 +131,13 @@ func pick(i: int) -> void:
 		_after = a.choices
 		menu = false
 		_next()
-	elif q == quests.size(): _do_together()
+	elif q < quests.size() + _extras().size():
+		var x: Array = _extras()[q - quests.size()]
+		you = x[0]
+		beats = Array(x[1].call().split("//"))
+		menu = false
+		_next()
+	elif q == quests.size() + _extras().size(): _do_together()
 	else: close()
 
 
@@ -161,6 +184,8 @@ func _tag(t: String) -> String:
 			if again: return "I already gave you some! Share it with the ducks."
 			Game.bag[w[1]] += int(w[2])
 			Game.money_changed.emit()
+		"book":
+			npc.greeting = ["Well? Did it slip in between yet?", "Still awake? That's what they all say.", "You're back. Or you never left. The book's fuzzy on that."].pick_random()
 		"find":
 			if again: return "You've still got the last one, haven't you?"
 			_got(t.substr(5))
@@ -187,6 +212,9 @@ func _do_together() -> void:
 		"Dance with them.":
 			_tag("dance")
 			_show(["Oh, we're doing this? We're doing this!", "Go, go, go!", "Ha! You've got moves."].pick_random())
+		"Hug Brother Bear.":
+			npc.react("talk2", 3.0)
+			_show(["(He smells like campfire and oranges. He doesn't let go first. He never lets go first.)", "(Your feet leave the ground a little. You decide that's fine.)", "(Everything goes quiet for about four seconds. You didn't know it was loud.)"].pick_random())
 		"High five!":
 			_tag("clap")
 			_show(["Nice one!", "Right in the middle. Good hands.", "Ow. Worth it."].pick_random())
@@ -258,7 +286,13 @@ func _draw_all() -> void:
 	if you:
 		c.draw_string(body, Vector2(x + 28, y + 14), "You: " + you, HORIZONTAL_ALIGNMENT_LEFT, w - 56, 17, Color(CREAM, 0.6))
 		y += 22
-	c.draw_multiline_string(body, Vector2(x + 28, y + 22), text.substr(0, int(_t * 48.0)), HORIZONTAL_ALIGNMENT_LEFT, w - 56, 23, -1, CREAM)
+	if Game.trip > 0.12:
+		var left := int(_t * 48.0)
+		var ls := Trip.fold(body, text, w - 56, 23)
+		for i in ls.size():
+			Trip.wave(c, body, Vector2(x + 28, y + 22 + i * 28), ls[i].substr(0, maxi(left, 0)), 23, CREAM, Game.trip, i * 0.3, false)
+			left -= ls[i].length()
+	else: c.draw_multiline_string(body, Vector2(x + 28, y + 22), text.substr(0, int(_t * 48.0)), HORIZONTAL_ALIGNMENT_LEFT, w - 56, 23, -1, CREAM)
 	y += th + 14
 	if show_menu:
 		var qa := npc.scripts.size()

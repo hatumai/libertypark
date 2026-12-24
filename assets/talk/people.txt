@@ -236,7 +236,7 @@ What's your job?|I make smoothies. I've seen things done to a banana.
 Do you skate here?|The fountain's perfect because it's dry. Until the guy in the cart comes. There's always a guy in the cart.
 How's the Olympics thing going?|They're building stuff everywhere. I applied to be the mascot. I didn't hear back.
 Are you religious?|My whole family is. I'm sort of... at the park.
-What do your parents think of this place?|Mom thinks it's all drugs. Then she came once and learned to play a shaker. She's got her own shaker now.
+What do your parents think of this place?|Mom thinks it's all trouble. Then she came once and learned to play a shaker. She's got her own shaker now.
 Did you see the police thing last year?|I was up in that tree. For, like, two hours. Nobody ever looks up.
 Can I borrow a quarter?|Sure. Pay it forward or whatever. {pay -0.25 A quarter}
 What are you scared of?|Turning into the guy who tells you what gas used to cost. It was a dollar five, by the way.

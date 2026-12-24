@@ -14,7 +14,8 @@ const PERSONA := {
 const SPECIAL := {
 	"Stand worker": "standworker", "Ride operator": "ferrisop", "Carousel operator": "carouselop", "Boat dock kid": "dockkid",
 	"Craft seller": "crafts", "Didgeridoo player": "didge", "Guitar player": "guitar", "\"It's church\" regular": "church",
-	"Guy in the beanie": "dealer",
+	"Guy in the beanie": "dealer", "Store clerk": "clerk", "Shopper": "shopper", "Ball player": "ballplayer",
+	"Raven": "raven", "Rainbow family": "family",
 }
 const LOOKS := {
 	"girl": "the girl", "boy": "the boy", "kid2": "the little one", "mom": "the mom", "dad": "the man in the white shirt",
@@ -24,7 +25,7 @@ const LOOKS := {
 	"jogman": "the runner", "cop": "the bike cop", "latino": "the guy in the ball cap", "poly": "the big guy in the aloha shirt",
 	"skater": "the skater", "bandtee": "the guy in the band tee", "college": "the college kid", "halter": "the woman in the halter top",
 	"dealer": "the guy in the beanie", "drumgirl": "the woman in the tie-dye", "afroman": "the guy with the afro",
-	"shirtless": "the shirtless guy", "vendor": "the park worker",
+	"shirtless": "the shirtless guy", "vendor": "the park worker", "raven": "the guy in the black trench coat", "bear": "the big guy all in tie-dye",
 }
 const NAMES := {
 	"boy": ["Tanner", "Braden", "Cody", "Tyson", "Parker", "Mateo", "Dallin", "Skyler", "Logan", "Junior", "Colby", "Easton"],
@@ -50,7 +51,7 @@ static func load_all() -> void:
 	_uses.clear()
 	_names.clear()
 	rng.seed = 716
-	for f in ["people", "doing"]:
+	for f in ["people", "doing", "folks"]:
 		var p := ""
 		for l in FileAccess.get_file_as_string("res://assets/talk/%s.txt" % f).split("\n"):
 			if l == "" or l.begins_with("#"): continue
@@ -72,6 +73,7 @@ static func doing(n: NPC) -> String:
 	if n.act.begins_with("drum"): return "drummer"
 	if n.act in ["hacky", "frisbee"]: return n.act
 	if n.act == "jog": return "jogger"
+	if not Game.in_park(n.global_position.x, n.global_position.z): return "neighbor"
 	if n.route.size() > 1: return "walker"
 	var here := Vector2(n.global_position.x, n.global_position.z)
 	if here.distance_to(Vector2(55, -299)) < 16.0: return "party"
@@ -82,12 +84,46 @@ static func doing(n: NPC) -> String:
 	return "walker"
 
 
+## "Are you family?" gets asked every single time. What you can say, and what they say to that.
+const FAMILY := [
+	["I'm family.", ["I KNEW it. I said so. Didn't I say so? //Then you get the family price, which is the same price, but with a hug.", "Welcome home, then! //You've got to see what we've been making. Your wrist is looking lonely.", "Of course you are. Look at your eyes. //Come on, look at the blanket. Something on there's already yours."]],
+	["Not yet. What does it take?", ["You sat down. That was it. That was the whole ceremony. //Now, family usually wears a little something. Have a look.", "Three things: you share your food, you listen when folks talk, and you help carry the pot. //And it doesn't hurt to have a bracelet.", "Just say it out loud once and mean it by dinner. //While you think it over, see anything sparkly?"]],
+	["No, I'm just passing through.", ["So are we! That's the family! //One for the road? Hemp doesn't weigh anything.", "That's what my uncle said, and now he drives the bus. //Take a look, anyway. Looking's free, and the crystals like it.", "No pressure, sibling. The door's a blanket. It doesn't even close. //See anything you like?"]],
+]
+static var _fam := 0
+static var _bear: Array = []
+
+
+static func family_choices() -> Array:
+	_fam += 1
+	return FAMILY.map(func(q): return [q[0], q[1][_fam % q[1].size()]])
+
+
+## The next thing Brother Bear has to say. All forty go by before any comes round again.
+static func bear() -> String:
+	if _bear.is_empty():
+		_bear = pools.bear.duplicate()
+		for i in range(_bear.size() - 1, 0, -1):
+			var j := randi() % (i + 1)
+			var q = _bear[i]
+			_bear[i] = _bear[j]
+			_bear[j] = q
+	return _bear.pop_back()
+
+
 static func give(n: NPC) -> void:
+	if n.title == "Brother Bear":
+		n.scripts.assign(["What's on your mind?|", "Tell me something true.|", "Say that again, but different.|", "I needed to hear that. What else?|"])
+		n.greeting = "C'mere. You look like you've been carrying something."
+		n.person = n.alias
+		n.look = n.alias_look
+		return
 	var does := doing(n)
 	var is_kid: bool = PERSONA.get(n.who, "") == "kid"
 	var me: String = PERSONA.get(n.who, "young")
 	var mix: Array
-	if does in SPECIAL.values(): mix = [does, does, does, does, does, does]
+	if does == "family": mix = ["wares", "wares", "family", "family", "wares"]
+	elif does in SPECIAL.values(): mix = [does, does, does, does, does, does]
 	elif does == "cop": mix = ["cop", "cop", "cop", "cop"]
 	elif is_kid: mix = [does if does in ["ferris", "carousel", "swings", "boat"] else "kid", "kid", "kid", "kid"]
 	else: mix = [does, me, does, me]

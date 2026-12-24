@@ -16,7 +16,7 @@ func _ready() -> void:
 
 
 func reset() -> void:
-	all = [BusHome.new(), LostDog.new(), Squabble.new(), Census.new(), EveryRide.new(), Overboard.new(), NoiseComplaint.new()]
+	all = [BusHome.new(), LostDog.new(), Squabble.new(), Census.new(), EveryRide.new(), Overboard.new(), NoiseComplaint.new(), SlushEmergency.new()]
 	endings.clear()
 	if park:
 		for q in all: q.setup()

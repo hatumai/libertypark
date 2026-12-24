@@ -8,10 +8,11 @@ uniform float rough = 0.8; uniform float metal = 0.0; uniform float grain = 0.1;
 uniform float scale = 1.0; uniform float bump = 0.5; uniform float rough_var = 0.4; uniform float rim = 0.12;
 uniform float brick = 0.0; uniform float linear_col = 0.0;
 global uniform float detail; global uniform float water_y;
+#include "res://shaders/trip.gdshaderinc"
 varying vec3 lp; varying vec3 ln; varying vec3 wp; varying vec3 wn;
 #include "res://shaders/caustics.gdshaderinc"
 #include "res://shaders/space.gdshaderinc"
-void vertex(){ lp=VERTEX; ln=NORMAL; wp=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz; wn=normalize(MODEL_NORMAL_MATRIX*NORMAL); }
+void vertex(){ lp=VERTEX; ln=NORMAL; wp=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz; wn=normalize(MODEL_NORMAL_MATRIX*NORMAL); if(trip>.005) VERTEX+=(inverse(MODEL_MATRIX)*vec4(trip_bend((MODEL_MATRIX*vec4(VERTEX,1.0)).xyz,TIME),0.0)).xyz; }
 void fragment(){
 	// seen from under the pond by the reflection camera: only what stands above the water
 	if(CAMERA_VISIBLE_LAYERS==2u && wp.y<water_y-.02) discard;
@@ -27,12 +28,13 @@ void fragment(){
 		c*=1.0+grain*near*((m.a-.8)*1.2+(m.b-.5)*-.5);
 	}
 	c*=1.0+grain*(n-.5)*1.6;
-	if(brick>.5 && c.r>c.g*2.0 && abs(ln.y)<.4){ // red walls get courses of brick
+	if(brick>.5 && c.r>c.g*1.9 && abs(ln.y)<.4){ // red walls get courses of brick
 		vec2 q=vec2(abs(ln.x)>abs(ln.z)?lp.z:lp.x,lp.y)/vec2(.215,.075); q.x+=.5*mod(floor(q.y),2.0); vec2 f=fract(q), id=floor(q);
 		vec2 aa=fwidth(q)*1.2; vec2 e=min(f,1.0-f); float mort=max(1.0-smoothstep(.025,.025+max(aa.x,.02),e.x),1.0-smoothstep(.07,.07+max(aa.y,.05),e.y));
-		float keep=1.0-smoothstep(.22,.6,max(aa.x,aa.y)); float h=fract(sin(dot(id,vec2(12.99,78.23)))*43758.5);
+		float keep=1.0-smoothstep(.16,.42,max(aa.x,aa.y)); float h=fract(sin(dot(id,vec2(12.99,78.23)))*43758.5);
 		c=mix(c,mix(c*(.72+.55*h),vec3(.36,.33,.29),mort),keep); r=mix(r,mix(.84,.97,mort),keep); ao*=1.0-.3*mort*keep;
 	}
+	if(trip>.005) c=trip_col(c,wp,TIME,.34);
 	ALBEDO=cout(c); ROUGHNESS=clamp(r,.04,1.0); METALLIC=metal; AO=ao; AO_LIGHT_AFFECT=.25; RIM=rim; RIM_TINT=.5;
 	vec3 v=normalize((VIEW_MATRIX*vec4(MODEL_NORMAL_MATRIX*nn,0.0)).xyz); NORMAL=FRONT_FACING?v:-v;
 	// light bounced up off the ripples onto docks, posts and hulls

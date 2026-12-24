@@ -6,6 +6,8 @@ var dancers: Array[NPC] = []
 var rng := RandomNumberGenerator.new()
 var graph := AStar2D.new()
 var drums: MB
+var bear: NPC
+var _bear_t := 6.0
 var _frame := 0
 var _bark_t := 25.0
 var _riders := []
@@ -118,6 +120,51 @@ func _circle() -> void:
 	add("oldhippie", "talk", c.x - 13, c.y - 7, 1.1, "\"It's church\" regular")
 	add("dealer", "stand2", c.x - 19, c.y + 11, 1.9, "Guy in the beanie")
 	_vendor(c + Vector2(-15.5, 1.5))
+	bear = add("bear", "flowA", c.x + 12.5, c.y + 13.5, -2.4, "Brother Bear")
+	bear.alias = "Brother Bear"
+	bear.alias_look = "the big guy all in tie-dye"
+	var rv := add("raven", "stand2", 41, 109, -2.1, "Raven")
+	rv.alias = "Raven"
+	rv.alias_look = "the guy in the black trench coat"
+	_families()
+
+
+## Small camps of the rainbow family, each round a blanket of things they made.
+## [middle, [[who, how they sit, family name, how you'd point them out], ...]]
+const FAMILIES := [
+	[Vector2(40, 132), [["tiered", "sitcross", "Mama Juniper", "the woman tying knots"], ["hippie", "sitback", "Turtle", "the guy in tie-dye by the blanket"], ["dreadgirl", "sitcross", "Sparrow Moon", "the woman with bells on"], ["oldhippie", "stand", "Uncle Thunder", "the gray-haired man with the crystals"]]],
+	[Vector2(-28, 84), [["dreadman", "sitcross", "Wandering Tom", "the guy with the big backpack"], ["drumgirl", "sitground", "Cricket", "the woman braiding hemp"], ["halter", "sitcross", "Rainwater", "the woman with glitter on her cheeks"]]],
+	[Vector2(118, 40), [["hippie", "guitar", "Pinecone", "the guy with half a guitar song"], ["tiered", "sitcross", "Sister Marigold", "the woman with flowers in her lap"], ["shirtless", "sitback", "Breeze", "the shirtless guy on the blanket"], ["dreadgirl", "stand2", "Little Creek", "the woman holding up a necklace"]]],
+	[Vector2(-34, -62), [["drumgirl", "sitcross", "Honeybee", "the woman sorting beads"], ["dreadman", "stand", "Star Route", "the guy with the walking stick"], ["oldhippie", "sitground", "Grandpa Moss", "the old man polishing stones"]]],
+]
+
+
+func _families() -> void:
+	for q in FAMILIES:
+		var m: Vector2 = q[0]
+		var o := Game.at(m.x, m.y, 0.015)
+		var cloth := [Color(0.35, 0.16, 0.42), Color(0.14, 0.34, 0.40), Color(0.55, 0.22, 0.14), Color(0.20, 0.30, 0.18)][FAMILIES.find(q)] as Color
+		drums.b("cloth", o, Vector3(2.2, 0.025, 1.7), cloth, 0.3)
+		for i in 7: drums.b("cloth", o + Vector3(0, 0.004, 0) + Basis(Vector3.UP, 0.3) * Vector3(-0.96 + i * 0.32, 0, 0), Vector3(0.05, 0.025, 1.7), Color.from_hsv(i / 7.0, 0.65, 0.75), 0.3)
+		# rows of bracelets, stones with a glint in them, a few bottles
+		for i in 34:
+			var p := o + Basis(Vector3.UP, 0.3) * Vector3(rng.randf_range(-0.95, 0.95), 0.02, rng.randf_range(-0.7, 0.7))
+			if i % 3 == 0:
+				var ring := []
+				for k in 9: ring.append(p + Vector3(cos(TAU * k / 8), 0, sin(TAU * k / 8)) * 0.045)
+				drums.path("cloth", ring, 0.005, Color(0.62, 0.52, 0.34), 4)
+				drums.b("gloss", p + Vector3(0.045, 0.008, 0), Vector3(0.016, 0.014, 0.016), Color.from_hsv(rng.randf(), 0.4, 0.95), 0.6)
+			elif i % 3 == 1: drums.lathe("gloss", Transform3D(Basis(Vector3(1, 0, 0.3).normalized(), 0.6), p), [[0.018, 0.0], [0.020, 0.03], [0.0, 0.055]], [Color(0.62, 0.42, 0.80), Color(0.93, 0.93, 0.97), Color(0.90, 0.62, 0.72), Color(0.45, 0.72, 0.68)][i % 4], 6)
+			else: drums.b("gloss", p, Vector3(0.07, 0.01, 0.025), Color.from_hsv(rng.randf(), 0.7, 0.8), rng.randf() * TAU)
+		drums.b("cloth", o + Vector3(1.5, 0.28, -0.9), Vector3(0.42, 0.6, 0.30), Color(0.32, 0.36, 0.22), 0.5)
+		var n: int = q[1].size()
+		for i in n:
+			var a := TAU * (i + 0.35) / n + m.x
+			var p := m + Vector2(sin(a), cos(a)) * 1.75
+			var k: Array = q[1][i]
+			var f := add(k[0], k[1], p.x, p.y, atan2(m.x - p.x, m.y - p.y), "Rainbow family")
+			f.alias = k[2]
+			f.alias_look = k[3]
 
 
 func _vendor(p: Vector2) -> void:
@@ -233,7 +280,7 @@ func _wander() -> Array[Vector3]:
 
 func _walkers() -> void:
 	var folk := ["dad", "mom", "college", "skater", "gramps", "abuela", "raver", "tiered", "latino", "poly", "girl", "boy", "dealer", "halter", "bandtee", "jogger", "hippie", "drumgirl"]
-	for i: int in [22, 40, 54][Game.quality]:
+	for i: int in [30, 52, 70][Game.quality]:
 		var w: String = folk[i % folk.size()]
 		var r := _wander()
 		if r.size() < 4: continue
@@ -334,11 +381,18 @@ func give_voices() -> void:
 ## Now and then somebody you pass says hello first.
 func _bark(d: float) -> void:
 	_bark_t -= d
+	# Brother Bear says what comes to him, whether or not anybody asked
+	_bear_t -= d
+	if _bear_t < 0.0 and Game.talk.npc == null and Game.player.active and not Book.showing() and bear.global_position.distance_to(Game.player.global_position) < 11.0:
+		_bear_t = rng.randf_range(15.0, 22.0)
+		_bark_t = maxf(_bark_t, 9.0)
+		Game.say(Talk.bear(), "Brother Bear", 8.0)
+		return
 	if _bark_t > 0.0 or Game.talk.npc or not Game.player.active or Game.player.is_mounted(): return
 	for n in npcs:
 		if n.met or n.riding() or n.global_position.distance_to(Game.player.global_position) > 3.2: continue
 		var hi := Quests.hello(n)
-		if hi.begins_with("("): continue
+		if hi.begins_with("(") or hi.contains("{"): continue
 		Game.say(hi.replace("//", ""), n.look.capitalize() if n.look.length() < 5 else n.look[0].to_upper() + n.look.substr(1), 3.0)
 		_bark_t = rng.randf_range(18.0, 34.0)
 		return

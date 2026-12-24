@@ -35,3 +35,12 @@ Everything here can be used in a game that is sold. Nothing was bought.
 - `assets/tex/*_m.png` and `assets/tex/d_*.png` (occlusion, roughness, height and small bumps): made here by `asset_tools/maps.py` from our own textures and noise.
 - `assets/trees/bark_*_m.png`: made the same way from the bark pictures already listed above, same license as those.
 - Caustics, pool, water and mirror code: written for this game.
+
+## Neighborhood, store, Raven and the rest, 2026-12-24
+- Streets, buildings and sidewalks outside the park: OpenStreetMap and Overture Maps (ODbL). `town.json` must stay under ODbL, like `park.json`. Ground heights: Terrain Tiles on AWS.
+- House styles and share of brick follow the Liberty Wells historic survey. Building ages for single houses are unknown (the county parcel server could not be reached), so which house gets which style is a guess.
+- A real chain store stood at 510 East 1300 South. "Lucky Penny Food Mart", its look, its goods and its people are invented; no chain's name, colors or product names are used.
+- Four lines from The Interpretation of Dreams, A. A. Brill's 1913 translation (public domain in the US), checked against Project Gutenberg ebook 66048. The later Strachey translation is still protected; do not quote it. Copyright runs longer in some countries, and Brill died in 1948.
+- "Brother Bear" is also the title of a 2003 Disney film. The character here is unrelated; worth a thought before the store page uses the name.
+- The families, their goods, all sayings, thoughts and conversations: written for this game.
+- Store bell, car, horn and the deep hum: made here.

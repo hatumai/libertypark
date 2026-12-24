@@ -1,0 +1,51 @@
+# "Slush emergency"
+@option
+What happened to the slush machine?
+About the slush machine...
+@hello
+Don't ask about the slush machine. Actually, do. Somebody has to.
+Any luck? I've turned away nine people and one very small girl who called me a name.
+There's my hero. Cup's on the wall with your name on it. Well, it says HEY YOU.
+@offer
+Hottest Sunday of the year, and my slush machine is in pieces. //The ball team borrowed the handle and never brought it back. The cherry syrup got delivered to somebody's house. And a drummer walked off with every lid I own. //I can't leave the counter. You've got legs.
++I'll get them all back.|Bless you. Ball fields, across 700 East. The syrup's at a house down 13th. The lids, just follow the noise. {begin}
++What's in it for me?|Free slush. For life. Yours or the machine's, whichever goes first. {begin}
++Who steals a slush handle?|People who've never worked a counter in July. //You think it over. I'll be here. I'm always here.
+@wait
+Handle, syrup, lids. In any order. I'm not going anywhere. I never go anywhere.
+You know what a cherry slush is without the cherry? Weather.
+@back
+You did it. Look at you, sweating and everything. Hand it here. //(KA-CHUNK. The machine shudders, thinks it over, and begins to sing.)
++First cup's on you, right?|First cup, last cup, all the cups. Here's gas money, too. If you don't have a car, buy a car. {finish}{earn 5}{find Lifetime slush cup}
++It sounds happy.|That's the compressor, hon. But yes. //Here. For your trouble. Go pour yourself one. {finish}{earn 5}{find Lifetime slush cup}
++You should ask before you lend things out.|I should, and I won't. That's how you meet people. //Here, take this, and pour yourself one. {finish}{earn 5}{find Lifetime slush cup}
+@option handle
+Is that a slush machine handle?
+@hello handle
+Batter up! You here to play or to watch us lose?
+Hey, slush patrol. We lost without it, but we lost with dignity.
+@handle
+This? This is the Rally Stick. We were down eleven runs, somebody waved it, and we scored TWICE. //You can't just take the Rally Stick.
++Dot needs it back. It's a hundred degrees.|...Dot's machine is down? Because of us? //Take it. Tell her we're sorry. Tell her cherry. {got handle}
++You're still down nine.|Wow. //Okay. That's fair. It's fair, and it hurts. Take it. {got handle}
++What if I bring you a different stick?|That one. On the ground by your foot. //Whoa. That's a way better stick. Deal. {got handle}
+@option syrup
+Did you get a delivery that wasn't yours?
+@hello syrup
+Afternoon. Sit, if you can find shade.
+Tell Dot the pancakes were worth it.
+@syrup
+Six jugs of cherry syrup. I ordered a hose. //I figured the good Lord works in mysterious ways, and I've been putting it on pancakes since Tuesday.
++It belongs to the store on the corner.|Well, that explains the store on the corner's name on it. //There's five jugs left. And a little bit. {got syrup}
++How were the pancakes?|Red. //Go on, take it before my wife finds the sixth jug. {got syrup}
++Did the hose ever come?|Come to think of it, somebody in that store must've gotten a hose. You ask her about that. {got syrup}
+@option lids
+Are those slush lids?
+@hello lids
+Listen to this. (shk-shk-shk) That's the sound of the universe, man. And also plastic.
+I'm back to playing a bag of rice. It's humbler. It's good for me.
+@lids
+Two dome lids, a handful of gravel, some tape. Best shakers in the valley. //I left a note. I think I left a note.
++Dot wants them back.|All forty? Oh, man. Okay. I was going to do a whole wall of sound. //Take them. The gravel's free. {got lids}
++They do sound pretty good.|Right? RIGHT? //...You've got the face of somebody on an errand, though. Here. {got lids}
++What did the note say?|"I O U, lids." I might still have it. //Yeah. It's in my pocket. That's on me. {got lids}

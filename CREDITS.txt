@@ -14,6 +14,9 @@ Some movement comes from motion capture: The data used in this project was obtai
 TREES
 Grown with ez-tree, (c) 2024 Daniel Greenheck, MIT License. Bark textures from Poly Haven (CC0) and TextureCan (CC0).
 
+WORDS
+The Interpretation of Dreams, by Sigmund Freud, translated by A. A. Brill (Macmillan, 1913). Public domain in the United States; four short lines are quoted from the Project Gutenberg edition. Everybody in the game is invented, and so is the store on the corner.
+
 FONTS
 Shrikhand, VT323 and Barlow, SIL Open Font License 1.1. License texts are included with the game.
 

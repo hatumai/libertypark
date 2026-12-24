@@ -23,7 +23,6 @@ func build() -> void:
 	_playground()
 	_picnic()
 	_bushes()
-	_houses()
 
 
 func _base_y(p: PackedVector2Array) -> float:
@@ -539,22 +538,3 @@ func _bushes() -> void:
 	var mi := MultiMeshInstance3D.new()
 	mi.multimesh = mm
 	add_child(mi)
-
-
-func _houses() -> void:
-	# the bungalows around the park, from real footprints, seen through the trees
-	var b := MB.new()
-	var walls := [Color(0.56, 0.32, 0.24), Color(0.80, 0.74, 0.62), Color(0.63, 0.43, 0.32), Color(0.72, 0.72, 0.68), Color(0.48, 0.30, 0.24)]
-	for t in Game.data.houses:
-		if t[2] * t[3] < 35: continue
-		var L: float = maxf(t[2], t[3])
-		var W: float = minf(t[2], t[3])
-		var yaw: float = -t[4] + (0.0 if t[2] >= t[3] else PI / 2)
-		var hh := 3.4 if L * W < 260 else 6.5
-		var xf := Transform3D(Basis(Vector3.UP, yaw), Vector3(t[0], Game.h(t[0], t[1]) - 0.4 if absf(t[0]) < 235 else 4.0 + t[0] * 0.012, t[1]))
-		var col: Color = walls[rng.randi() % walls.size()]
-		b.box("stone", xf * Transform3D(Basis(), Vector3(0, hh * 0.5, 0)), Vector3(L, hh, W), col)
-		gable(b, xf, L, W, hh, minf(W * 0.32, 3.6), [ROOF, Color(0.28, 0.28, 0.29), Color(0.40, 0.30, 0.24)][rng.randi() % 3], col.lightened(0.15))
-		for s in [-1.0, 1.0]:
-			for i in 2: b.box("gloss", xf * Transform3D(Basis(), Vector3(s * L * 0.5, 1.9, (i - 0.5) * W * 0.5)), Vector3(0.1, 1.2, 1.3), Color(0.12, 0.14, 0.16))
-	b.node(self, Vector3.ZERO, false, 0.0, false)

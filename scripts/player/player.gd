@@ -31,6 +31,7 @@ var _neck := -1
 var _ease := 1.0
 var _from := Transform3D()
 var _dist3 := 3.0
+var _edge_said := -20000
 
 
 func _ready() -> void:
@@ -158,6 +159,11 @@ func gesture(a: String, secs: float) -> void:
 
 func _toss() -> void:
 	if Game.bag.popcorn <= 0:
+		if Game.bag.slush > 0:
+			Game.bag.slush -= 1
+			Game.money_changed.emit()
+			Game.say(["Too fast. Your whole forehead goes white and quiet for a second. Worth it.", "Cherry, all the way down to your shoes.", "The straw makes the noise that means it's over."].pick_random())
+			return
 		if Game.bag.snowcone > 0:
 			Game.bag.snowcone -= 1
 			Game.money_changed.emit()
@@ -223,6 +229,13 @@ func _physics_process(d: float) -> void:
 		else:
 			global_position.x = old.x
 			global_position.z = old.z
+	if active and not Game.EDGE.has_point(Vector2(global_position.x, global_position.z)):
+		var e := Game.EDGE
+		global_position.x = clampf(global_position.x, e.position.x, e.end.x)
+		global_position.z = clampf(global_position.z, e.position.y, e.end.y)
+		if Time.get_ticks_msec() > _edge_said + 20000:
+			_edge_said = Time.get_ticks_msec()
+			Game.say("That's far enough. Everything you want today is back at the park.", "", 5.0)
 	var fy := Game.floor_y(global_position.x, global_position.z)
 	if global_position.y < fy - 0.5: global_position.y = fy + 0.05
 	var sp := Vector2(global_position.x - old.x, global_position.z - old.z).length() / d
@@ -244,7 +257,7 @@ func _physics_process(d: float) -> void:
 
 
 func _foot(hard: bool) -> void:
-	var s := "grass" if Game.surface(global_position.x, global_position.z) in ["grass", "dirt"] and not Game.on_dock(Vector2(global_position.x, global_position.z)) else "hard"
+	var s := "grass" if not Game.indoors(global_position) and Game.surface(global_position.x, global_position.z) in ["grass", "dirt"] and not Game.on_dock(Vector2(global_position.x, global_position.z)) else "hard"
 	Game.play_at("step_%s%d" % [s, randi() % 4], global_position, -13 if hard else -18, randf_range(0.92, 1.08), 12)
 
 

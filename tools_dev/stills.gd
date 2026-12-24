@@ -190,3 +190,96 @@ func s_two():
 	await go(9, 90, Vector2(-14, 150)); await shot("walk", 2)
 	await go(24, 197.5, Vector2(40, 199)); pl.pitch = -.42; await shot("shore", 3)
 	await s_circle()
+
+
+func s_town():
+	await go(-232, 455, Vector2(-222, 475)); await shot("t_store", 3)
+	await go(-249, 60, Vector2(-262, -20)); await shot("t_500", 2)
+	await go(-150, 540, Vector2(-100, 531)); await shot("t_sherman", 2)
+	await go(212, 420, Vector2(260, 460)); await shot("t_700", 2)
+	await go(290, 610, Vector2(300, 560)); await shot("t_ball", 2)
+
+
+## One of each kind of house from its own front walk.
+func s_house():
+	var seen := {}
+	for r in Game.town.buildings:
+		if seen.has(r[6]) or absf(r[0]) > 400 or absf(r[1]) > 600 or int(r[7]) % 10 < 2: continue
+		seen[r[6]] = true
+		var f := Vector2(sin(r[4]), cos(r[4]))
+		var p: Vector2 = Vector2(r[0], r[1]) + f * (r[3] * 0.5 + 9.0) + f.orthogonal() * 5.0
+		await go(p.x, p.y, Vector2(r[0], r[1])); pl.pitch = 0.08; await shot("h_" + r[6], 2)
+
+
+func s_cars():
+	for i in 200: m.get_node("Traffic")._process(0.1)
+	await go(212, 420, Vector2(240, 470)); pl.pitch = -.05; await shot("c_700", 2)
+	await go(-233, 424, Vector2(-250, 460)); await shot("c_500", 2)
+	await go(-150, 526, Vector2(-110, 531)); await shot("c_park", 2)
+	var t: Traffic = m.get_node("Traffic")
+	var i := 0
+	for k in Traffic.KINDS:
+		t.park(-20 + i * 3.2, -20, 0.5, k, i)
+		i += 1
+	await go(-12, -11, Vector2(-12, -20)); pl.pitch = -.12; await shot("c_kinds", 2)
+
+
+func s_store():
+	await go(-228, 458, Vector2(-216, 476)); await shot("st_out", 2)
+	await go(-220.5, 470, Vector2(-214, 478)); await shot("st_front", 2)
+	await go(-214.6, 476, Vector2(-203, 474)); pl.global_position.y = 2.62; await shot("st_in", 2)
+	await go(-207, 477, Vector2(-211, 482)); pl.global_position.y = 2.62; await shot("st_dot", 2)
+	await go(-205, 472.5, Vector2(-208, 468)); pl.global_position.y = 2.62; await shot("st_slush", 2)
+	await go(-202.3, 477.2, Vector2(-201.5, 484)); pl.global_position.y = 2.62; await shot("st_back", 2)
+	await go(-201.5, 473, Vector2(-203, 468)); pl.global_position.y = 2.62; await shot("st_cold", 2)
+
+
+func s_newfolk():
+	var cr: Node = m.get_node("Crowd")
+	for q in [["raven", "stand2", -20.0], ["raven", "walk", -18.6], ["bear", "stand", -17.0], ["bear", "flowA", -15.4]]:
+		var n: NPC = cr.add(q[0], q[1], q[2], -20, 0.0)
+		n.set_process(false)
+	await go(-17.7, -15.2, Vector2(-17.7, -20)); pl.pitch = -.12; await shot("nf_front", 2)
+	await go(-17.7, -24.2, Vector2(-17.7, -20)); pl.pitch = -.12; await shot("nf_back", 2)
+	await go(-20.4, -17.6, Vector2(-19.3, -20)); pl.pitch = -.1; await shot("nf_raven", 2)
+
+
+func s_trip():
+	var tr: Trip = m.get_node("Trip")
+	Book.me.open(4); await shot("tr_book0", 2); Book.me.ask = true; await shot("tr_book", 1); Book.me._flip(false)
+	tr.begin()
+	for q in [["tr_a", 70.0, 30, 100, Vector2(80, 112)], ["tr_b", 300.0, 60, 95, Vector2(83, 112)], ["tr_c", 420.0, 20, 180, Vector2(90, 260)], ["tr_d", 520.0, 3, 40, Vector2(3, -100)]]:
+		await go(q[2], q[3], q[4]); tr.t = q[1]; tr._next = 0.0
+		for i in 14: await get_tree().process_frame
+		await shot(q[0], 2)
+
+
+func s_folk():
+	print("people ", m.get_node("Crowd").npcs.size())
+	await go(-14, 437, Vector2(-20.5, 442)); await shot("fo_lemon", 2)
+	await go(-88, 437, Vector2(-100, 450)); await shot("fo_mow", 2)
+	await go(276, 458, Vector2(300, 480)); await shot("fo_ball", 2)
+	await go(-226, 474, Vector2(-216, 480)); await shot("fo_store", 2)
+	await go(-150, 440, Vector2(-160, 452)); await shot("fo_merle", 2)
+	await go(47, 137, Vector2(40, 131)); await shot("fo_fam", 2)
+	await go(35, 106, Vector2(41, 109)); await shot("fo_raven", 2)
+	await go(93, 120, Vector2(95.5, 125.5)); await shot("fo_bear", 2)
+
+
+func s_folk2():
+	await go(-17, 437.5, Vector2(-20.5, 442)); await shot("fo_lemon", 2)
+	await go(-154, 442.5, Vector2(-157, 447)); await shot("fo_merle", 2)
+	await go(-60, 442, Vector2(-90, 444)); await shot("fo_walk", 2)
+	await go(-215, 440, Vector2(-160, 432)); for i in 60: await get_tree().process_frame
+	await shot("fo_cars", 2)
+
+
+func s_gl():
+	await go(-214.6, 476, Vector2(-203, 474)); pl.global_position.y = 2.62; await shot("gl_in", 2)
+	await go(-150, 440, Vector2(-215, 446)); await shot("gl_street", 2)
+	var tr: Trip = m.get_node("Trip")
+	tr.begin()
+	for q in [["gl_a", 300.0, 45, 80, Vector2(83, 112)], ["gl_b", 430.0, 20, 180, Vector2(90, 260)]]:
+		await go(q[2], q[3], q[4]); tr.t = q[1]; tr._next = 0.0
+		for i in 14: await get_tree().process_frame
+		await shot(q[0], 2)

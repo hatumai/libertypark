@@ -95,6 +95,11 @@ func _process(d: float) -> void:
 
 
 func _text(f: Font, p: Vector2, s: String, size: int, col: Color, align := HORIZONTAL_ALIGNMENT_LEFT, w := -1.0, shade := true) -> void:
+	if Game.trip > 0.12 and s.length() > 1:
+		var tw := f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+		var ox := 0.0 if align == HORIZONTAL_ALIGNMENT_LEFT else ((w - tw) * (0.5 if align == HORIZONTAL_ALIGNMENT_CENTER else 1.0))
+		Trip.wave(c, f, p + Vector2(ox, 0), s, size, col, Game.trip, p.y * 0.01, shade)
+		return
 	if shade: c.draw_string_outline(f, p, s, align, w, size, 5, Color(INK, 0.55 * col.a))
 	c.draw_string(f, p, s, align, w, size, col)
 
@@ -115,7 +120,7 @@ func _draw_all() -> void:
 	if camcorder: _draw_cam(S)
 	var prompt := ""
 	if pl.seat and pl.ride and pl.ride.has_method("leave_label"): prompt = pl.ride.leave_label()
-	elif not pl.near.is_empty(): prompt = pl.label_of(pl.near)
+	elif not pl.near.is_empty(): prompt = Trip.me.reword(pl.label_of(pl.near))
 	if prompt != "":
 		var w := body.get_string_size(prompt, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x
 		var x := S.x / 2 - (w + 40) / 2 if not pl.seat else S.x - w - 76
@@ -139,16 +144,23 @@ func _draw_all() -> void:
 		var h := body.get_multiline_string_size(_msg, HORIZONTAL_ALIGNMENT_CENTER, w, 23).y
 		var y := S.y - 62 - h if not (bongos and bongos.playing) else 150.0
 		if _who: _text(body, Vector2(S.x / 2 - w / 2, y - 6), _who, 18, Color(1.0, 0.76, 0.45, a), HORIZONTAL_ALIGNMENT_CENTER, w)
-		c.draw_multiline_string_outline(body, Vector2(S.x / 2 - w / 2, y + 22), _msg, HORIZONTAL_ALIGNMENT_CENTER, w, 23, -1, 6, Color(INK, 0.6 * a))
-		c.draw_multiline_string(body, Vector2(S.x / 2 - w / 2, y + 22), _msg, HORIZONTAL_ALIGNMENT_CENTER, w, 23, -1, Color(CREAM, a))
+		if Game.trip > 0.12:
+			var ls := Trip.fold(body, _msg, w, 23)
+			for i in ls.size(): _text(body, Vector2(S.x / 2 - w / 2, y + 22 + i * 28), ls[i], 23, Color(CREAM, a), HORIZONTAL_ALIGNMENT_CENTER, w)
+		else:
+			c.draw_multiline_string_outline(body, Vector2(S.x / 2 - w / 2, y + 22), _msg, HORIZONTAL_ALIGNMENT_CENTER, w, 23, -1, 6, Color(INK, 0.6 * a))
+			c.draw_multiline_string(body, Vector2(S.x / 2 - w / 2, y + 22), _msg, HORIZONTAL_ALIGNMENT_CENTER, w, 23, -1, Color(CREAM, a))
 	var bag := ""
 	if Game.bag.popcorn > 0: bag += "Popcorn %d" % Game.bag.popcorn
 	if Game.bag.snowcone > 0: bag += ("   " if bag else "") + "Snow cone %d" % Game.bag.snowcone
+	if Game.bag.slush > 0: bag += ("   " if bag else "") + "Slush %d" % Game.bag.slush
 	if Game.finds.size() > 0: bag += ("   " if bag else "") + "Pocket finds %d" % Game.finds.size()
 	if _money_t > 0.0 or bag != "":
 		var x := 26.0
 		if _money_t > 0.0: _text(disp, Vector2(x, S.y - 30), "$%.2f" % Game.cash, 30, Color(CREAM, clampf(_money_t, 0, 1)))
 		if bag: _text(body, Vector2(x, S.y - 70 if _money_t > 0.0 else S.y - 30), bag, 18, CREAM)
+	if (Book.TITLE in Game.finds or Book.has_paper()) and _money_t > 0.0 and not Book.showing(): _text(body, Vector2(26, S.y - 100), "B  " + ("Look at the bit of paper" if Book.has_paper() else "Read Raven's book"), 17, GOLD)
+	if Book.showing(): return
 	if not camcorder: _draw_quests()
 	if not camcorder and not Game.talk.npc: _draw_marks(S)
 	if Discman.is_on(): _draw_disc(S)

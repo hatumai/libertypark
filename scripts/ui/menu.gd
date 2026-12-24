@@ -140,6 +140,12 @@ func _main() -> void:
 		_slider(v, "Walk speed", 0.5, 1.6, Game.pace, func(x):
 			Game.pace = x
 			Game.save_settings())
+		var cb := _btn(v, "", func():
+			Game.calm = not Game.calm
+			Game.save_settings()
+			_refresh())
+		cb.name = "Calm"
+		cb.tooltip_text = "Gentler colors and movement whenever the picture gets strange. Nothing in the game flashes."
 		var row0 := HBoxContainer.new()
 		v.add_child(row0)
 		_btn(row0, "Full screen", func(): DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN))
@@ -179,6 +185,7 @@ func _gap(n: float, wide := false) -> Control:
 func _refresh() -> void:
 	for id in ["main", "pause"]:
 		if pages.has(id): (pages[id].find_child("Quality", true, false) as Button).text = "Graphics: " + QUAL[Game.quality]
+		if pages.has(id): (pages[id].find_child("Calm", true, false) as Button).text = "Visual effects: " + ("calmer" if Game.calm else "full")
 
 
 func _pick(n: int) -> void:

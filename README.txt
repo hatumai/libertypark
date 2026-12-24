@@ -1,4 +1,4 @@
-LIBERTY PARK, first playable version
+LIBERTY PARK, version 0.4
 
 LINUX (Linux Mint)
 1. Unzip LibertyPark-linux.zip.
@@ -24,6 +24,10 @@ People: press E to talk to anyone, T while you are on a ride or boat.
 Stand: popcorn (toss it with F for squirrels and ducks) and snow cones.
 Pond: paddleboats at the dock.
 Discman: Q, next song R. To hear your own songs, choose "Add your own music" on the title or pause screen and put mp3, ogg or wav files in the folder that opens.
+Streets: you can walk one block out from the park on every side. The Lucky Penny Food Mart is on the corner across from the park's southwest end. Go in, and look behind the staff door.
+Raven: black trench coat, on the lawn between the start and the drums. He has a book for you. B opens it.
+Brother Bear: the big one in tie-dye, by the drum circle.
+If the picture ever gets strange and you would like it gentler, choose "Visual effects: calmer" on the pause screen.
 Camcorder: C. Third person: V. Jog too long and the CD skips.
 
 TO EDIT IT

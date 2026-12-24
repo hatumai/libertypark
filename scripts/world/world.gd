@@ -2,6 +2,7 @@ extends Node3D
 ## Ground, water, sky, skyline, trees and the grass that follows the player.
 
 const TREE_LOD0 := [24.0, 38.0, 60.0]
+const TREE_FAR := [260.0, 420.0, 800.0]
 const SHADOW_DIST := [42.0, 95.0, 150.0]
 const LEAF := {
 	"cottonwoodA": ["cottonwood", "willow", Color(1.0, 1.0, 1.0)], "cottonwoodB": ["cottonwood", "willow", Color(0.92, 1.0, 0.95)],
@@ -9,6 +10,7 @@ const LEAF := {
 	"small": ["ash", "oak", Color(0.9, 0.85, 0.7)], "pineA": ["pine", "pine", Color(0.8, 0.9, 0.85)], "pineB": ["pine", "pine", Color(0.85, 0.95, 0.9)], "bush": ["ash", "oak", Color(0.8, 0.9, 0.8)],
 }
 var rect := Vector4()
+var town_rect := Vector4()
 var noise: Texture2D
 var sun: DirectionalLight3D
 var env: Environment
@@ -17,6 +19,8 @@ var blade_mat: ShaderMaterial
 var tree_xf := []  # [Transform3D, kind] for squirrels to use
 var sun_dir := Vector3.ZERO
 var mirror: Node
+var _blade_maps := []
+var _blade_i := 0
 var _trees_lod0: Array[MeshInstance3D] = []
 var _trees_lod1: Array[MeshInstance3D] = []
 
@@ -98,72 +102,95 @@ func _ground() -> void:
 		sm.set_shader_parameter(q[0], arr)
 	sm.set_shader_parameter("map_rect", rect)
 	sm.set_shader_parameter("shade_from", SHADOW_DIST[Game.quality])
-	var c := 25
-	for cz in range(0, Game.gnz - 1, c):
-		for cx in range(0, Game.gnx - 1, c):
-			_chunk(cx, cz, mini(c, Game.gnx - 1 - cx), mini(c, Game.gnz - 1 - cz), sm)
-	# skirt of city ground out to the mountains
+	_land(Game.heights, Game.gx0, Game.gz0, Game.gnx, Game.gnz, 25, sm)
+	# the streets around it: same material with a coarser map, and a hole where the park is
+	var g: Dictionary = Game.town.grid
+	var tm := sm.duplicate() as ShaderMaterial
+	tm.set_shader_parameter("mask_a", load("res://assets/data/town_a.png"))
+	tm.set_shader_parameter("mask_b", load("res://assets/data/town_b.png"))
+	town_rect = Vector4(g.x0, g.z0, (g.nx - 1) * 2.0, (g.nz - 1) * 2.0)
+	tm.set_shader_parameter("map_rect", town_rect)
+	_land(Game.town_h, g.x0, g.z0, int(g.nx), int(g.nz), 53, tm, true)
+	_skirt(g, tm)
+
+
+## Everything past the last street: level for a while, then sloping off to the foot of the mountains.
+func _skirt(g: Dictionary, mat: Material) -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var ring_in := []
-	for i in Game.gnx: ring_in.append(Vector2i(i, 0))
-	for i in range(1, Game.gnz): ring_in.append(Vector2i(Game.gnx - 1, i))
-	for i in range(Game.gnx - 2, -1, -1): ring_in.append(Vector2i(i, Game.gnz - 1))
-	for i in range(Game.gnz - 2, 0, -1): ring_in.append(Vector2i(0, i))
-	var v := PackedVector3Array()
-	for q in ring_in:
-		var x: float = Game.gx0 + q.x * Game.gstep
-		var z: float = Game.gz0 + q.y * Game.gstep
-		var y: float = Game.heights[q.y * Game.gnx + q.x]
-		v.append(Vector3(x, y, z))
-		var o := Vector2(x, z)
-		var f := o.normalized() * 1500.0
-		v.append(Vector3(f.x, 4.0 + f.x * 0.012, f.y))
-	for i in ring_in.size():
-		var j := (i + 1) % ring_in.size()
-		for k in [i * 2, i * 2 + 1, j * 2 + 1, i * 2, j * 2 + 1, j * 2]:
-			st.set_normal(Vector3.UP)
-			st.add_vertex(v[k])
+	var nx := int(g.nx)
+	var nz := int(g.nz)
+	var ring: Array[Vector2i] = []
+	for i in nx: ring.append(Vector2i(i, 0))
+	for i in range(1, nz): ring.append(Vector2i(nx - 1, i))
+	for i in range(nx - 2, -1, -1): ring.append(Vector2i(i, nz - 1))
+	for i in range(nz - 2, 0, -1): ring.append(Vector2i(0, i))
+	var rows := [[], [], []]
+	for q in ring:
+		var x: float = g.x0 + q.x * 2.0
+		var z: float = g.z0 + q.y * 2.0
+		var y: float = Game.town_h[q.y * nx + q.x]
+		var c := Vector2(x / 530.0, (z + 30.0) / 720.0)
+		var o := Vector2(signf(c.x) if absf(c.x) > 0.998 else c.x, signf(c.y) if absf(c.y) > 0.998 else c.y)
+		rows[0].append(Vector3(x, y, z))
+		rows[1].append(Vector3(o.x * 930.0, y, o.y * 1120.0 - 30.0))
+		var f := o.normalized() * 1900.0
+		rows[2].append(Vector3(f.x, 4.0 + f.x * 0.012, f.y))
+	for r in 2:
+		for i in ring.size():
+			var j := (i + 1) % ring.size()
+			for v in [rows[r][i], rows[r + 1][i], rows[r + 1][j], rows[r][i], rows[r + 1][j], rows[r][j]]:
+				st.set_normal(Vector3.UP)
+				st.add_vertex(v)
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
-	mi.material_override = sm
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)
+
+
+func _land(H: PackedFloat32Array, x0: float, z0: float, W: int, D: int, c: int, mat: Material, hole := false) -> void:
+	for cz in range(0, D - 1, c):
+		for cx in range(0, W - 1, c):
+			_chunk(H, x0, z0, W, D, cx, cz, mini(c, W - 1 - cx), mini(c, D - 1 - cz), mat, hole)
 	# physics uses the very same grid
 	var hs := HeightMapShape3D.new()
-	hs.map_width = Game.gnx
-	hs.map_depth = Game.gnz
-	var hm := PackedFloat32Array(Game.heights)
+	hs.map_width = W
+	hs.map_depth = D
+	var hm := PackedFloat32Array(H)
 	for i in hm.size(): hm[i] /= Game.gstep
 	hs.map_data = hm
 	var cs := CollisionShape3D.new()
 	cs.shape = hs
 	cs.scale = Vector3.ONE * Game.gstep
 	var sb := StaticBody3D.new()
-	sb.position = Vector3(rect.x + rect.z * 0.5, 0, rect.y + rect.w * 0.5)
+	sb.position = Vector3(x0 + (W - 1) * Game.gstep * 0.5, 0, z0 + (D - 1) * Game.gstep * 0.5)
 	sb.add_child(cs)
 	add_child(sb)
 
 
-func _chunk(cx: int, cz: int, nx: int, nz: int, mat: Material) -> void:
+func _chunk(H: PackedFloat32Array, x0: float, z0: float, W: int, D: int, cx: int, cz: int, nx: int, nz: int, mat: Material, hole: bool) -> void:
 	var v := PackedVector3Array()
 	var n := PackedVector3Array()
 	var ix := PackedInt32Array()
-	var H := Game.heights
-	var W := Game.gnx
+	var px0 := int((Game.gx0 - x0) / 2.0)
+	var pz0 := int((Game.gz0 - z0) / 2.0)
 	for z in nz + 1:
 		for x in nx + 1:
 			var gx := cx + x
 			var gz := cz + z
-			v.append(Vector3(Game.gx0 + gx * 2.0, H[gz * W + gx], Game.gz0 + gz * 2.0))
+			v.append(Vector3(x0 + gx * 2.0, H[gz * W + gx], z0 + gz * 2.0))
 			var l := H[gz * W + maxi(gx - 1, 0)]
 			var r := H[gz * W + mini(gx + 1, W - 1)]
 			var u := H[maxi(gz - 1, 0) * W + gx]
-			var d := H[mini(gz + 1, Game.gnz - 1) * W + gx]
+			var d := H[mini(gz + 1, D - 1) * W + gx]
 			n.append(Vector3(l - r, 4.0, u - d).normalized())
 	for z in nz:
 		for x in nx:
+			if hole and cx + x >= px0 and cx + x < px0 + Game.gnx - 1 and cz + z >= pz0 and cz + z < pz0 + Game.gnz - 1: continue
 			var a := z * (nx + 1) + x
 			ix.append_array([a, a + 1, a + nx + 1, a + 1, a + nx + 2, a + nx + 1])
+	if ix.is_empty(): return
 	var arr := []
 	arr.resize(Mesh.ARRAY_MAX)
 	arr[Mesh.ARRAY_VERTEX] = v
@@ -309,13 +336,13 @@ func _trees() -> void:
 	var far := {}
 	var body := StaticBody3D.new()
 	add_child(body)
-	for t in Game.data.trees:
+	for t in Game.data.trees + Game.town.trees + Game.town.belt.map(func(q): return q + [1]):
 		var kind: String = t[3]
 		var xf := Transform3D(Basis(Vector3.UP, t[4]).scaled(Vector3.ONE * float(t[5])), Vector3(t[0], t[1], t[2]))
 		if t.size() > 6:
 			far.get_or_add(kind, []).append(xf)
 			continue
-		tree_xf.append([xf, kind])
+		if Game.in_park(t[0], t[2]): tree_xf.append([xf, kind])
 		for lod in 2:
 			var mi := MeshInstance3D.new()
 			mi.mesh = meshes[kind][lod]
@@ -367,12 +394,13 @@ func _blades() -> void:
 	blade_mat = ShaderMaterial.new()
 	blade_mat.shader = load("res://shaders/blades.gdshader")
 	var hi := Image.create_from_data(Game.gnx, Game.gnz, false, Image.FORMAT_RF, Game.heights.to_byte_array())
-	blade_mat.set_shader_parameter("height_t", ImageTexture.create_from_image(hi))
-	blade_mat.set_shader_parameter("mask_a", load("res://assets/data/mask_a.png"))
-	blade_mat.set_shader_parameter("mask_b", load("res://assets/data/mask_b.png"))
+	var g: Dictionary = Game.town.grid
+	var ti := Image.create_from_data(int(g.nx), int(g.nz), false, Image.FORMAT_RF, Game.town_h.to_byte_array())
+	_blade_maps = [
+		{"height_t": ImageTexture.create_from_image(hi), "mask_a": load("res://assets/data/mask_a.png"), "mask_b": load("res://assets/data/mask_b.png"), "map_rect": rect, "grid_n": Vector2(Game.gnx, Game.gnz)},
+		{"height_t": ImageTexture.create_from_image(ti), "mask_a": load("res://assets/data/town_a.png"), "mask_b": load("res://assets/data/town_b.png"), "map_rect": town_rect, "grid_n": Vector2(g.nx, g.nz)}]
 	blade_mat.set_shader_parameter("noise_t", noise)
-	blade_mat.set_shader_parameter("map_rect", rect)
-	blade_mat.set_shader_parameter("grid_n", Vector2(Game.gnx, Game.gnz))
+	_use_blades(0)
 	blades = MultiMeshInstance3D.new()
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -392,6 +420,11 @@ func _blades() -> void:
 	add_child(blades)
 
 
+func _use_blades(i: int) -> void:
+	_blade_i = i
+	for k in _blade_maps[i]: blade_mat.set_shader_parameter(k, _blade_maps[i][k])
+
+
 func apply_quality() -> void:
 	var q := Game.quality
 	for m in _trees_lod0:
@@ -400,6 +433,7 @@ func apply_quality() -> void:
 	for m in _trees_lod1:
 		m.visibility_range_begin = TREE_LOD0[q]
 		m.visibility_range_begin_margin = 3.0
+		m.visibility_range_end = TREE_FAR[q]
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if q == 0 else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sun.directional_shadow_max_distance = SHADOW_DIST[q]
 	# a wide sun gives edges that soften with distance from whatever casts them; below High a plain blur stands in
@@ -408,6 +442,8 @@ func apply_quality() -> void:
 	RenderingServer.global_shader_parameter_set("detail", [0.6, 1.0, 1.0][q])
 	People.skin_quality(q)
 	if mirror: mirror.set_quality(q)
+	var town := get_parent().get_node_or_null("Town")
+	if town: town.set_quality(q)
 	RenderingServer.directional_shadow_atlas_set_size([2048, 4096, 8192][q], true)
 	RenderingServer.directional_soft_shadow_filter_set_quality([RenderingServer.SHADOW_QUALITY_SOFT_LOW, RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM, RenderingServer.SHADOW_QUALITY_SOFT_HIGH][q])
 	env.ssao_enabled = q >= 1
@@ -443,4 +479,8 @@ func apply_quality() -> void:
 func _process(_d: float) -> void:
 	if Game.quality > 0:
 		var cam := get_viewport().get_camera_3d()
-		if cam: blade_mat.set_shader_parameter("center", cam.global_position)
+		if cam:
+			var p := cam.global_position
+			blade_mat.set_shader_parameter("center", p)
+			var i := 0 if Game.in_park(p.x, p.z) else 1
+			if i != _blade_i: _use_blades(i)

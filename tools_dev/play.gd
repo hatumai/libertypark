@@ -48,7 +48,7 @@ func _ready():
 	await snap("title")
 	m.menu.start.emit()
 	await wait(0.2)
-	for t in ["walk", "talk", "quest", "quests", "ferris", "carousel", "swings", "boat", "bongo", "disc", "animals", "misc"]:
+	for t in ["walk", "talk", "quest", "quests", "ferris", "carousel", "swings", "boat", "bongo", "disc", "animals", "misc", "trip", "store", "traffic"]:
 		if only != "" and not t in only.split(","): continue
 		print(t)
 		await call("t_" + t)
@@ -160,6 +160,10 @@ func t_quest():
 			if b.done: break
 			var before := b.got
 			ui.open(n)
+			while not ui.menu: ui._next()
+			if ui.choices.size():
+				ui._t = 99.0; ui.pick(0)
+				while not ui.menu: ui._next()
 			var at := n.scripts.size() + Quests.for_person(n).find(b)
 			ui._t = 99.0; ui.pick(at); n_asked += 1
 			for q in 8:
@@ -229,7 +233,7 @@ func off(r: Ride):
 
 func t_ferris():
 	var r = await ride("Ferris")
-	var top := 0.0
+	var top := 0.0; var fx0 := AudioServer.get_bus_effect_count(AudioServer.get_bus_index("World")) - 3
 	var y0: float = pl.global_position.y
 	var shot := false
 	for i in 120:
@@ -510,3 +514,121 @@ func t_quests():
 	print(Quests.log_text())
 	Quests.reset(); Game.cash = 20.0; Game.finds.clear()
 	ok("reset", Quests.active().is_empty() and Quests.all[1].giver.person == "Marcy")
+
+func _who(alias: String) -> NPC:
+	return m.get_node("Crowd").npcs.filter(func(n): return n.alias == alias)[0]
+
+## Talk through whatever is being said until there is something to pick.
+func _hear() -> String:
+	var r := ""
+	for i in 12:
+		r += Game.talk.text + " "
+		Game.talk._t = 99.0
+		if Game.talk.menu: break
+		Game.talk._next()
+	return r
+
+func t_trip():
+	var ui = Game.talk
+	var trip: Trip = m.get_node("Trip")
+	var rv := _who("Raven")
+	await go(rv.position.x + 1.4, rv.position.z, Vector2(rv.position.x, rv.position.z))
+	rv.talk(); print("    ", _hear()); ok("got the book", Book.TITLE in Game.finds and Game.finds.size() == 1, str(Game.finds)); ui.close()
+	rv.talk(); _hear(); ok("only one book", Game.finds.size() == 1); ui.close()
+	await tap("book"); ok("book opens", Book.showing())
+	for i in 5: await tap("use")
+	ok("paper found", Book.has_paper() and Book.me.ask)
+	Book.me.choose(2); ok("saved", Book.has_paper() and not Book.showing() and not pl.chatting)
+	# who can be offered it
+	var cr: Array = m.get_node("Crowd").npcs
+	ok("never kids or police", cr.all(func(n): return not (Talk.PERSONA.get(n.who, "") == "kid" or n.who == "cop") or not Book.me.can_give(n)))
+	var hip: NPC = cr.filter(func(n): return n.who == "hippie" and Book.me.can_give(n))[0]
+	hip.talk(); _hear(); ui.pick(ui.options().find(Book.GIVE)); print("    ", _hear()); ok("given", not Book.has_paper()); ui.close()
+	var de: NPC = cr.filter(func(n): return n.title == "Guy in the beanie")[0]
+	var cash: float = Game.cash
+	de.talk(); _hear(); ui.pick(ui.options().find("Five dollars for the very small stationery.")); print("    ", _hear()); ok("stationery", Book.has_paper() and is_equal_approx(Game.cash, cash - 5.0)); ui.close()
+	await tap("book"); Book.me.choose(3); ok("tossed", not Book.has_paper())
+	Game.finds.append(Book.PAPER); await tap("book"); ok("paper opens", Book.me.ask); Book.me.choose(0)
+	ok("begun", trip.on() and not Book.has_paper())
+	var top := 0.0; var fx0 := AudioServer.get_bus_effect_count(AudioServer.get_bus_index("World")) - 3
+	for at in [5.0, 61.0, 160.0, 400.0, 720.0, 800.0, 899.5]:
+		trip.t = at; trip._next = 0.0
+		await wait(0.6)
+		top = maxf(top, trip.level)
+		print("    %4d s level %.2f  %s" % [at, trip.level, trip.shown[-1].text if trip.shown.size() else ""])
+		if at == 400.0:
+			var n: NPC = cr.filter(func(q): return q.global_position.distance_to(pl.global_position) > 60.0)[0]
+			ok("people ride the hills", n.p.root.position.y != 0.0, str(n.p.root.position.y)); ok("prompt reworded", trip.reword("Talk to Raven") == "Become Raven")
+	ok("full strength", top > 0.85, str(top)); ok("over", not trip.on() and Game.trip == 0.0 and pl.cam.fov == 70.0 and AudioServer.get_bus_effect_count(AudioServer.get_bus_index("World")) == fx0, str([trip.t, Game.trip, pl.cam.fov, AudioServer.get_bus_effect_count(AudioServer.get_bus_index("World"))]))
+	# nothing in the game's words says what it was
+	var bad := []
+	for f in ["assets/talk/people.txt", "assets/talk/doing.txt", "assets/talk/folks.txt", "assets/talk/thoughts.txt", "CREDITS.txt", "scripts/ui/book.gd", "scripts/world/trip.gd"]:
+		var re := RegEx.create_from_string("(?i)\\b(lsd|acid|tabs?|dos(e|ing)|drugs?|psychedelic|tripping|hallucin\\w*|blotter|stoned)\\b")
+		for h in re.search_all(FileAccess.get_file_as_string("res://" + f)): bad.append(f + ":" + h.get_string())
+	ok("never named", bad.is_empty(), str(bad))
+	print(" brother bear")
+	var bear := _who("Brother Bear"); var said := {}
+	bear.talk(); _hear()
+	for i in 40: ui.pick(i % 4); said[_hear()] = true
+	ok("forty different", said.size() == 40, str(said.size())); ui.close()
+	print(" families")
+	var fam := cr.filter(func(n): return n.title == "Rainbow family"); Game.cash = 60.0
+	ok("families", fam.size() == 14, str(fam.size()))
+	for n in fam:
+		n.talk(); var h := _hear()
+		if not h.to_lower().contains("family") or not h.contains("?") or ui.choices.size() != 3: ok("asks " + n.alias, false, h)
+		var had := Game.finds.size(); ui.pick(0); _hear()
+		for i in n.scripts.size(): ui.pick(i); _hear()
+		if Game.finds.size() == had: ok("sells " + n.alias, false, str(n.scripts))
+		ui.close(); Game.cash = 60.0
+	print("    ", Game.finds)
+	Game.finds.clear(); Game.keys.clear(); Game.cash = 20.0
+
+func t_store():
+	var st: Store = m.get_node("Store")
+	await go(-219, 476, Vector2(-210, 476))
+	Input.action_press("forward"); await wait(1.5); Input.action_release("forward")
+	ok("door in reach", pl.near.size() > 0 and pl.label_of(pl.near).contains("door"), pl.label_of(pl.near) if pl.near else "none " + str(pl.global_position))
+	await tap("use"); await wait(0.7)
+	Input.action_press("forward"); await wait(1.6); Input.action_release("forward")
+	var q := st.to_local(pl.global_position)
+	for i in pl.get_slide_collision_count(): var k: KinematicCollision3D = pl.get_slide_collision(i); print("   hit ", k.get_collider().get_parent().name, " ", st.to_local(k.get_position()), k.get_normal())
+	ok("walked in", absf(q.x) < Store.HW and absf(q.y) < 0.2, str(q))
+	# staff door from the shop side
+	pl.global_position = st.to_global(Vector3(3.6, 0.1, 4.15)); pl.yaw = -PI / 2; await wait(0.3)
+	print("    ", pl.label_of(pl.near) if pl.near else "none"); await tap("use"); await wait(0.8)
+	Input.action_press("forward"); await wait(1.2); Input.action_release("forward")
+	q = st.to_local(pl.global_position); ok("in the back room", q.x > 4.7 and q.z > -1.5, str(q))
+	var s: SlushEmergency = Quests.all.filter(func(x): return x is SlushEmergency)[0]
+	_say(s.giver, s, 0); ok("begun", s.started)
+	for p in SlushEmergency.PARTS:
+		var n: NPC = s.who[p]; ok(p + " person", Game.surface(n.position.x, n.position.z) != "water" and n.scripts.size() >= 4, "%s at %d,%d %s" % [n.alias, n.position.x, n.position.z, Game.surface(n.position.x, n.position.z)])
+		print("    ", _say(n, s, 0))
+	ok("all parts", s.got.size() == 3, str(Game.finds)); print("    ", _say(s.giver, s, 0)); ok("slush done", s.done and st.fixed, str(Game.finds))
+	Quests.reset(); Game.finds.clear(); Game.cash = 20.0
+
+func t_traffic():
+	var t: Traffic = m.get_node("Traffic")
+	for where in [Vector2(-215, 440), Vector2(200, -455), Vector2(-440, 100)]:
+		await go(where.x, where.y, Vector2(0, 0))
+		var honks := 0; var ran := 0; var hit := 0; var close := {}
+		for i in 1500:
+			var was := t.cars.map(func(c): return c.s)
+			t._process(0.05)
+			for k in t.cars.size():
+				var c = t.cars[k]
+				for st in c.lane.stops:
+					if was[k] + c.half < st[0] and c.s + c.half >= st[0] and c.s - was[k] < 3.0 and t.light(st[1]) == 2: ran += 1
+				if Vector2(c.node.position.x, c.node.position.z).distance_to(where) < 120.0: close[k] = true
+			for l in t.lanes:
+				for k in l.cars.size() - 1:
+					if l.cars[k].s - l.cars[k + 1].s < l.cars[k].half + l.cars[k + 1].half - 0.2: hit += 1
+		var moving := t.cars.filter(func(c): return c.v > 1.0).size()
+		ok("traffic at %s" % where, ran < 3 and hit == 0 and close.size() > 5 and moving > t.cars.size() / 4, "passed close in 75 s: %d, moving %d of %d, red lights run %d, overlaps %d" % [close.size(), moving, t.cars.size(), ran, hit])
+	# a person in the road
+	var c = t.cars[0]
+	for q in t.cars: if q.v > 8.0: c = q
+	pl.global_position = Vector3(c.node.position.x + sin(c.yaw) * 24.0, c.node.position.y, c.node.position.z + cos(c.yaw) * 24.0)
+	var near := 99.0
+	for i in 160: t._process(0.05); near = minf(near, Quest.plan(c.node.position, pl.global_position) - c.half)
+	ok("stops for you", c.v < 0.3 and near > 0.4, "gap %.1f m, speed %.1f" % [near, c.v])

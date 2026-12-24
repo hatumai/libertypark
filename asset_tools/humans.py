@@ -162,8 +162,10 @@ def hairtex(h,col):
         Image.fromarray(np.dstack([np.clip(c,0,255),d[...,3]]).astype('u1')).save(OUT+fn)
     return fn
 STR=dict(stick=1)
-def build(name,sex,age='young',race=None,muscle=.5,weight=.5,height=.5,skin=None,eyes='brown',hair=None,haircol=(70,45,28),brow='eyebrow001',outfit=None,top=None,bottom=None,cut=None,shoes=None,shoecol=(1,1,1),extra={},hat=None,hatcol=(.2,.3,.6),glasses=None,dreads=None,beard=None,scale=1,tex_whole=None):
+def build(name,sex,age='young',race=None,muscle=.5,weight=.5,height=.5,skin=None,eyes='brown',hair=None,haircol=(70,45,28),brow='eyebrow001',outfit=None,top=None,bottom=None,cut=None,shoes=None,shoecol=(1,1,1),extra={},hat=None,hatcol=(.2,.3,.6),glasses=None,dreads=None,beard=None,scale=1,tex_whole=None,coat=None,girth=None):
     race=race or dict(caucasian=1);P=body(sex,age,race,muscle,weight,height,extra)
+    if girth:
+        nk=P[list(grp[RIG['Neck']['head']['cube_name']])].mean(0)[1];lo=P[:,1].min();k=np.clip((nk+.6-P[:,1])/1.2,0,1)*np.clip((P[:,1]-lo)/((nk-lo)*.55),.35,1);P[:,0]*=1+(girth[0]-1)*k;P[:,2]*=1+(girth[1]-1)*k
     r0=max(race,key=race.get);skin=skin or f"{ {'child':'young','teen':'young','young':'young','mid':'middleage','old':'old'}[age]}_{r0}_{sex}"
     V0=P*.1;fl=[];g=G();prims=[]
     F=ba['faceVerts'].reshape(-1,4).astype(int);FU=ba['faceUVs'].reshape(-1,4).astype(int);UV=ba['uvs'].reshape(-1,2)
@@ -194,6 +196,7 @@ def build(name,sex,age='young',race=None,muscle=.5,weight=.5,height=.5,skin=None
             if not s.any():continue
             spec=spec or ('orig',);tag=part+'_'+''.join(str(x) for x in spec).replace(' ','').replace('(','').replace(')','').replace(',','_').replace("'",'').replace('[','').replace(']','')[:60]
             fitted.append((V,SW,fv[s],fu[s],uv,dict(name=part,tex=cloth(outfit,spec,tag),normal=nm,rough=.92,ds=True),N))
+    if coat:fitted+=coatmesh(V0,V if outfit else V0,SW if outfit else W,J,coat)
     if shoes:
         m,a=pack(f'proxies/shoes_{shoes}.pack');V,SW=fit(m,a,P);V*=.1;fv,fu,uv=quads(a);dele[a['deleteVerts']]=1
         fitted.append((V,SW,fv,fu,uv,dict(name='shoes',tex=cp(CAT['shoes'][shoes]['material']['diffuse'],512),color=(*shoecol,1),rough=.7),None))
@@ -288,3 +291,47 @@ def beardmesh(P,V0,F,beard):
     e=np.clip((mouth+.02-y)/.05,0,1)*np.clip((.075-x)/.03,.3,1)
     V=V0+N*(.0035+e[:,None]*L)+np.array([0,-1,.2])*(e*L*.7)[:,None]
     return (V,W,Fk,np.zeros_like(Fk),np.zeros((1,2)),dict(name='beard',color=(*col,1),rough=1.0,ds=True),None)
+
+def coatmesh(V0,OV,OS,J,col):
+    """long coat from the waist to the shins, open in front, with a belt and a turned-up collar"""
+    arm=[BI[b] for b in order if 'Arm' in b or 'Hand' in b or 'Thumb' in b or 'Finger' in b or b in('LeftShoulder','RightShoulder')]
+    leg=[BI[b] for b in order if 'Leg' in b or 'Foot' in b or 'Toe' in b]
+    ok=OS[:,arm].sum(1)<.12;T=OV[ok];waist=J['LowerBack'][1]+.06;hem=J['LeftLeg'][1]-.20;crotch=J['LeftUpLeg'][1]-.06
+    n=48;ys=np.concatenate([[waist],np.linspace(waist-.03,hem,13)]);gap=.16;base=None;V=[];S=[]
+    def ring(y,band=.035):
+        q=T[abs(T[:,1]-y)<band];cz=(q[:,2].max()+q[:,2].min())/2;a=np.arctan2(q[:,0],q[:,2]-cz);r=np.hypot(q[:,0],q[:,2]-cz)
+        t=np.linspace(-np.pi,np.pi,73)[:-1];R=np.array([r[abs((a-x+np.pi)%(2*np.pi)-np.pi)<.2].max(initial=0) for x in t]);R=np.where(R==0,np.median(R[R>0]),R)
+        return t,ndi_g(R),cz
+    from scipy.ndimage import gaussian_filter1d
+    ndi_g=lambda r:gaussian_filter1d(r,1.5,mode='wrap')
+    prev=None
+    for k,y in enumerate(ys):
+        d=(waist-y)/(waist-hem);t,R,cz=ring(max(y,crotch))
+        if prev is None:cz0=cz
+        R=R+.014+.085*d**.9
+        if prev is not None:R=np.maximum(R,prev)
+        prev=R;g=gap+.22*d
+        for j in range(n+1):
+            a=g+(2*np.pi-2*g)*j/n;r=np.interp((a+np.pi)%(2*np.pi)-np.pi,t,R,period=2*np.pi)*(1+.035*d*np.sin(a*9+1))
+            x=np.sin(a)*r;z=cz0+np.cos(a)*r*(1-.10*d);V.append([x,y,z])
+            w=np.zeros(len(order));l=np.clip((d-.08)*1.1,0,.62)*(1 if np.cos(a)>-.2 else .85);sd=np.clip(.5+x/.16,0,1);sd=sd*sd*(3-2*sd)
+            w[BI['LeftUpLeg']]=l*sd;w[BI['RightUpLeg']]=l*(1-sd);w[BI['Hips']]=1-l
+            if d<.08:w*=.6;w[BI['LowerBack']]+=.4
+            S.append(w)
+    m=n+1;F=[[i*m+j,(i+1)*m+j,(i+1)*m+j+1,i*m+j+1] for i in range(len(ys)-1) for j in range(n)]
+    out=[(np.array(V),np.array(S),np.array(F))]
+    # belt
+    t,R,cz=ring(waist-.01);bV=[];bF=[]
+    for y,e in((waist+.028,.016),(waist+.026,.026),(waist-.026,.028),(waist-.028,.016)):
+        for j in range(n+1):a=2*np.pi*j/n;r=np.interp((a+np.pi)%(2*np.pi)-np.pi,t,R,period=2*np.pi)+e+.004;bV.append([np.sin(a)*r,y,cz+np.cos(a)*r])
+    bF=[[i*m+j,(i+1)*m+j,(i+1)*m+j+1,i*m+j+1] for i in range(3) for j in range(n)];w=np.zeros((len(bV),len(order)));w[:,BI['Hips']]=.5;w[:,BI['LowerBack']]=.5
+    out.append((np.array(bV),w,np.array(bF)))
+    # collar, up at the back and falling to points in front
+    nk=J['Neck'];cV=[];q=24
+    for i,(rr,dy) in enumerate(((.082,-.03),(.080,.055),(.094,.058),(.112,-.012))):
+        for j in range(q+1):
+            a=.55+(2*np.pi-1.1)*j/q;f=max(np.cos(a),0);cV.append([np.sin(a)*rr*1.05,nk[1]+.02+dy*(1-.35*f)-.05*f*(i==3)-.035*f,nk[2]+.012+np.cos(a)*rr*(1.0+.12*f)])
+    cF=[[i*(q+1)+j,(i+1)*(q+1)+j,(i+1)*(q+1)+j+1,i*(q+1)+j+1] for i in range(3) for j in range(q)];w=np.zeros((len(cV),len(order)));w[:,BI['Spine1']]=.7;w[:,BI['Neck']]=.3
+    out.append((np.array(cV),w,np.array(cF)))
+    sh=[1,.55,1.15]
+    return [(v,s_,f,np.zeros_like(f),np.zeros((1,2)),dict(name='coat',color=(*[c*k for c in col],1),rough=.72,ds=True),None) for (v,s_,f),k in zip(out,sh)]

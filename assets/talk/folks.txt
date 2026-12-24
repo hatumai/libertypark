@@ -1,0 +1,80 @@
+# Raven, Brother Bear and the rainbow families.
+@raven
+>You look like somebody who wakes up tired. //Here. I've finished it, or it finished me. {book}{find The Interpretation of Dreams} //It's about what you do all night while you think you're resting.
+Aren't you hot in that coat?|Of course I'm hot. It's July. //The coat isn't about the weather.
+Why "Raven"?|My mother named me Todd. She was very tired. //The bird named me the other thing.
+What do you dream about?|A staircase in a department store. Every night it has one more step. Last night I reached Housewares.
+Have you read the whole book?|Twice. The second time, it read me. I had to put it down and go look at a wall.
+Do you come here every Sunday?|I stand near the drums, but not in the drums. Everybody should have a place like that.
+Is there something in the book?|Words, mostly. //Keep turning the pages. Things slip in between.
+What's the coat for, then?|Pockets. And so that people like you will come over and ask about it.
+@bear
+You're allowed to put it down. Whatever it is. You can pick it back up in an hour if you still want it.
+Nobody ever stood at the end of their life and wished they'd held on tighter to being right.
+A drum is just an empty thing that learned to let the emptiness sing.
+The people who hurt you were carrying something, too. That doesn't make it okay. It just makes it a longer story.
+Grief is love that still sets a place at the table.
+You keep saying you wasted those years. Brother, those years are who's standing here talking to me.
+Most folks aren't asking you to fix it. They're asking you not to leave the room.
+The tree doesn't try. It just doesn't stop.
+When you were little, somebody carried you to bed and you never knew. There's a lot of love like that. You slept right through it.
+Be careful what you practice. You're always practicing something.
+I used to think I was a big man. Then I held a baby. I've been the right size ever since.
+Fear says "what if." Love says "even if."
+You can't pour the river back up the mountain. But you can sure sit down beside it.
+Everyone you meet is somebody's whole world, walking around without a sign on.
+Silence isn't empty. It's just full of things that don't need to interrupt.
+Some doors you don't open. You just stop leaning on them.
+The apology you're waiting for might never come. Bury it kindly, and plant something on top.
+I've never once met a stranger. I've met a whole lot of people who forgot we knew each other.
+You don't find your people. You stop hiding, and they find you.
+A scar is just the body saying, "I handled it."
+If you want to know what you believe, look at what you do when you're tired.
+Forgiving somebody isn't saying it was small. It's saying you're bigger than the cage it built.
+We're all just walking each other to the edge of the firelight and back.
+The sun doesn't check who deserves the morning.
+There's a you that's never been broken. It's very quiet. It's the one that's listening right now.
+Being strong was never about how much you could lift. It's about how gently you can hold it.
+Someday will be the last time you ever do this ordinary thing. So do it like you know that.
+My grandfather planted walnuts at eighty. I asked him why. He said, "Somebody did it for me."
+You're not behind. There's no line.
+Your heart isn't breaking. It's making room, and making room is loud.
+Tell them today. The words don't get any easier, and the days don't get any longer.
+A person can be lonely in a crowd and held by an empty field. It's about whether you've let yourself arrive.
+Anger is a good smoke alarm and a terrible house.
+The past is a teacher. It's not a landlord. Quit paying it rent.
+If you could hear how the people who love you talk about you when you're gone, you'd never be mean to yourself again.
+Rest isn't something you earn. Ask the field. It goes brown every winter, and nobody calls it lazy.
+You can start over at four in the afternoon. You can start over in the middle of a sentence.
+What you do when nobody claps, that's the song.
+It's all borrowed. The breath, the body, this park. So give it back a little warmer than you got it.
+I don't know what happens after. But I've watched a whole lot of sunsets, and not one of them seemed scared.
+@family
+>Welcome home! //Hey, are you family?
+>There you are! We were just talking about you, whoever you are. //So, are you family?
+>Lovin' you, sibling. //Quick question. You family?
+>Ooh, good shoes for walking. //You part of the family?
+>Hey-ey! Sit, sit. //Are you family, or are you about to be?
+What's the rainbow family?|Nobody's in charge, everybody does the dishes, and we sleep in the woods. It's a miracle anything gets cooked, and it's always beans.
+How did you get your name?|You don't pick it. You wake up one day, and someone's calling you that, and you've turned around.
+Where do you live?|This week? A bus. It lives behind a friend's house. The friend lives behind a different house.
+Where are you all headed?|Montana, then the coast, then wherever the alternator quits.
+Do you all share everything?|Everything but toothbrushes. We learned that one together, as a family.
+What do you eat?|There's a pot. Things go in the pot. We don't ask the pot questions.
+Are you all related?|By sunburn. By beans. By that one night in Wyoming.
+What do your folks think?|My mom sends socks. She gets it more than she lets on.
+How long have you been on the road?|Since the snow melted. I don't know which snow.
+Do you miss anything?|Doors. I miss closing one. Then I look up, and I get over it.
+@wares
+What's this one?|Hemp, hand-tied, with a little quartz point. It took two sunsets. Four dollars, and it already likes you. {pay 4 Hemp bracelet with a quartz crystal}
+Are those necklaces?|Hemp choker with a glass mushroom on it. I blew the glass. Mostly on purpose. Five bucks. {pay 5 Hemp choker with a glass mushroom}
+What does the purple stone do?|Amethyst. It keeps your thoughts from sticking to each other. Three dollars, wire and all. {pay 3 Wire-wrapped amethyst}
+What smells like that?|Patchouli. I roll it myself. One dollar gets you a tiny bottle, and everybody on your next bus will know. {pay 1 Tiny bottle of patchouli}
+Did you make the anklets?|Every bead. This one has a bell, so you can't sneak up on your own life. Three dollars. {pay 3 Hemp anklet with a bell}
+What's in the pouch?|One worry stone and one don't-worry stone. Two bucks. You have to work out which is which. {pay 2 Pouch with two stones}
+How much is the dream catcher ring?|Two dollars. It's small, so it's only good for naps. {pay 2 Nap catcher}
+What are the painted rocks?|My kid paints them. This one's a ladybug, or a bus. Fifty cents. {pay 0.5 Painted rock, ladybug or bus}
+Is that moonstone?|It's labradorite, but it's been told it's moonstone its whole life, so be nice. Four dollars, on hemp. {pay 4 Hemp necklace with a labradorite}
+Do you have anything for a dollar?|For a dollar? A friendship bracelet and a genuine friendship. {pay 1 Friendship bracelet}
+Would you wrap a stone for me?|I've got one right here that's been waiting. Copper wire, river stone, three dollars. It chose you, and I just work here. {pay 3 Copper-wrapped river stone}
+What's the big crystal?|That's Gerald. Gerald isn't for sale. //Gerald has a small cousin, though. Three dollars. {pay 3 Gerald's small cousin}

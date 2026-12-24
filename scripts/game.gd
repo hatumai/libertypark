@@ -29,18 +29,27 @@ var gstep := 2.0
 var gnx := 0
 var gnz := 0
 var water_level := 0.0
+## The streets around the park: map data and its own height grid and masks.
+var town: Dictionary
+var town_h: PackedFloat32Array
+var town_a: Image
+var town_b: Image
+const EDGE := Rect2(-494, -723, 987, 1378)   # you can walk one block out from the park
 var mask_a: Image
 var mask_b: Image
 var cash := START_CASH
-var bag := {"popcorn": 0, "snowcone": 0, "tickets": 0}
+var bag := {"popcorn": 0, "snowcone": 0, "tickets": 0, "slush": 0}
 var interactables: Array[Dictionary] = []
 var player: Node3D
 var talk: Node                    # the conversation screen
+var keys := {}                    # names of the keys you carry
+var rooms: Array[Dictionary] = [] # floors of buildings you can walk into
 var finds: Array[String] = []     # little things people have given you
 var player_look := "bandtee"
 var lake: PackedVector2Array
 var islands: Array[PackedVector2Array] = []
-## 0 = sober. The LSD trip will drive this; every world shader can already read it.
+var calm := false                 # softer version of the strange part of the afternoon
+## 0 = an ordinary Sunday. trip.gd drives this and every world shader reads it.
 var trip := 0.0:
 	set(v):
 		trip = v
@@ -55,6 +64,7 @@ func _enter_tree() -> void:
 		quality = cfg.get_value("video", "quality", Quality.MEDIUM)
 		pace = cfg.get_value("play", "pace", 1.0)
 		look_speed = cfg.get_value("play", "look_speed", 0.0022)
+		calm = cfg.get_value("play", "calm", false)
 	elif RenderingServer.get_video_adapter_type() != RenderingDevice.DEVICE_TYPE_DISCRETE_GPU:
 		quality = Quality.LOW
 	for a in OS.get_cmdline_user_args():
@@ -68,6 +78,7 @@ func save_settings() -> void:
 	cfg.set_value("video", "quality", quality)
 	cfg.set_value("play", "pace", pace)
 	cfg.set_value("play", "look_speed", look_speed)
+	cfg.set_value("play", "calm", calm)
 	cfg.save("user://settings.cfg")
 
 
@@ -83,7 +94,11 @@ func load_map() -> void:
 	water_level = data.water
 	mask_a = (load("res://assets/data/mask_a.png") as Texture2D).get_image()
 	mask_b = (load("res://assets/data/mask_b.png") as Texture2D).get_image()
-	for im in [mask_a, mask_b]:
+	town = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/town.json"))
+	town_h = FileAccess.get_file_as_bytes("res://assets/data/town_h.bin").to_float32_array()
+	town_a = (load("res://assets/data/town_a.png") as Texture2D).get_image()
+	town_b = (load("res://assets/data/town_b.png") as Texture2D).get_image()
+	for im in [mask_a, mask_b, town_a, town_b]:
 		if im.is_compressed():
 			im.decompress()
 	for f in data.features:
@@ -102,19 +117,28 @@ static func pts(a: Array) -> PackedVector2Array:
 	return p
 
 
+func in_park(x: float, z: float) -> bool:
+	return x >= gx0 and z >= gz0 and x <= gx0 + (gnx - 1) * gstep and z <= gz0 + (gnz - 1) * gstep
+
+
 func h(x: float, z: float) -> float:
-	var fx := clampf((x - gx0) / gstep, 0.0, gnx - 1.001)
-	var fz := clampf((z - gz0) / gstep, 0.0, gnz - 1.001)
+	if in_park(x, z): return _height(heights, gx0, gz0, gnx, gnz, x, z)
+	return _height(town_h, town.grid.x0, town.grid.z0, int(town.grid.nx), int(town.grid.nz), x, z)
+
+
+func _height(H: PackedFloat32Array, x0: float, z0: float, nx: int, nz: int, x: float, z: float) -> float:
+	var fx := clampf((x - x0) / gstep, 0.0, nx - 1.001)
+	var fz := clampf((z - z0) / gstep, 0.0, nz - 1.001)
 	var ix := int(fx)
 	var iz := int(fz)
 	fx -= ix
 	fz -= iz
-	var i := iz * gnx + ix
+	var i := iz * nx + ix
 	# same triangle split as the ground mesh
-	var a := heights[i]
-	var b := heights[i + 1]
-	var c := heights[i + gnx]
-	var d := heights[i + gnx + 1]
+	var a := H[i]
+	var b := H[i + 1]
+	var c := H[i + nx]
+	var d := H[i + nx + 1]
 	if fx + fz < 1.0:
 		return a + (b - a) * fx + (c - a) * fz
 	return d + (c - d) * (1.0 - fx) + (b - d) * (1.0 - fz)
@@ -130,14 +154,28 @@ func _mask(im: Image, x: float, z: float) -> Color:
 	return im.get_pixel(px, pz)
 
 
+func _town_mask(im: Image, x: float, z: float) -> Color:
+	var px := clampi(int((x - town.grid.x0) * town.grid.px), 0, im.get_width() - 1)
+	var pz := clampi(int((z - town.grid.z0) * town.grid.px), 0, im.get_height() - 1)
+	return im.get_pixel(px, pz)
+
+
+func indoors(p: Vector3) -> bool:
+	for r in rooms:
+		var q: Vector3 = r.inv * p
+		if absf(q.x) < r.half.x and absf(q.z) < r.half.y and q.y > -0.5 and q.y < 7.0: return true
+	return false
+
+
 ## asphalt, concrete, dirt, grass or water
 func surface(x: float, z: float) -> String:
-	var m := _mask(mask_a, x, z)
+	var here := in_park(x, z)
+	var m := _mask(mask_a, x, z) if here else _town_mask(town_a, x, z)
 	if m.a > 0.5: return "water"
 	if m.b > 0.5: return "dirt"
 	if m.g > 0.5: return "concrete"
 	if m.r > 0.5: return "asphalt"
-	if _mask(mask_b, x, z).r > 0.5: return "asphalt"
+	if (_mask(mask_b, x, z) if here else _town_mask(town_b, x, z)).r > 0.5: return "asphalt"
 	return "grass"
 
 

@@ -1,10 +1,13 @@
 import sys,json,os,glob;sys.path.insert(0,'/home/user/tools')
 from humans import *
-for f in glob.glob(OUT+'t_*'):os.remove(f)
+ONLY=sys.argv[1:]
+if ONLY:_C=json.load(open(OUT+'cast.json'))
 W1=dict(caucasian=1);AF=dict(african=1);AS=dict(asian=1);LA=dict(caucasian=.6,asian=.4);PO=dict(asian=.55,african=.45);MX=dict(caucasian=.5,african=.5)
 BL=(1,1,1);KH=(1.45,1.2,.86);BK=(.35,.35,.38);GN=(.85,.95,.6)
 C={}
-def b(n,*a,**k):J_,h=build(n,*a,**k);C[n]=dict(h=round(h,3),hip=round(J_['Hips'][1],4),sex=a[0],age=a[1] if len(a)>1 else 'young')
+def b(n,*a,**k):
+    if ONLY and n not in ONLY:C[n]=_C[n];return
+    J_,h=build(n,*a,**k);C[n]=dict(h=round(h,3),hip=round(J_['Hips'][1],4),sex=a[0],age=a[1] if len(a)>1 else 'young')
 b('dreadman','male',weight=.3,muscle=.6,outfit='male_casualsuit04',top='none',bottom=('jeans',KH),dreads=(.40,(.36,.25,.16)),beard=((.33,.22,.13),.008))
 b('hippie','male',weight=.35,muscle=.5,height=.55,hair='long01',haircol=(125,85,50),outfit='male_casualsuit04',top=('dye','sun'),bottom=('jeans',BL,1),cut=.22,beard=((.42,.28,.17),.016),hat='bandana',hatcol=(.6,.12,.1))
 b('oldhippie','male','old',weight=.55,hair='long01',haircol=(185,180,172),outfit='male_worksuit01',top=('orig',),beard=((.78,.76,.72),.03),hat='straw',shoes='shoes01')
@@ -34,4 +37,6 @@ b('poly','male',race=PO,weight=.85,muscle=.8,height=.6,hair='short04',haircol=(2
 b('abuela','female','old',race=LA,weight=.7,hair='rehmanpolanski_hair_bun_brown',haircol=(120,112,108),outfit='toigo_dress_with_tiered_skirt',top=('floral',(235,225,205),[(190,60,70),(60,120,90),(230,160,60)]),shoes='shoes03')
 b('gramps','male','old',weight=.5,hair='short02',haircol=(215,212,208),outfit='male_casualsuit03',top=('orig',),bottom=('jeans',KH),shoes='shoes01',hat='cap',hatcol=(.5,.12,.12))
 b('vendor','female','mid',weight=.7,hair='bob01',haircol=(130,60,40),outfit='female_casualsuit01',top=('plain',(200,45,50)),bottom=('jeans',BL,1),shoes='shoes06',hat='cap',hatcol=(.8,.15,.15))
+b('raven','male',weight=.28,muscle=.45,height=.53,hair='short04',haircol=(34,32,40),outfit='male_elegantsuit01',top=('plain',(44,44,48)),bottom=('plain',(30,30,33)),shoes='shoes02',shoecol=(.25,.25,.27),coat=(.17,.17,.19))
+b('bear','male','mid',weight=1.0,muscle=.75,height=.72,girth=(1.17,1.32),hair='long01',haircol=(105,72,46),outfit='male_casualsuit04',top=('dye','sun'),bottom=('dye','berry'),shoes='shoes01',beard=((.34,.22,.13),.045),hat='bandana',hatcol=(.95,.55,.12))
 json.dump(C,open(OUT+'cast.json','w'));print(len(C))

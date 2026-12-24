@@ -12,10 +12,10 @@ uniform sampler2D dirt_t : source_color, filter_linear_mipmap_anisotropic, repea
 uniform sampler2D noise_t : filter_linear_mipmap, repeat_enable;
 uniform vec4 map_rect; // x0 z0 w h
 uniform float shade_from = 70.0;
-global uniform float trip;
+#include "res://shaders/trip.gdshaderinc"
 varying vec3 wp;
 #include "res://shaders/space.gdshaderinc"
-void vertex(){ wp=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz; }
+void vertex(){ wp=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz; if(trip>.005) VERTEX+=(inverse(MODEL_MATRIX)*vec4(trip_bend((MODEL_MATRIX*vec4(VERTEX,1.0)).xyz,TIME),0.0)).xyz; }
 #include "res://shaders/lawn.gdshaderinc"
 #include "res://shaders/caustics.gdshaderinc"
 void fragment(){
@@ -47,5 +47,6 @@ void fragment(){
 	float lit=step(.80,n3)*can*(1.0-wet)*(1.0-smoothstep(10.,40.,dist)); g=mix(g,vec3(.20,.15,.07),lit*.35);
 	// canopy shade stands in for shadow maps past their range
 	g*=1.0-.50*can*smoothstep(shade_from*.7,shade_from,dist)*(1.0-wet);
+	if(trip>.005) g=trip_col(g,wp,TIME,.62);
 	ALBEDO=cout(g); ROUGHNESS=mix(.88,m.g,mix(.35,1.0,near)); SPECULAR=.3; NORMAL_MAP=nm; NORMAL_MAP_DEPTH=mix(.35,1.1,near); AO=mix(1.0,m.r,near*.85); AO_LIGHT_AFFECT=.30;
 }
