@@ -159,6 +159,12 @@ func _land(H: PackedFloat32Array, x0: float, z0: float, W: int, D: int, c: int, 
 	hs.map_depth = D
 	var hm := PackedFloat32Array(H)
 	for i in hm.size(): hm[i] /= Game.gstep
+	if hole:
+		# under the park the town's copy of the ground must not poke through floors that were dug level
+		for i in hm.size():
+			var x := x0 + (i % W) * Game.gstep
+			var z := z0 + (i / W) * Game.gstep
+			if x > Game.gx0 + 2.0 and z > Game.gz0 + 2.0 and x < Game.gx0 + (Game.gnx - 2) * Game.gstep and z < Game.gz0 + (Game.gnz - 2) * Game.gstep: hm[i] -= 4.0
 	hs.map_data = hm
 	var cs := CollisionShape3D.new()
 	cs.shape = hs
@@ -224,7 +230,7 @@ func _water() -> void:
 		if f.kind != "lake":
 			y = 1e9
 			for q in p: y = minf(y, Game.h(q.x, q.y))
-			y += 0.02
+			y = f.get("y", y + 0.02)
 		var b := MB.new()
 		b.flat("glass", p, 0.0, Color.WHITE)
 		var mi := b.node(self, Vector3(0, y, 0), false, 0.0, false)

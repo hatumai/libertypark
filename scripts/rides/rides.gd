@@ -11,7 +11,7 @@ func build(crowd: Node) -> void:
 		r.build(crowd)
 	_stand(crowd)
 	_dock(crowd)
-	Game.loop_at("kids", self, Game.at(-48, 138, 1.5), -14, 5.0, 60)
+	pass
 
 
 func _stand(crowd: Node) -> void:
@@ -20,7 +20,10 @@ func _stand(crowd: Node) -> void:
 	var red := Color(0.74, 0.14, 0.12)
 	var cream := Color(0.94, 0.90, 0.80)
 	b.b("paint", Vector3(0, 0.55, -1.2), Vector3(4.2, 1.1, 0.12), red)
-	b.b("paint", Vector3(0, 1.45, 1.2), Vector3(4.2, 2.9, 0.12), cream)
+	# the back wall has a way through to the store room
+	b.b("paint", Vector3(-0.7, 1.45, 1.2), Vector3(2.8, 2.9, 0.12), cream)
+	b.b("paint", Vector3(1.9, 1.45, 1.2), Vector3(0.4, 2.9, 0.12), cream)
+	b.b("paint", Vector3(1.2, 2.5, 1.2), Vector3(1.0, 0.8, 0.12), cream)
 	for s in [-1, 1]:
 		b.b("paint", Vector3(s * 2.05, 1.45, 0), Vector3(0.12, 2.9, 2.5), cream)
 		b.b("paint", Vector3(s * 1.95, 1.8, -1.2), Vector3(0.16, 1.6, 0.14), cream)

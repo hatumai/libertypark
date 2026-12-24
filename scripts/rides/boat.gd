@@ -11,6 +11,8 @@ var all: Array = []
 var rng := RandomNumberGenerator.new()
 var _t := 0.0
 var _splash := 0.0
+var _churn := 0.0
+var _paddle: AudioStreamPlayer3D
 
 
 func build(color: String, x: float, z: float, yaw: float, crowd: Node, who := []) -> void:
@@ -104,18 +106,26 @@ func _process(d: float) -> void:
 		if away.length() < 2.3 and away.length() > 0.01:
 			next += away.normalized() * (2.3 - away.length()) * 0.5
 			if driver == "you" and speed > 1.2:
-				Game.play_at("splash", global_position, -6)
+				Game.play_at("splash", global_position, -3, rng.randf_range(0.85, 1.1))
 				speed *= 0.3
 	if Game.lake_depth(next) > 1.25 and not Game.on_dock(next, 0.9):
 		position.x = next.x
 		position.z = next.y
 	else:
-		if absf(speed) > 0.8 and driver == "you": Game.play_at("splash", global_position, -10, 0.8)
+		if absf(speed) > 0.8 and driver == "you": Game.play_at("lap", global_position, 0, 0.8)
 		speed *= -0.25
 	position.y = Game.water_level + sin(_t * 1.3) * 0.015
 	rotation.z = sin(_t * 0.9) * 0.012 + yaw_v * 0.05
 	rotation.x = sin(_t * 1.1) * 0.010 - speed * 0.008
+	# the paddles: louder and quicker the harder you pedal, trailing off as you glide
+	var churn := clampf(maxf(absf(push) * 0.6, 0.0) + absf(speed) * 0.35 + absf(yaw_v) * 0.6, 0.0, 1.0) if driver != "" else 0.0
+	_churn = lerpf(_churn, churn, minf(1.0, d * (3.0 if churn > _churn else 1.1)))
+	if _paddle == null and _churn > 0.05: _paddle = Game.loop_at("paddle", self, Vector3(0, 0.1, -0.9), -60, 3.0, 45)
+	if _paddle:
+		_paddle.volume_db = linear_to_db(maxf(_churn, 0.001)) + (0.0 if driver == "you" else -5.0)
+		_paddle.pitch_scale = 0.80 + 0.28 * _churn
+		_paddle.stream_paused = _churn < 0.03
 	_splash -= d
-	if driver == "you" and absf(speed) > 0.5 and _splash < 0.0:
-		_splash = 1.1 / absf(speed)
-		Game.play_at("splash", global_position - Vector3(dir.x, 0, dir.y), -20, rng.randf_range(1.3, 1.7), 20)
+	if driver == "you" and _splash < 0.0 and _churn > 0.15:
+		_splash = rng.randf_range(1.6, 4.0)
+		Game.play_at("lap", global_position + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)), -9, rng.randf_range(0.85, 1.25), 20)

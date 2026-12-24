@@ -21,7 +21,11 @@ func _ready():
 	m.menu.start.emit()
 	m.hud._msg_t = 0; m.hud._money_t = 0
 	await get_tree().process_frame
-	for t in L: if t != "title": await call("s_" + t)
+	for t in L:
+		if t == "title": continue
+		if t.begins_with("h/"): await hall(t.split("/")[1], t.split("/")[2])
+		elif t.begins_with("x/"): await exhibit(t.split("/")[1])
+		else: await call("s_" + t)
 	get_tree().quit()
 
 func s_start(): await shot("start")
@@ -283,3 +287,37 @@ func s_gl():
 		await go(q[2], q[3], q[4]); tr.t = q[1]; tr._next = 0.0
 		for i in 14: await get_tree().process_frame
 		await shot(q[0], 2)
+
+
+## h/building/room: from the corner of a room across it. "*" does them all. "out" is the outside.
+func hall(bid: String, rid: String):
+	for bd in Game.places.buildings:
+		if bd.id.begins_with("restroom") and bid == "*": continue
+		if bd.id != bid and bid != "*": continue
+		var h: Node3D = m.get_node("World").get_parent().get_node(String(bd.id).to_pascal_case())
+		if rid == "out":
+			var o: Vector3 = h.transform * Vector3(bd.s[0] * 0.5 + 6.0, 0, bd.s[1] * 0.5 + 8.0)
+			await go(o.x, o.z, Vector2(bd.c[0], bd.c[1])); pl.pitch = 0.08; await shot(bd.id + "_out"); continue
+		for r in bd.rooms:
+			if rid != "*" and rid != r.id: continue
+			var q := Rect2(r.r[0], r.r[1], r.r[2] - r.r[0], r.r[3] - r.r[1])
+			var y: float = 3.1 if int(r.fl) == 1 else 0.0
+			var a: Vector3 = h.transform * Vector3(q.end.x - 0.5, y + 0.1, q.end.y - 0.5)
+			var c: Vector3 = h.transform * Vector3(q.position.x + 0.3, y, q.position.y + 0.3)
+			pl.global_position = a; pl.velocity = Vector3.ZERO; pl.yaw = atan2(-(c.x - a.x), -(c.z - a.z)); pl.pitch = -0.28; pl.body.root.rotation.y = pl.yaw + PI
+			await shot(bd.id + "_" + r.id)
+
+func exhibit(id: String):
+	for e in Game.places.exhibits:
+		if e.id != id and id != "*": continue
+		var best := INF; var at := Vector2.ZERO; var c := Vector2(e.c[0], e.c[1])
+		for w in Game.places.walks:
+			for k in w.size() - 1:
+				var q := Geometry2D.get_closest_point_to_segment(c, Vector2(w[k][0], w[k][1]), Vector2(w[k + 1][0], w[k + 1][1]))
+				if q.distance_to(c) < best: best = q.distance_to(c); at = q
+		await go(at.x, at.y, c); await shot("x_" + e.id)
+
+func s_play(): await go(139, -304, Vector2(149,-311)); await shot("play1"); await shot("play2", 10)
+func s_gate(): await go(-10, 321.8, Vector2(-20,321.8)); await shot("gate1"); await go(-16.5, 322.6, Vector2(-22,318)); await shot("gate2")
+func s_dome(): await go(-86.5, 262, Vector2(-73,259)); pl.pitch = 0.1; await shot("dome")
+func s_ring(): await go(-45.6, 361.9, Vector2(-54,353.5)); await shot("ring1"); await go(-54, 357.7, Vector2(-50,362.0)); await shot("ring2")

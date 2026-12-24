@@ -61,6 +61,17 @@ func option(n: NPC) -> String:
 	return "Have you seen a brown dog? Answers to Kevin."
 
 
+func keep() -> Array[String]:
+	return ["following", "tries", "asked"]
+
+
+func resume() -> void:
+	if not following and not done: return
+	var to: Node3D = Game.player if following else giver
+	dog.n.global_position = to.global_position + Vector3(1.2, 0, 0.8)
+	dog.with = to
+
+
 func ask(n: NPC) -> Dictionary:
 	if n == giver:
 		if started and following: return talk("home" if plan(dog.n.global_position, n.global_position) < 15.0 else "where")

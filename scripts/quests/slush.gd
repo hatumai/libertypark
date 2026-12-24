@@ -31,6 +31,14 @@ func option(n: NPC) -> String:
 	return words["option " + p][0].line if p != "" and started and not done and not p in got else ""
 
 
+func keep() -> Array[String]:
+	return ["got"]
+
+
+func resume() -> void:
+	if done: Quests.park.get_node("Store").fix()
+
+
 func ask(n: NPC) -> Dictionary:
 	if n != giver: return talk(_who(n))
 	return talk("back") if started and got.size() == 3 else super(n)

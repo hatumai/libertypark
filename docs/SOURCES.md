@@ -44,3 +44,10 @@ Everything here can be used in a game that is sold. Nothing was bought.
 - "Brother Bear" is also the title of a 2003 Disney film. The character here is unrelated; worth a thought before the store page uses the name.
 - The families, their goods, all sayings, thoughts and conversations: written for this game.
 - Store bell, car, horn and the deep hum: made here.
+
+## Version 0.5: buildings, aviary, sounds
+- Room plans, staff rooms and the furniture in every park building are our own design. Which buildings stood there, their size and use come from the map and the research notes (research/interiors.md); no floor plans were found.
+- The aviary's list of birds comes from published accounts named in research/aviary.json. Where most cages stood in July 2000, the shape of the round pavilion inside, and the exact kinds of some hornbills, owls and pond ducks are guesses. Do not present them as fact on the store page.
+- All keepers, volunteers and presenters are made up. No real staff are named or shown.
+- "Tracy Aviary" is a real organization with its own name and signs. Ask it for permission, or rename it, before selling on Steam.
+- Bird models: asset_tools/birds.py. Bird voices: asset_tools/birdsong.py. Paddleboat, playground, pool, tennis, pond and carnival waltz sounds: asset_tools/places_audio.py. All made by our own scripts, no recordings used.

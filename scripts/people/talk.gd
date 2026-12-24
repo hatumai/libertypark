@@ -15,6 +15,8 @@ const SPECIAL := {
 	"Stand worker": "standworker", "Ride operator": "ferrisop", "Carousel operator": "carouselop", "Boat dock kid": "dockkid",
 	"Craft seller": "crafts", "Didgeridoo player": "didge", "Guitar player": "guitar", "\"It's church\" regular": "church",
 	"Guy in the beanie": "dealer", "Store clerk": "clerk", "Shopper": "shopper", "Ball player": "ballplayer",
+	"Gardener": "gardener", "Pool cashier": "pool", "Lifeguard": "pool", "Swimmer": "pool", "Tennis pro": "tennis", "Tennis player": "tennis", "Party guest": "party",
+	"Ticket seller": "ticket", "Aviary volunteer": "keeper", "Aviary keeper": "keeper", "Head of the kitchen": "keeper", "Bird doctor": "keeper", "Bird show presenter": "keeper", "Bird watcher": "birder",
 	"Raven": "raven", "Rainbow family": "family",
 }
 const LOOKS := {
@@ -51,7 +53,7 @@ static func load_all() -> void:
 	_uses.clear()
 	_names.clear()
 	rng.seed = 716
-	for f in ["people", "doing", "folks"]:
+	for f in ["people", "doing", "folks", "indoors"]:
 		var p := ""
 		for l in FileAccess.get_file_as_string("res://assets/talk/%s.txt" % f).split("\n"):
 			if l == "" or l.begins_with("#"): continue

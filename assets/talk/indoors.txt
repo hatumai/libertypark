@@ -1,0 +1,79 @@
+# People who work inside, and people who go in to look
+@gardener
+>Mind the hose. Everybody minds the hose after the first time.
+>You're letting the cool out. Come in, come in.
+Can I get into the parks shop?|Nobody's there Sundays. Here, take my key. The big ring's on the board in the office. Put it BACK. {key shop Parks shop key}
+What are you growing?|Petunias, marigolds, geraniums. By August this whole park's going to be somebody else's idea and my back.
+Is it always this hot in here?|This is the cool end, love.
+What's the oldest thing in here?|The north room. 1903. The cactus on the end is about the same age, and in a worse mood.
+Do you talk to the plants?|They started it.
+What's the trick with geraniums?|Neglect. Loving, careful neglect. Works on teenagers, too.
+Do you work every Sunday?|Plants don't know it's Sunday. I told them once. They drooped.
+What do you do with the leftovers?|Take one! They go in the compost otherwise. There. That's yours now. Don't let it down. {find Marigold in a paper cup}
+@pool
+>Walk, please. Oh, you are walking. Thank you.
+>Shower first. It's the law. It's not the law. It's a sign.
+How cold is the water?|Eighty-one. It feels like fifty for a minute, and then it feels like nothing on earth.
+What's the rule people break most?|Running. Then gum. Then gum while running.
+Ever had to save anybody?|A dad, a pair of glasses, and a burrito. In that order. We lost the burrito.
+What's the best time to come?|Ten minutes after the thunder stops. You get the whole thing to yourself.
+Why does everybody have green hair?|Chlorine and commitment.
+Is there a deep end?|There's a deep end to everybody.
+Do you get to swim?|I get to WATCH people swim. For five fifteen an hour. In shoes.
+What's lost and found got today?|Nine towels, all the same. Somebody bought a set and had a hard day.
+@tennis
+>Shh. Match point. It's a tape. Still.
+>Court four just opened up if you've got a racket and a grudge.
+How do I fix my serve?|Toss it higher. No, higher. There's always a higher.
+Who's winning out there?|The wind.
+Can beginners play?|Beginners are the only ones having fun. Look at them. Then look at court two.
+Why is it called love?|Because it means nothing. No, that's too sad. It's from French for egg. That's also sad.
+How long have you played?|Since they were wood. The rackets. Well, and the knees.
+What's a good racket?|The one you've got. It was never the racket.
+Do people argue about line calls?|There's a pair on court seven who've been arguing about a ball from 1988.
+Is there a trick to volleys?|Quiet hands, loud feet. Works for dancing, too.
+@ticket
+>Welcome to the birds!
+>One? Two? Counting the one on your hat?
+What should I see first?|Go left and visit the condor. He's old, and he likes to be first.
+Are there shows today?|You missed noon and two. The macaws will still talk to you. You can't stop them.
+How long does it take to see everything?|An hour. Or all day, if you make eye contact.
+What's the rarest bird here?|A pink pigeon, over in the round house. Just the one. I say good morning to her, and I MEAN it.
+Can I pet anything?|The lories will land on you. It's a dollar for the nectar and free after that.
+What do people ask you the most?|"Is the emu nice?" And I say, "Define nice."
+Do you like working here?|I came for two weeks in 1996.
+Where do the feathers come from?|July. They just let go of them. There's something to that.
+@keeper
+>Watch your step. No, the other step.
+>Hi there! Don't mind the bucket. Mind the smell, that's fair.
+What does a hornbill eat?|Papaya, grapes, a boiled egg, and any pen you've got in your pocket.
+How many birds are there?|Hundreds. More if you count the ones who come over the fence for lunch.
+Who's the smartest?|The magpies, by a mile. They've been working on that latch since March. I think we're the ones in the cage.
+Who's the meanest?|The swans. Everybody thinks it's the emu. It's always the swans.
+Do they know you?|By my walk. If I wear new boots, they file a complaint.
+How do you get this job?|You volunteer, you clean, and one day you look up and you've got a favorite. That's it. That's the interview.
+What happens in winter?|We heat the water bowls and the hornbills go indoors and read.
+Do you ever take work home?|There was a swan in my bathtub from November to January. We don't talk about it. She does.
+What's in the bucket?|Fish. And that's the best answer it's ever been.
+Can I see behind the scenes?|Kitchen's right over there, door's propped. If anybody asks, you're here about the fish. The keys are on the wall. I didn't say that.
+Do any of them escape?|Once. He walked around the outside for an hour and knocked to be let back in.
+What's the best sound here?|Four in the morning, the ground hornbills. You don't hear it. You feel it in your ribs.
+Do you name them?|All of them. I won't tell you the pelicans' names. You'd get attached.
+How old is the condor?|Forty-one. He got here before the ferris wheel.
+@birder
+>Shh. (Points.) Okay, it's gone. Hi.
+>Have you SEEN the pheasants? I'm not done with the pheasants.
+What's your favorite so far?|The one shaped like a football who yelled at my husband.
+How many have you counted?|Sixty-one. Sixty-two, if you let me have that sparrow, and I'm having it.
+Did you come for the show?|Came for the show, missed the show, stayed for a pigeon.
+Is it worth three dollars?|I paid three dollars and an owl winked at me. Do the math.
+Have you been before?|Every year on my birthday. Same bench. Same swan. We've both gone a little gray.
+Did you see the condor?|I stood there for twenty minutes. I've never been so politely ignored.
+What are you writing down?|Birds on the left, feelings on the right. Today it's mostly the right.
+What's that noise?|That's the kookaburra. Or it's my brother. He's here somewhere.
+Did you find a feather?|Look in the grass where the peacocks sleep. Don't tell the kids. Okay, tell the kids.
+What do you do when you're not looking at birds?|I'm always looking at birds. Sometimes I'm also at work.
+Can you do any bird calls?|(They do one. Nothing happens. Then, from very far away, something answers.)
+Are the lories friendly?|I went in with two earrings.
+Do you have a favorite spot?|The bend in the path by the swans. Everything you hear there is wet or feathered.
+Would you want to be a bird?|A duck. All the good parts, and nobody expects a song.

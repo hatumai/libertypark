@@ -22,6 +22,10 @@ func setup() -> void:
 	giver.p.board = People.hold(giver.p, "LeftHand", b.mesh(), Transform3D(Basis(), Vector3(0.06, 0.035, 0.05)))
 
 
+func keep() -> Array[String]:
+	return ["counted"]
+
+
 func ask(n: NPC) -> Dictionary:
 	return talk("report") if started and counted.size() >= NEED else super(n)
 

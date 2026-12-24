@@ -1,0 +1,81 @@
+# kind|name|latin|line
+avocet|American Avocet|Recurvirostra americana|The bill curves UP. Yes, it's supposed to. It sweeps the mud like a person looking for a contact lens.
+stilt|Black-necked Stilt|Himantopus mexicanus|Longest legs for its size of nearly any bird. The Great Salt Lake is full of them. It looks like it borrowed the legs.
+willet|Willet|Tringa semipalmata|Named for its call: pill-will-willet. Plain gray until it opens its wings. Wait for it.
+teal|Cinnamon Teal|Spatula cyanoptera|A duck the color of a good pie. Nests in marshes all over northern Utah.
+ruddy|Ruddy Duck|Oxyura jamaicensis|In summer his bill turns bright blue. He knows. He has known since April.
+dove|Mourning Dove|Zenaida macroura|That sad hooting on the wire every morning of your childhood? This was the one.
+grosbeak_b|Black-headed Grosbeak|Pheucticus melanocephalus|Sings like a robin who's had lessons.
+grosbeak_e|Evening Grosbeak|Coccothraustes vespertinus|That bill can crack a cherry pit. Please keep fingers off the wire.
+blackbird_y|Yellow-headed Blackbird|Xanthocephalus xanthocephalus|Beautiful bird. Sounds like a rusty gate falling down stairs.
+blackbird_r|Red-winged Blackbird|Agelaius phoeniceus|He can hide the red or show it. He's showing it.
+blackbird_b|Brewer's Blackbird|Euphagus cyanocephalus|The one with the pale eye who's been watching your french fries in every parking lot in the West.
+flicker|Northern Flicker|Colaptes auratus|A woodpecker who'd rather eat ants off the ground. If he's drumming on your chimney at 5 a.m., it's love.
+swinhoe|Swinhoe's Pheasant|Lophura swinhoii|From the mountain forests of Taiwan, and scarce there.
+bluemagpie|Red-billed Blue Magpie|Urocissa erythroryncha|Clever, loud, and longer than it needs to be. Steals spoons.
+bulbul|Collared Finch-billed Bulbul|Spizixos semitorques|Small bird, large hairdo.
+robin_p|Pekin Robin|Leiothrix lutea|Not a robin. One of the best singers in the building, and there's no building.
+lacedove|Laceneck Dove|Spilopelia chinensis|Look for the lace collar. Always dressed for a portrait.
+bamboo|Chinese Bamboo Partridge|Bambusicola thoracicus|Its call sounds like "people pray, people pray." It's mostly about breakfast.
+greypeacock|Grey Peacock-Pheasant|Polyplectron bicalcaratum|Covered in little eyes, like a peacock who prefers a quiet life.
+monal|Himalayan Monal|Lophophorus impejanus|Nine colors, and all of them metal. Lives higher up than anything in Utah.
+tragopan|Satyr Tragopan|Tragopan satyra|In spring he inflates a blue bib and two blue horns, and peeks at her from behind a rock. This works.
+golden|Golden Pheasant|Chrysolophus pictus|Somebody was given every crayon.
+amherst|Lady Amherst's Pheasant|Chrysolophus amherstiae|The tail is longer than you'd think, and then it keeps going.
+silver|Silver Pheasant|Lophura nycthemera|Two thousand years of Chinese poems about this bird. He's read them.
+reeves|Reeves's Pheasant|Syrmaticus reevesii|A tail up to five feet long. Turning around is a whole project.
+cheer|Cheer Pheasant|Catreus wallichi|Named for its call, not its mood.
+laughing|White-crested Laughingthrush|Garrulax leucolophus|One starts. Then they all start. Nobody knows what was funny.
+argus|Great Argus|Argusianus argus|He clears a dance floor in the forest and sweeps it himself. Wing feathers covered with eyes.
+cardinal_rc|Red-crested Cardinal|Paroaria coronata|From South America. Always looks like somebody just surprised it.
+bleedheart|Bleeding-heart Dove|Gallicolumba luzonica|The bird is fine. The red spot is feathers. Please stop reporting it to the front desk.
+turquoisine|Turquoisine Parakeet|Neophema pulchella|About the weight of a letter with two stamps.
+saffron|Saffron Finch|Sicalis flaveola|Four of them. They're in charge of this cage.
+vasa|Greater Vasa Parrot|Coracopsis vasa|A black parrot from Madagascar who enjoys lying flat in the rain with its wings out.
+korhaan|Black Korhaan|Afrotis afra|Shouts at anyone who comes near. It's not you. It is you.
+witchdove|Mountain Witch Dove|Geotrygon versicolor|Lives in the wet hills of Jamaica, walks everywhere, moans at night. Hence the name.
+oriole|Northern Oriole|Icterus galbula|Weaves a hanging nest like a sock. Better at it than you'd be.
+pinkpigeon|Pink Pigeon|Nesoenas mayeri|From the island of Mauritius, the old home of the dodo. One of the rarest pigeons in the world, and she lives right here. Say hello. She's had a long trip.
+guira|Guira Cuckoo|Guira guira|They sit in a row, pressed together, all looking worried. It's how they relax.
+kookaburra|Laughing Kookaburra|Dacelo novaeguineae|You've heard it in every jungle movie. It doesn't live in the jungle. It thinks that's funny, too.
+turaco|Red-crested Turaco|Tauraco erythrolophus|Its red and green are real pigments with copper in them. Stand it in the rain and it's still in color.
+crownpigeon|Victoria Crowned Pigeon|Goura victoria|A pigeon the size of a turkey, wearing lace. It has never once eaten a dropped hot dog.
+scarletibis|Scarlet Ibis|Eudocimus ruber|The red comes from what they eat. So does yours, if you eat enough snow cones.
+faceibis|White-faced Ibis|Plegadis chihi|Brown until the sun hits it, then every color. Thousands nest near the Great Salt Lake.
+silverteal|Silver Teal|Spatula versicolor|A small quiet duck from Argentina with a blue bill and no complaints.
+lory|Lory|A brush-tongued parrot|Lories drink nectar with a tongue like a paintbrush. They'll land on you. You're a tree now.
+lory_red|Red Lory|A brush-tongued parrot|If one gets your earring, stay calm. It's theirs now.
+hornbill_g|Great Hornbill|Buceros bicornis|A pair, here since January 1997. That yellow on the helmet is makeup: he rubs it on from a gland by his tail.
+hornbill_r|Rhinoceros Hornbill|Buceros rhinoceros|The horn is hollow. It works like a guitar body, for a song that's mostly HONK.
+hornbill_t|Trumpeter Hornbill|Bycanistes bucinator|Sounds like a baby crying through a trombone.
+hornbill_w|Wreathed Hornbill|Rhyticeros undulatus|You can count their age by the ridges on the bill. It's rude, though.
+groundhornbill|Southern Ground Hornbill|Bucorvus leadbeateri|The size of a turkey, walks all day, and booms like a far-off drum. They answer the drum circle sometimes. The phone books are for tearing up. They're on the M's.
+condor|Andean Condor|Vultur gryphus|Hatched in 1959. Nine and a half feet from wingtip to wingtip. He's been watching people walk past this spot since 1960, and he remembers your parents.
+goldeneagle|Golden Eagle|Aquila chrysaetos|They nest in the canyons just east of here. This pair can't fly well enough to go back.
+baldeagle|Bald Eagle|Haliaeetus leucocephalus|The scream in the movies is a red-tailed hawk. The eagle really sounds like a squeaky shopping cart. Nobody tells the eagle.
+hornedowl|Great Horned Owl|Bubo virginianus|Those aren't horns, and they aren't ears. They're attitude.
+barnowl|Barn Owl|Tyto alba|A face like a satellite dish. It can hear a mouse think.
+burrowing|Burrowing Owl|Athene cunicularia|Lives underground, stays up all day, bobs when it's nervous. Three of them. All nervous.
+spottedowl|Spotted Owl|Strix occidentalis|Asleep. Not asleep. Asleep.
+redtail|Red-tailed Hawk|Buteo jamaicensis|You've seen this one on every freeway light pole in Utah.
+sandhill|Sandhill Crane|Antigone canadensis|She's single. She dances. Her keeper dances with her, so she doesn't have to do it alone. You could, too, if you're asked.
+redcrown|Red-crowned Crane|Grus japonensis|They mate for life and bow to each other every morning. In Japan they stand for a thousand years of luck.
+emu|Emu|Dromaius novaehollandiae|Dad sits on the eggs for eight weeks without eating. Mom has plans.
+flamingo|Flamingo|Phoenicopterus|Pink because of dinner. The keepers mix carotene into their food. They'd fade without it, and so would we all.
+pelican|American White Pelican|Pelecanus erythrorhynchos|Gunnison Island, out in the Great Salt Lake, is one of the biggest pelican colonies there is. These ones have retired.
+redhead|Redhead|Aythya americana|Leaves her eggs in other ducks' nests and goes swimming.
+canvasback|Canvasback|Aythya valisineria|The one with the long, noble forehead.
+scaup|Lesser Scaup|Aythya affinis|Lesser than what? It doesn't like to talk about it.
+snowgoose|Snow Goose|Anser caerulescens|They come through Utah by the thousand every March. These six said, no, here's good.
+trumpeter|Trumpeter Swan|Cygnus buccinator|The heaviest flying bird in North America. There were once fewer than a hundred. Look at them now.
+blackswan|Black Swan|Cygnus atratus|For a long time people said there was no such thing. The swan didn't hear about it.
+blackneckswan|Black-necked Swan|Cygnus melancoryphus|The little ones ride on their parents' backs, like it's a pool party.
+mandarin|Mandarin Duck|Aix galericulata|Nobody drew this. It just came like that.
+woodduck|Wood Duck|Aix sponsa|Nests in trees. On day one the ducklings jump out. They bounce.
+baikal|Baikal Teal|Sibirionetta formosa|A long way from Siberia and doing fine.
+macaw_b|Blue-and-yellow Macaw|Ara ararauna|Retired from the show. Un-retired. Retired again.
+macaw_g|Green-winged Macaw|Ara chloropterus|Knows forty words and one sentence, and picks its moment.
+cockatoo|Cockatoo|Cacatua|If the crest goes up, you've said something interesting.
+falcon|Falcon|Falco peregrinus|Fastest thing in the park, including the cars on 700 East.
+peacock|Indian Peafowl|Pavo cristatus|They live loose here and they know where you keep your sandwich. In July the long feathers fall out. If you find one, it's yours.
+guineafowl|Helmeted Guineafowl|Numida meleagris|A polka-dot alarm system.

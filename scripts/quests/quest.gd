@@ -83,6 +83,36 @@ func tag(w: PackedStringArray, _n: NPC) -> bool:
 	return true
 
 
+## Names of the variables a saved game has to remember, besides the usual ones.
+func keep() -> Array[String]:
+	return []
+
+
+## Called after a saved quest has its variables back, to put things in the park to match.
+func resume() -> void:
+	pass
+
+
+func pack() -> Dictionary:
+	var d := {"started": started, "done": done, "ending": ending, "turn": _turn, "touched": touched}
+	for k in keep(): d[k] = Save.names(get(k))
+	return d
+
+
+func unpack(d: Dictionary) -> void:
+	started = d.started
+	done = d.done
+	ending = d.ending
+	_turn = d.turn
+	touched = mini(d.touched, 0)
+	for k in keep():
+		if not d.has(k): continue
+		var v: Variant = Save.people(d[k])
+		if get(k) is Array: get(k).assign(v)
+		else: set(k, v)
+	if started: resume()
+
+
 ## Where to go next: positions to point at while the quest is running.
 func marks() -> Array[Vector3]:
 	return []

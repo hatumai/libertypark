@@ -81,7 +81,7 @@ func build(crowd: Node) -> void:
 	hs.free()
 	seat_off = Transform3D(Basis(), Vector3(0, 0.20, -0.12))
 	crowd.add("vendor", "stand2", position.x + 8.6, position.z + 4.6, 1.2, "Carousel operator")
-	music = Game.loop_at("carousel", self, Vector3(0, 3, 0), -5, 4.0, 60)
+	music = Game.loop_at("carousel", self, Vector3(0, 3, 0), -7, 7.0, 115)
 	finish_setup("Ride the carousel")
 
 

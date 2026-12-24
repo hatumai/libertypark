@@ -43,9 +43,13 @@ func _build() -> void:
 	var crowd := _add("people/crowd", "Crowd")
 	crowd.build()
 	Store.open(self)
+	Hall.open_all(self)
+	_add("world/aviary", "Aviary").build(crowd)
 	_add("people/neighbors", "Neighbors").build(crowd)
 	_add("rides/rides", "Rides").build(crowd)
 	_add("world/wildlife", "Wildlife").build(crowd)
+	_add("people/playground", "Playground").build(crowd)
+	_add("world/sounds", "Sounds").build()
 	var bongos := _add("player/bongos", "Bongos")
 	bongos.build(crowd)
 	Game.loop_at("wind", self, Vector3(0, 12, 0), -20, 200, 2000)
@@ -74,6 +78,7 @@ func _build() -> void:
 	menu = _add("ui/menu", "Menu")
 	menu.world = world
 	menu.start.connect(_start)
+	menu.carry_on.connect(_carry_on)
 	menu.look_changed.connect(_show_look)
 	_show_look(Game.player_look)
 	title_cam.current = true
@@ -118,17 +123,38 @@ func _show_look(who: String) -> void:
 	Game.player_look = who
 
 
+func _carry_on() -> void:
+	if not Save.read():
+		_start()
+		return
+	Game.player_look = Save.peek().look
+	menu.started = true
+	_enter()
+	Game.say("Right where you left it.", "", 4.0)
+	_go()
+
+
+func _enter() -> void:
+	player.wear(Game.player_look)
+	_show.root.queue_free()
+	_show = {}
+	title_cam.queue_free()
+	player.cam.current = true
+	Save.on = true
+
+
 func _start() -> void:
 	if not menu.started:
 		menu.started = true
-		player.wear(Game.player_look)
-		_show.root.queue_free()
-		_show = {}
-		title_cam.queue_free()
-		player.cam.current = true
+		Save.new_game()
+		_enter()
 		Game.say("Follow the drums, or don't. Nobody is in a hurry.", "", 6.0)
 		get_tree().create_timer(25.0, false).timeout.connect(func():
 			if Quests.active().is_empty() and not Game.talk.npc: Game.say("You could use some extra cash. Maybe somebody has a dollar for the bus?", "", 7.0))
+	_go()
+
+
+func _go() -> void:
 	menu.visible = false
 	player.active = true
 	get_tree().paused = false
@@ -138,6 +164,7 @@ func _start() -> void:
 func _pause() -> void:
 	player.active = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Save.write()
 	menu.show_page("pause")
 	get_tree().paused = true
 

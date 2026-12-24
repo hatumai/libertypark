@@ -18,6 +18,10 @@ func setup() -> void:
 
 func start() -> void:
 	super()
+	_float()
+
+
+func _float() -> void:
 	for i in WISH.size():
 		# nearest open water to the wished spot
 		var at: Vector2 = WISH[i]
@@ -62,6 +66,16 @@ func _look() -> void:
 			got += 1
 			touch()
 			return
+
+
+func keep() -> Array[String]:
+	return ["got"]
+
+
+func resume() -> void:
+	if done or got >= NAMES.size(): return
+	_float()
+	for i in got: things.pop_front().queue_free()
 
 
 func ask(n: NPC) -> Dictionary:

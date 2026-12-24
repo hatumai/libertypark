@@ -186,6 +186,8 @@ func _tag(t: String) -> String:
 			Game.money_changed.emit()
 		"book":
 			npc.greeting = ["Well? Did it slip in between yet?", "Still awake? That's what they all say.", "You're back. Or you never left. The book's fuzzy on that."].pick_random()
+		"key":
+			Game.take_key(w[1], " ".join(w.slice(2)))
 		"find":
 			if again: return "You've still got the last one, haven't you?"
 			_got(t.substr(5))

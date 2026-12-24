@@ -22,6 +22,10 @@ func option(n: NPC) -> String:
 	return "The lady over there has a complaint about the volume."
 
 
+func keep() -> Array[String]:
+	return ["told", "played"]
+
+
 func ask(n: NPC) -> Dictionary:
 	if n == giver: return talk("tell") if started and played else super(n)
 	told[n] = true

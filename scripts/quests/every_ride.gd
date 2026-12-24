@@ -29,6 +29,10 @@ func _heard(what: String) -> void:
 	Game.say(words.stomach[had.size() - 1].line, "Your stomach", 5.0)
 
 
+func keep() -> Array[String]:
+	return ["had"]
+
+
 func ask(n: NPC) -> Dictionary:
 	return talk("won") if started and had.size() >= LIST.size() else super(n)
 

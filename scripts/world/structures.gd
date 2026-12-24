@@ -94,15 +94,7 @@ func _buildings() -> void:
 		var nm: String = f.name if f.name else ""
 		# tennis bubble and the 2008 stand came later; rides.gd owns the ride pavilion
 		if c.distance_to(Vector2(-143, -70)) < 8 or c.distance_to(Vector2(-70, 120)) < 8: continue
-		if nm.begins_with("Chase Home"): _chase_house(b, xf, o.s)
-		elif f.kind == "greenhouse": _greenhouse(b, p, y)
-		elif nm == "The Chase Mill":
-			b.box("stone", xf * Transform3D(Basis(), Vector3(0, 3.4, 0)), Vector3(o.s.x, 6.8, o.s.y), Color(0.74, 0.66, 0.53))
-			gable(b, xf, o.s.x, o.s.y, 6.8, 3.2, Color(0.36, 0.29, 0.22), Color(0.72, 0.64, 0.52))
-			for s in [-1.0, 1.0]:
-				for i in 4:
-					for k in 2: window(b, xf, Vector3(-o.s.x * 0.36 + i * o.s.x * 0.24, 2.0 + k * 2.8, s * o.s.y * 0.5), 0.9, 1.3, s)
-		elif f.kind in ["shelter", "roof"] or c.distance_to(Vector2(-27, 162)) < 6: _pavilion(b, xf, o.s)
+		if f.kind in ["shelter", "roof"] or c.distance_to(Vector2(-27, 162)) < 6: _pavilion(b, xf, o.s)
 		else:
 			var small: bool = o.s.x * o.s.y < 60.0
 			var wall: Color = [BRICK, Color(0.70, 0.62, 0.50), Color(0.62, 0.55, 0.46)][absi(int(c.x * 7 + c.y)) % 3]
@@ -124,58 +116,6 @@ func _buildings() -> void:
 
 func _shift(b: MB) -> MB:
 	return b
-
-
-func _chase_house(b: MB, xf: Transform3D, s: Vector2) -> void:
-	# two-story adobe of 1853-54, mid-restoration in 2000: scaffold on one side
-	var L := minf(s.x - 3.0, 17.0)
-	var W := minf(s.y - 3.0, 10.5)
-	b.box("stone", xf * Transform3D(Basis(), Vector3(0, 0.25, 0)), Vector3(L + 0.4, 0.5, W + 0.4), Color(0.55, 0.45, 0.38))
-	b.box("stone", xf * Transform3D(Basis(), Vector3(0, 3.5, 0)), Vector3(L, 6.4, W), ADOBE)
-	gable(b, xf, L, W, 6.7, 2.7, Color(0.38, 0.32, 0.27), ADOBE, 0.55)
-	for x in [-1.0, 1.0]: b.box("stone", xf * Transform3D(Basis(), Vector3(x * (L * 0.5 - 0.6), 8.9, 0)), Vector3(0.8, 2.0, 0.8), BRICK)
-	for f in [-1.0, 1.0]:
-		for i in 5:
-			for k in 2:
-				if i == 2 and k == 0: b.box("wood", xf * Transform3D(Basis(), Vector3(0, 1.6, f * W * 0.5)), Vector3(1.1, 2.2, 0.12), GREEN)
-				else:
-					window(b, xf, Vector3((i - 2) * L * 0.19, 2.0 + k * 3.1, f * W * 0.5), 0.95, 1.55, f)
-					for q in [-1.0, 1.0]: b.box("wood", xf * Transform3D(Basis(), Vector3((i - 2) * L * 0.19 + q * 0.86, 2.0 + k * 3.1, f * (W * 0.5 + 0.03))), Vector3(0.42, 1.6, 0.06), GREEN)
-	# porch
-	for z in [W * 0.5 + 2.2]:
-		b.box("wood", xf * Transform3D(Basis(), Vector3(0, 0.42, z - 1.1)), Vector3(L * 0.62, 0.16, 2.3), Color(0.55, 0.52, 0.47))
-		b.box("wood", xf * Transform3D(Basis(Vector3.RIGHT, 0.12), Vector3(0, 3.35, z - 1.1)), Vector3(L * 0.66, 0.14, 2.7), ROOF)
-		for i in 5: b.tube("paint", xf * Vector3((i - 2) * L * 0.148, 0.45, z - 0.15), xf * Vector3((i - 2) * L * 0.148, 3.2, z - 0.15), 0.09, 0.08, WHITE)
-	# scaffold
-	var x0 := L * 0.5 + 0.5
-	for x in [x0, x0 + 1.2]:
-		for i in 4: b.tube("metal", xf * Vector3(x, 0, -W * 0.5 + i * W / 3.0), xf * Vector3(x, 7.4, -W * 0.5 + i * W / 3.0), 0.03, 0.03, Color(0.75, 0.55, 0.15), 6)
-		for y in [1.0, 2.2, 4.2, 5.4, 6.4]: b.tube("metal", xf * Vector3(x, y, -W * 0.5), xf * Vector3(x, y, W * 0.5), 0.025, 0.025, Color(0.75, 0.55, 0.15), 6)
-	for y in [2.2, 4.4]: b.box("wood", xf * Transform3D(Basis(), Vector3(x0 + 0.6, y, 0)), Vector3(1.1, 0.06, W), Color(0.62, 0.50, 0.34))
-
-
-func _greenhouse(b: MB, p: PackedVector2Array, y: float) -> void:
-	b.prism("stone", p, y, y + 0.9, Color(0.70, 0.66, 0.58), false)
-	b.prism("glass", p, y + 0.9, y + 2.8, WHITE, false)
-	# long glass vaults over each wing
-	for r in [[Vector2(-53, 65.5), 40.0, 14.0, PI / 2], [Vector2(-69, 51), 13.0, 11.0, 0.0]]:
-		var xf := Transform3D(Basis(Vector3.UP, r[3]), Vector3(r[0].x, y + 2.8, r[0].y))
-		var n := 8
-		var pts := []
-		for i in n + 1:
-			var a := PI * i / n
-			pts.append(Vector3(0, sin(a) * 2.6, -cos(a) * r[2] * 0.5))
-		for i in n:
-			var hx := Vector3(r[1] * 0.5, 0, 0)
-			b.quad("glass", xf * (pts[i] - hx), xf * (pts[i] + hx), xf * (pts[i + 1] + hx), xf * (pts[i + 1] - hx), WHITE)
-		var ribs := int(r[1] / 2.0)
-		for k in ribs + 1:
-			var x: float = -r[1] * 0.5 + r[1] * k / ribs
-			b.path("paint", pts.map(func(q): return xf * (q + Vector3(x, 0, 0))), 0.035, WHITE, 4)
-			for s in [0, n]: b.tube("paint", xf * (pts[s] + Vector3(x, -1.9, 0)), xf * (pts[s] + Vector3(x, 0, 0)), 0.035, 0.035, WHITE, 4)
-	for i in 60:
-		var q := Vector2(rng.randf_range(-58, -48), rng.randf_range(48, 84))
-		b.lathe("cloth", Transform3D(Basis(), Vector3(q.x, y + 0.7, q.y)), [[0.0, 0.0], [0.4, 0.3], [0.45, 0.7], [0.0, 1.1]], Color(0.18, rng.randf_range(0.3, 0.45), 0.12), 6)
 
 
 func _pavilion(b: MB, xf: Transform3D, s: Vector2) -> void:
@@ -270,22 +210,33 @@ func _fences() -> void:
 			var q := p[(i + 1) % p.size()]
 			var L := a.distance_to(q)
 			var k := maxi(1, int(L / 3.0))
-			for j in k:
-				var u := a.lerp(q, float(j) / k)
-				var v := a.lerp(q, float(j + 1) / k)
-				var U := Game.at(u.x, u.y)
-				var V := Game.at(v.x, v.y)
-				b.tube("metal", U, U + Vector3(0, hh, 0), 0.03, 0.03, Color(0.45, 0.47, 0.46), 5, false)
-				b.tube("metal", U + Vector3(0, hh, 0), V + Vector3(0, hh, 0), 0.022, 0.022, Color(0.45, 0.47, 0.46), 4, false)
-				b.quad("wire", U + Vector3(0, hh, 0), V + Vector3(0, hh, 0), V, U, WHITE, Vector2(L / k * 9.0, hh * 9.0))
-			var cs := CollisionShape3D.new()
-			var bs := BoxShape3D.new()
-			bs.size = Vector3(L, 6, 0.15)
-			cs.shape = bs
-			var m := (a + q) * 0.5
-			cs.position = Game.at(m.x, m.y, 1.5)
-			cs.rotation.y = -(q - a).angle()
-			body.add_child(cs)
+			# the way in is a gap in the east side
+			var gate := Vector2(Game.places.gate[0], Game.places.gate[1])
+			var way: bool = zoo and Geometry2D.get_closest_point_to_segment(gate, a, q).distance_to(gate) < 1.5
+			var ends: Array = [[a, q]]
+			if way:
+				var g := Geometry2D.get_closest_point_to_segment(gate, a, q)
+				var dn := (q - a) / L
+				ends = [[a, g - dn * 2.35], [g + dn * 2.35, q]]
+			for e in ends:
+				var l: float = e[0].distance_to(e[1])
+				k = maxi(1, int(l / 3.0))
+				for j in k:
+					var u: Vector2 = e[0].lerp(e[1], float(j) / k)
+					var v: Vector2 = e[0].lerp(e[1], float(j + 1) / k)
+					var U := Game.at(u.x, u.y)
+					var V := Game.at(v.x, v.y)
+					b.tube("metal", U, U + Vector3(0, hh, 0), 0.03, 0.03, Color(0.45, 0.47, 0.46), 5, false)
+					b.tube("metal", U + Vector3(0, hh, 0), V + Vector3(0, hh, 0), 0.022, 0.022, Color(0.45, 0.47, 0.46), 4, false)
+					b.quad("wire", U + Vector3(0, hh, 0), V + Vector3(0, hh, 0), V, U, WHITE, Vector2(l / k * 9.0, hh * 9.0))
+				var cs := CollisionShape3D.new()
+				var bs := BoxShape3D.new()
+				bs.size = Vector3(l, 6, 0.15)
+				cs.shape = bs
+				var m: Vector2 = (e[0] + e[1]) * 0.5
+				cs.position = Game.at(m.x, m.y, 1.5)
+				cs.rotation.y = -(q - a).angle()
+				body.add_child(cs)
 		add_child(body)
 		b.node(self, Vector3.ZERO, false, 130.0, zoo)
 
@@ -483,10 +434,6 @@ func _playground() -> void:
 	for x in [-3.5, 3.5]:
 		for s in [-1.0, 1.0]: b.tube("metal", o + Vector3(x, 0, s * 1.4), o + Vector3(x, 2.7, 0), 0.05, 0.05, red)
 	b.tube("metal", o + Vector3(-3.5, 2.7, 0), o + Vector3(3.5, 2.7, 0), 0.05, 0.05, red)
-	for i in 4:
-		var x := -2.6 + i * 1.7
-		for s in [-0.24, 0.24]: b.tube("metal", o + Vector3(x + s, 2.7, 0), o + Vector3(x + s, 0.5, 0), 0.008, 0.008, Color(0.5, 0.5, 0.5), 4, false)
-		b.b("gloss", o + Vector3(x, 0.48, 0), Vector3(0.52, 0.03, 0.2), Color(0.08, 0.08, 0.08))
 	var q := o + Vector3(-1, 0, 6)
 	for x in [-0.6, 0.6]:
 		for z in [-0.6, 0.6]: b.tube("metal", q + Vector3(x, 0, z), q + Vector3(x, 2.6, z), 0.05, 0.05, blue)
@@ -529,6 +476,7 @@ func _bushes() -> void:
 		for k in int(a.distance_to(c) / 2.6):
 			if rng.randf() < 0.65:
 				var q := a.lerp(c, rng.randf()) - (c - a).orthogonal().normalized() * rng.randf_range(1.0, 1.8) * (1.0 if Geometry2D.is_polygon_clockwise(z) else -1.0) * -1.0
+				if q.distance_to(Vector2(Game.places.gate[0], Game.places.gate[1])) < 4.5: continue
 				list.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(1, rng.randf_range(1.0, 1.8), 1) * rng.randf_range(0.9, 1.4)), Game.at(q.x, q.y, -0.05)))
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D

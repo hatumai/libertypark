@@ -38,6 +38,10 @@ func option(n: NPC) -> String:
 	return "About that bus dollar..." if told.has(n) else words.ask[n.get_index() % words.ask.size()].line
 
 
+func keep() -> Array[String]:
+	return ["got", "told", "_bag", "_used", "_count"]
+
+
 func ask(n: NPC) -> Dictionary:
 	start()
 	if told.has(n): return _pick("again " + told[n], n)

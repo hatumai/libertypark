@@ -35,6 +35,15 @@ static func mat(key: String) -> Material:
 		g.roughness = 0.6
 		g.metallic = 0.4
 		m = g
+	elif key == "net":
+		# fine dark mesh for bird cages, thin enough to look through
+		var g := StandardMaterial3D.new()
+		g.albedo_texture = _net_tex()
+		g.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		g.cull_mode = BaseMaterial3D.CULL_DISABLED
+		g.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+		g.roughness = 0.8
+		m = g
 	elif key == "bulb":
 		var g := StandardMaterial3D.new()
 		g.vertex_color_use_as_albedo = true
@@ -51,6 +60,17 @@ static func mat(key: String) -> Material:
 		m = s
 	_cache[key] = m
 	return m
+
+
+static func _net_tex() -> Texture2D:
+	var im := Image.create(64, 64, true, Image.FORMAT_RGBA8)
+	im.fill(Color(0.13, 0.16, 0.14, 0))
+	for i in 64:
+		for w in 2:
+			im.set_pixel(i, (i + w) % 64, Color(0.13, 0.16, 0.14, 0.8))
+			im.set_pixel(i, (63 - i + w) % 64, Color(0.13, 0.16, 0.14, 0.8))
+	im.generate_mipmaps()
+	return ImageTexture.create_from_image(im)
 
 
 static func _wire_tex() -> Texture2D:

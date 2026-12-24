@@ -2,6 +2,7 @@ extends CanvasLayer
 ## Title screen and pause menu.
 
 signal start
+signal carry_on
 const CREAM := Color(0.98, 0.94, 0.84)
 const INK := Color(0.13, 0.10, 0.08)
 const POPPY := Color(0.93, 0.40, 0.18)
@@ -18,6 +19,7 @@ var _theme: Theme
 var _look_label: Label
 var _first: Button
 var _pockets: Label
+var _saved: Button
 signal look_changed(who: String)
 
 
@@ -106,14 +108,22 @@ func _main() -> void:
 			logo.texture = load("res://assets/logo.png")
 			logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
-			logo.custom_minimum_size.y = 250
+			logo.custom_minimum_size.y = 250 if not Save.exists() else 170
 			v.add_child(logo)
 		else: _label(v, "Paused", 52, "shrikhand-400")
 		var sub := _label(v, "Salt Lake City. Sunday, July 16, 2000, a little after five.", 18, "barlow-400", Color(1.0, 0.82, 0.58))
 		sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		v.add_child(_gap(6))
 		if id == "main":
-			_first = _btn(v, "Walk in", func(): start.emit())
+			if Save.exists():
+				_btn(v, "Carry on", func(): carry_on.emit())
+				_label(v, "      " + Save.about(), 15, "barlow-400", Color(1.0, 0.82, 0.58))
+			_first = _btn(v, "Walk in" if not Save.exists() else "Start a new afternoon", func(): start.emit())
+			if Save.exists(true):
+				var old := _btn(v, "Go back to the one before", func():
+					Save.swap()
+					carry_on.emit())
+				old.tooltip_text = Save.about(true)
 			var h := HBoxContainer.new()
 			v.add_child(h)
 			_btn(h, "<", func(): _pick(-1)).tooltip_text = "Previous look"
@@ -125,8 +135,12 @@ func _main() -> void:
 			_pockets = _label(v, "", 17, "barlow-400")
 			_pockets.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			_btn(v, "Back to the park", func(): start.emit())
+			_saved = _btn(v, "Save", func(): _saved.text = "Saved" if Save.write() else "Couldn't save here")
+			_saved.tooltip_text = "The game also saves by itself all the time."
+		var looks := HBoxContainer.new()
+		v.add_child(looks)
 		var q: Button
-		q = _btn(v, "", func():
+		q = _btn(looks, "", func():
 			Game.quality = (Game.quality + 1) % 3
 			Game.save_settings()
 			world.apply_quality()
@@ -140,7 +154,7 @@ func _main() -> void:
 		_slider(v, "Walk speed", 0.5, 1.6, Game.pace, func(x):
 			Game.pace = x
 			Game.save_settings())
-		var cb := _btn(v, "", func():
+		var cb := _btn(looks, "", func():
 			Game.calm = not Game.calm
 			Game.save_settings()
 			_refresh())
@@ -156,7 +170,9 @@ func _main() -> void:
 		v.add_child(row)
 		_btn(row, "Controls", func(): show_page("controls"))
 		_btn(row, "Credits and licenses", func(): show_page("credits"))
-		_btn(v, "Quit", func(): get_tree().quit())
+		_btn(v, "Quit", func():
+			Save.write()
+			get_tree().quit())
 	_refresh()
 
 
@@ -185,7 +201,7 @@ func _gap(n: float, wide := false) -> Control:
 func _refresh() -> void:
 	for id in ["main", "pause"]:
 		if pages.has(id): (pages[id].find_child("Quality", true, false) as Button).text = "Graphics: " + QUAL[Game.quality]
-		if pages.has(id): (pages[id].find_child("Calm", true, false) as Button).text = "Visual effects: " + ("calmer" if Game.calm else "full")
+		if pages.has(id): (pages[id].find_child("Calm", true, false) as Button).text = "Effects: " + ("calmer" if Game.calm else "full")
 
 
 func _pick(n: int) -> void:
@@ -228,6 +244,7 @@ func _back() -> void:
 
 func show_page(id: String) -> void:
 	visible = true
+	if id == "pause": _saved.text = "Save"
 	if id == "pause": _pockets.text = "In your pockets: " + (", ".join(Game.finds) if Game.finds.size() else "lint. Talk to people.") + "\n" + Quests.log_text()
 	for k in pages: pages[k].visible = k == id
 	for b in pages[id].find_children("*", "Button", true, false):

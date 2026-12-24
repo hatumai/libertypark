@@ -3,6 +3,7 @@ extends Node3D
 ## One park-goer. Either stays put doing something, or walks the park's real paths.
 
 var who := ""
+var uid := ""                     # the same in every game, so a saved game can find this person again
 var p: Dictionary
 var act := "stand"
 var speed := 0.0
@@ -33,6 +34,7 @@ func setup(who_: String, act_: String, xf: Transform3D, title_ := "") -> NPC:
 	act = act_
 	transform = xf
 	home_yaw = rotation.y
+	uid = "%s@%s:%d,%d" % [who, get_parent().name if not String(get_parent().name).begins_with("@") else "", roundi(position.x), roundi(position.z)]
 	title = title_
 	p = People.make(who)
 	add_child(p.root)

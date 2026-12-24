@@ -26,6 +26,10 @@ func option(n: NPC) -> String:
 	return words.option[2 if n == other else 1].line if n == _target() else ""
 
 
+func keep() -> Array[String]:
+	return ["step", "mood"]
+
+
 func ask(_n: NPC) -> Dictionary:
 	return talk("offer") if not started else talk("step%d" % step)
 

@@ -48,7 +48,7 @@ func _ready():
 	await snap("title")
 	m.menu.start.emit()
 	await wait(0.2)
-	for t in ["walk", "talk", "quest", "quests", "ferris", "carousel", "swings", "boat", "bongo", "disc", "animals", "misc", "trip", "store", "traffic"]:
+	for t in ["walk", "talk", "quest", "quests", "ferris", "carousel", "swings", "boat", "bongo", "disc", "animals", "misc", "trip", "store", "traffic", "birds", "keys", "halls", "ray", "save", "savefile"]:
 		if only != "" and not t in only.split(","): continue
 		print(t)
 		await call("t_" + t)
@@ -632,3 +632,120 @@ func t_traffic():
 	var near := 99.0
 	for i in 160: t._process(0.05); near = minf(near, Quest.plan(c.node.position, pl.global_position) - c.half)
 	ok("stops for you", c.v < 0.3 and near > 0.4, "gap %.1f m, speed %.1f" % [near, c.v])
+
+func t_birds():
+	var f: Node = m.get_node("Aviary/Flock")
+	print("birds ", f.birds.size())
+	for id in ["pheas_a", "flight"]:
+		var i: Node3D = m.get_node("Aviary/" + id.to_pascal_case())
+		for b in f.birds:
+			if b.zone.xf.origin.distance_to(i.position) < 16.0 and id != "": print(id, " ", b.kind, " ", b.how, " local ", i.to_local(b.n.global_position).snapped(Vector3.ONE * 0.1))
+
+func _use(word: String) -> String:
+	for i in 12: await get_tree().physics_frame
+	var l: String = pl.label_of(pl.near) if pl.near else "nothing"
+	if word in l: await tap("use")
+	else: print("    wanted ", word, ", got ", l)
+	return l
+
+## Every door in every building: open it and walk through.
+func t_halls():
+	Game.keys = {"shop": 1, "parks": 1, "aviary": 1, "mill": 1, "ticket": 1}
+	Engine.time_scale = 3.0
+	var n := 0; var bad := 0
+	for bd in Game.places.buildings:
+		var h: Node3D = m.get_node(String(bd.id).to_pascal_case())
+		for d in bd.doors:
+			if d.kind == "stairs": continue
+			n += 1
+			var ra: Dictionary = bd.rooms.filter(func(r): return r.id == d.a)[0]
+			var y: float = h.H2 if int(ra.fl) == 1 else 0.0
+			var on_x: bool = absf(d.at[0] - ra.r[0]) < 0.05 or absf(d.at[0] - ra.r[2]) < 0.05
+			if on_x and (absf(d.at[1] - ra.r[1]) < 0.05 or absf(d.at[1] - ra.r[3]) < 0.05): on_x = false
+			var nn := Vector3(1, 0, 0) if on_x else Vector3(0, 0, 1)
+			var mid := Vector3((ra.r[0] + ra.r[2]) * 0.5, 0, (ra.r[1] + ra.r[3]) * 0.5)
+			var at := Vector3(d.at[0], y, d.at[1])
+			if (mid - at).dot(nn) > 0: nn = -nn
+			var from: Vector3 = h.to_global(at - nn * 0.95 + Vector3(0, 0.08, 0)); var to: Vector3 = h.to_global(at + nn * 1.2)
+			pl.global_position = from; pl.velocity = Vector3.ZERO; pl.yaw = atan2(-(to.x - from.x), -(to.z - from.z)); pl.pitch = 0
+			if d.kind == "door":
+				var best = null
+				for i in Game.interactables:
+					if is_instance_valid(i.node) and i.node.get_parent() == h and i.node.has_meta("toggle") and i.node.global_position.distance_to(h.to_global(at)) < 0.9: best = i
+				if best == null: bad += 1; print("  no door node ", bd.id, d.at); continue
+				for i in 4: await get_tree().physics_frame
+				var lab = best.label.call()
+				if not "Close" in lab: best.do.call()
+				await wait(0.7)
+			Input.action_press("forward"); await wait(1.9); Input.action_release("forward")
+			var q: Vector3 = h.to_local(pl.global_position)
+			if (q - at).dot(nn) < 0.45 or absf(q.y - y) > 0.6:
+				bad += 1; print("  STUCK ", bd.id, " ", d.a, ">", d.b, " at ", d.at, " ended ", q.snapped(Vector3.ONE * 0.1))
+				for i in pl.get_slide_collision_count(): print("     hit ", h.to_local(pl.get_slide_collision(i).get_position()).snapped(Vector3.ONE * 0.01), pl.get_slide_collision(i).get_collider().get_parent().name)
+	ok("doors", bad == 0, "%d of %d" % [n - bad, n])
+	# up both staircases
+	for q in [["ChaseHouse", Vector3(0.92, 0.1, 4.6), Vector3(0.92, 0, -1.2)], ["ChaseMill", Vector3(-0.5, 0.1, 5.35), Vector3(-6.6, 0, 5.35)]]:
+		var h: Node3D = m.get_node(q[0]); var a: Vector3 = h.to_global(q[1]); var c: Vector3 = h.to_global(q[2])
+		pl.global_position = a; pl.velocity = Vector3.ZERO; pl.yaw = atan2(-(c.x - a.x), -(c.z - a.z))
+		Input.action_press("forward"); await wait(5.0); Input.action_release("forward")
+		for i in pl.get_slide_collision_count(): print("     hit ", h.to_local(pl.get_slide_collision(i).get_position()).snapped(Vector3.ONE * 0.01))
+		ok("stairs " + q[0], h.to_local(pl.global_position).y > h.H2 - 0.2, str(h.to_local(pl.global_position)))
+	Engine.time_scale = 1.0; Game.keys = {}
+
+## The chain of keys, the ticket and the lory cage, by the button a player would press.
+func t_keys():
+	Game.keys = {}; Game.cash = 20.0
+	print("  staff ", Game.staff.keys())
+	var t: Node = m.get_node("Talk")
+	for i in Game.interactables:
+		var l = i.label.call() if i.label is Callable else i.label
+		if l is String and ("key" in l.to_lower() or "ticket" in l.to_lower() or "nectar" in l): print("    has: ", l, " at ", i.node.global_position.snapped(Vector3.ONE), " parent ", i.node.get_parent().name)
+
+func t_ray():
+	var h: Node3D = m.get_node("Greenhouse")
+	for c in h.get_children():
+		if c is StaticBody3D:
+			var q: Vector3 = c.position; var z: Vector3 = c.get_child(0).shape.size
+			if absf(q.x - 6.0) < z.x * 0.5 + 0.4 and absf(q.z + 2.9) < z.z * 0.5 + 0.5 and q.y + z.y * 0.5 > 0.05: print("  ", q.snapped(Vector3.ONE*.01), z.snapped(Vector3.ONE*.01))
+	await wait(0.3)
+	var sp: PhysicsDirectSpaceState3D = pl.get_world_3d().direct_space_state
+	for z in [-1.9, -2.3, -2.6, -2.8, -3.0, -3.3, -3.8]:
+		var a: Vector3 = h.to_global(Vector3(6.0, 1.9, z))
+		var r := sp.intersect_ray(PhysicsRayQueryParameters3D.create(a, a - Vector3(0, 3, 0)))
+		if r: print(z, " ", h.to_local(r.position).y, " ", r.collider.get_path(), " ", r.collider.position)
+
+func t_save():
+	Save.on = true; await wait(0.3)
+	Save.new_game()
+	for q in Quests.all: q.start()
+	var cr: Node = m.get_node("Crowd"); var some: Array = cr.npcs.slice(20, 24)
+	for n in some: n.met = true; n.asked["give popcorn 3"] = true
+	var by := {}
+	for q in Quests.all: by[q.id] = q
+	by.bus_home.told[some[0]] = "gave"; by.bus_home.got = 325; by.lost_dog.following = true; by.squabble.step = 3; by.overboard.got = 1; by.slush.got.append("lids"); by.census.counted[4] = true; by.noise.told[some[1]] = true
+	Game.cash = 13.25; Game.finds.assign(["Peacock feather", Book.TITLE]); Game.keys = {"parks": true}; Game.once = {"feather -66,299": true}
+	await go(-60, 280, Vector2(-70, 280)); await wait(0.5)
+	m.get_node("Trip").begin(); m.get_node("Trip").t = 200.0
+	ok("written", Save.write(), Save.about())
+	m.get_node("Trip").end()
+	Quests.reset(); Game.cash = 1; Game.finds.clear(); Game.keys = {}; Game.once = {}
+	for n in some: n.met = false; n.asked = {}
+	await go(10, 90, Vector2(0, 90))
+	ok("read", Save.read())
+	by = {}
+	for q in Quests.all: by[q.id] = q
+	await wait(0.3)
+	ok("place", pl.global_position.distance_to(Game.at(-60, 280)) < 0.6, str(pl.global_position))
+	ok("things", Game.cash == 13.25 and Game.finds.has("Peacock feather") and Game.keys.has("parks"))
+	ok("people", some.all(func(n): return n.met and n.asked.has("give popcorn 3")), str(some[0].uid))
+	ok("quests", by.bus_home.told.get(some[0]) == "gave" and by.bus_home.got == 325 and by.squabble.step == 3 and by.slush.got == ["lids"] and by.census.counted.has(4) and by.noise.told.size() == 1, by.census.progress())
+	ok("dog follows", by.lost_dog.dog.n.global_position.distance_to(pl.global_position) < 4.0); ok("two things afloat", by.overboard.things.size() == 2)
+	ok("trip", m.get_node("Trip").t > 199.0, str(m.get_node("Trip").t)); m.get_node("Trip").end()
+	var ids := {}; for n in cr.npcs: ids[n.uid] = ids.get(n.uid, 0) + 1
+	print("    shared tags: ", ids.values().filter(func(x): return x > 1).size(), " of ", cr.npcs.size())
+	Save.new_game(); ok("kept the one before", Save.exists(true) and not Save.exists()); Save.swap(); ok("swapped back", Save.exists() and not Save.exists(true))
+	DirAccess.remove_absolute(Save.file)
+	Quests.reset(); Game.cash = 20.0; Game.finds.clear(); Game.keys = {}; Save.on = false
+
+func t_savefile():
+	Save.on = true; Game.cash = 31.5; Save.played = 4300; await wait(0.3); Save.write(); Save.new_game(); Quests.all[1].done = true; Save.write()

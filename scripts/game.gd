@@ -4,6 +4,7 @@ extends Node
 signal message(text: String, who: String, secs: float)
 signal money_changed
 signal found(what: String)
+signal loaded                    # a saved afternoon has been put back
 signal rode(what: String)        # finished a ride, took a boat out, had a snow cone
 
 const START_CASH := 20.0
@@ -43,8 +44,12 @@ var interactables: Array[Dictionary] = []
 var player: Node3D
 var talk: Node                    # the conversation screen
 var keys := {}                    # names of the keys you carry
+var staff := {}                   # people inside buildings that other things need to find
+var places: Dictionary            # buildings you can walk into and bird exhibits
 var rooms: Array[Dictionary] = [] # floors of buildings you can walk into
 var finds: Array[String] = []     # little things people have given you
+var once := {}                    # things that can only be picked up one time
+var extra := {}                   # anything else worth keeping in the saved game
 var player_look := "bandtee"
 var lake: PackedVector2Array
 var islands: Array[PackedVector2Array] = []
@@ -94,6 +99,7 @@ func load_map() -> void:
 	water_level = data.water
 	mask_a = (load("res://assets/data/mask_a.png") as Texture2D).get_image()
 	mask_b = (load("res://assets/data/mask_b.png") as Texture2D).get_image()
+	places = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/places.json"))
 	town = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/town.json"))
 	town_h = FileAccess.get_file_as_bytes("res://assets/data/town_h.bin").to_float32_array()
 	town_a = (load("res://assets/data/town_a.png") as Texture2D).get_image()
@@ -115,6 +121,14 @@ static func pts(a: Array) -> PackedVector2Array:
 	if p.size() > 1 and p[0].distance_to(p[-1]) < 0.01:
 		p.remove_at(p.size() - 1)
 	return p
+
+
+## A key, a ticket or anything else that opens a door.
+func take_key(k: String, what: String) -> void:
+	if keys.has(k): return
+	keys[k] = true
+	finds.append(what)
+	found.emit(what)
 
 
 func in_park(x: float, z: float) -> bool:
