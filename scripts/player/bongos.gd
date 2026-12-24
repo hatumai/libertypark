@@ -4,6 +4,7 @@ extends Node3D
 const HITS := {"low": ["bongo_low", 0, 1.0], "high": ["bongo_high", 1, 1.0], "slap": ["bongo_slap", 1, 1.0], "bass": ["bongo_bass", 0, 1.0]}
 var playing := false
 var groove := 0.0
+var hush := 0.0               # the evening turns the whole circle down
 var best := 0.0
 var last := {}               # for the HUD: name, err, time
 var marks: Array = []        # recent hits [beat, kind, good]
@@ -62,10 +63,11 @@ func sit() -> void:
 
 
 func leave_label() -> String:
-	return "Get up"
+	return "" if Evening.busy() else "Get up"
 
 
 func leave() -> void:
+	if Evening.busy(): return
 	playing = false
 	Game.player.cam.fov = 70
 	Game.player.dismount(global_transform * Vector3(0, 0, -0.9))
@@ -127,9 +129,10 @@ func _process(d: float) -> void:
 	if playing:
 		if marks.size() and Game.beat() - marks[-1][0] > 3.0: groove = maxf(0.0, groove - d * 0.05)
 	else: groove = maxf(0.0, groove - d * 0.03)
-	full.volume_db = lerpf(-9.0, 1.0, groove)
+	full.volume_db = lerpf(-9.0, 1.0, groove) + hush
+	low.volume_db = hush
 	_cheer -= d
-	if groove > 0.8 and _cheer < 0.0:
+	if groove > 0.8 and _cheer < 0.0 and not Evening.busy():
 		_cheer = 14.0
 		Game.play_at("crowd", global_position + global_basis.z * 5, 2.0, 1.1)
 		var L := ["Yes! There it is!", "Somebody has been practicing.", "Stay there, stay right there!", "That is church, right there."]

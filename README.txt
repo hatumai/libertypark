@@ -1,4 +1,4 @@
-LIBERTY PARK, version 0.5
+LIBERTY PARK, version 0.6
 
 LINUX (Linux Mint)
 1. Unzip LibertyPark-linux.zip.
@@ -33,6 +33,7 @@ Aviary: go in from the promenade side, near the southwest end of the pond. Ticke
 Raven: black trench coat, on the lawn between the start and the drums. He has a book for you. B opens it.
 Brother Bear: the big one in tie-dye, by the drum circle.
 If the picture ever gets strange and you would like it gentler, choose "Effects: calmer" on the pause screen.
+Ten past five: the long quest. It has been ten past five for a very long time. Talk to Brother Bear by the drum circle to begin. It crosses the whole park and saves as you go. N opens the notebook once you have it.
 Camcorder: C. Third person: V. Jog too long and the CD skips.
 
 TO EDIT IT

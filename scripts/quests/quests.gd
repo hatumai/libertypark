@@ -16,7 +16,7 @@ func _ready() -> void:
 
 
 func reset() -> void:
-	all = [BusHome.new(), LostDog.new(), Squabble.new(), Census.new(), EveryRide.new(), Overboard.new(), NoiseComplaint.new(), SlushEmergency.new()]
+	all = [BusHome.new(), LostDog.new(), Squabble.new(), Census.new(), EveryRide.new(), Overboard.new(), NoiseComplaint.new(), SlushEmergency.new(), LongSunday.new()]
 	endings.clear()
 	if park:
 		for q in all: q.setup()
@@ -29,9 +29,9 @@ func cast(main: Node) -> void:
 
 
 ## Someone who is in the park for a quest. Made the first time, found again after that.
-func person(who: String, name_: String, look: String, act: String, x: float, z: float, yaw: float) -> NPC:
+func person(who: String, name_: String, look: String, act: String, x: float, z: float, yaw: float, up := 0.0) -> NPC:
 	if not people.has(name_) or not is_instance_valid(people[name_]):
-		var n: NPC = park.get_node("Crowd").add(who, act, x, z, yaw)
+		var n: NPC = park.get_node("Crowd").add(who, act, x, z, yaw, "", up)
 		n.alias = name_
 		n.alias_look = look
 		people[name_] = n

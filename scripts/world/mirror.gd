@@ -48,6 +48,12 @@ func _ready() -> void:
 	_box = AABB(Vector3(lo.x, Game.water_level - 0.1, lo.y), Vector3(hi.x - lo.x, 0.2, hi.y - lo.y))
 
 
+## The mirror keeps its own copy of the weather.
+func relight(from: Environment) -> void:
+	if _env == null: return
+	for k in ["ambient_light_energy", "fog_light_color"]: _env.set(k, from.get(k))
+
+
 ## Put everything worth reflecting on the mirror's layer. Grass blades and the water itself stay out,
 ## and on Low so do people and other small moving things.
 func tag(park: Node) -> void:

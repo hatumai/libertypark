@@ -179,7 +179,7 @@ func _process(d: float) -> void:
 	draw.queue_redraw()
 	if not Game.player.active: return
 	_next -= d
-	if _next <= 0.0 and not Game.talk.npc and not Book.showing(): _think()
+	if _next <= 0.0 and not Game.talk.npc and not Book.showing() and not Club.showing() and not Evening.busy(): _think()
 	if not on(): return
 	t += d
 	if t >= LENGTH:

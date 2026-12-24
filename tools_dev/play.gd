@@ -48,7 +48,7 @@ func _ready():
 	await snap("title")
 	m.menu.start.emit()
 	await wait(0.2)
-	for t in ["walk", "talk", "quest", "quests", "ferris", "carousel", "swings", "boat", "bongo", "disc", "animals", "misc", "trip", "store", "traffic", "birds", "keys", "halls", "ray", "save", "savefile"]:
+	for t in ["walk", "talk", "quest", "quests", "ferris", "carousel", "swings", "boat", "bongo", "disc", "animals", "misc", "trip", "store", "traffic", "birds", "keys", "halls", "ray", "save", "savefile", "sunday", "sunset"]:
 		if only != "" and not t in only.split(","): continue
 		print(t)
 		await call("t_" + t)
@@ -390,7 +390,7 @@ func _say(n: NPC, q: Quest, reply: int) -> String:
 	var said: String = ui.text
 	for k in 12:
 		if not ui.menu: ui._next(); said += " / " + ui.text
-		elif ui.choices.size(): ui._t = 99.0; ui.pick(reply); said += " / " + ui.text
+		elif ui.choices.size(): ui._t = 99.0; ui.pick(reply if reply >= 0 else ui.choices.size() - 1); said += " / " + ui.text
 	if ui.text.contains("{") or said.contains("["): fails += 1; print("  FAIL raw text ", said)
 	ui.close()
 	return said
@@ -402,16 +402,16 @@ func t_quests():
 	for q in q_all:
 		for g in q.words:
 			for e in q.words[g]:
-				if not e.choices.size() in [0, 3]: bad.append(e.line)
+				if not e.choices.size() in [0, 3, 4]: bad.append(e.line)
 				for t in [e.line] + e.choices.map(func(c): return c[0] + c[1]):
-					if t == "" or t.contains("|") or t.count("{") != t.count("}"): bad.append(t)
+					if t == "" or (t.contains("|") and not g in ["tape", "finale", "friends", "night"]) or t.count("{") != t.count("}"): bad.append(t)
 	ok("words", bad.is_empty(), str(bad))
 	for q in q_all:
 		if q.giver:
 			var p: Vector3 = q.giver.global_position
 			ok(q.title + " giver", Game.surface(p.x, p.z) != "water" and q.giver.person == q.giver.alias and Quests.hello(q.giver) != "", "%s at %d,%d %s" % [q.giver.person, p.x, p.z, Game.surface(p.x, p.z)])
 	# saying no leaves it on offer
-	for q in q_all: if q.giver: _say(q.giver, q, 2); ok("can decline " + q.id, not q.started and q.option(q.giver) != "")
+	for q in q_all: if q.giver: _say(q.giver, q, -1); ok("can decline " + q.id, not q.started and q.option(q.giver) != "")
 
 	print(" lost dog")
 	var dog: LostDog = q_all.filter(func(q): return q is LostDog)[0]
@@ -749,3 +749,106 @@ func t_save():
 
 func t_savefile():
 	Save.on = true; Game.cash = 31.5; Save.played = 4300; await wait(0.3); Save.write(); Save.new_game(); Quests.all[1].done = true; Save.write()
+
+func _step(n: int, what: String):
+	ok(what, LongSunday.me.step == n, "step %d  %s" % [LongSunday.me.step, LongSunday.me.progress()])
+
+## Stand in a room and use whatever is called `word`.
+func _room(hall: String, at: Vector3, word: String) -> bool:
+	var h: Node3D = m.get_node(hall)
+	for a in 12:
+		var p: Vector3 = h.transform * (at + Vector3(sin(TAU * a / 12), 0, cos(TAU * a / 12)) * 0.95)
+		pl.global_position = p + Vector3(0, 0.06, 0); pl.velocity = Vector3.ZERO
+		var t: Vector3 = h.transform * at; pl.yaw = atan2(-(t.x - p.x), -(t.z - p.z))
+		for i in 6: await get_tree().physics_frame
+		await get_tree().process_frame; await get_tree().process_frame
+		if pl.near.size() and pl.label_of(pl.near).begins_with(word): await tap("use"); return true
+	return false
+
+func t_sunday():
+	var q: LongSunday = LongSunday.me; var c: Node = m.get_node("Crowd")
+	ok("giver", q.giver == c.bear and q.raven != null and q.flor != null and q.lou != null and q.walt != null and q.june != null)
+	ok("the !", q.option(c.bear) != "" and q.wants(c.bear))
+	_say(c.bear, q, 0); _step(1, "asked for the time"); ok("runs", q.started)
+	var n := 0
+	for x: NPC in c.npcs:
+		if n < 3 and x.alias == "" and not x.riding() and q.option(x) != "": _say(x, q, 0); n += 1
+	ok("three times", q.told.size() == 3, q.progress())
+	_say(c.bear, q, 1); _step(2, "Raven next")
+	_say(q.raven, q, 0); _step(3, "notebook"); ok("in pocket", Club.NOTEBOOK in Game.finds)
+	await go(10, 60, Vector2(0, 60)); await tap("notebook"); ok("opens", Club.showing()); await tap("use"); await tap("use"); ok("page", Club.me.page == 2, q.progress()); await tap("notebook"); ok("closes", not Club.showing() and not pl.chatting)
+	for p in 6: Club.me.page = p; print("    ", q.progress(), "  ", q.place(), "  ", q.marks())
+	print("    ", _say(q.flor, q, 0).left(160)); ok("key", Game.keys.has("shop")); print("    ", _say(q.lou, q, 0).left(160))
+	# the barrels
+	var y: float = m.get_node("ChaseMill").H2
+	ok("wrong barrel", await _room("ChaseMill", Vector3(-3.4, y, 0.1), "Knock")); ok("still looking", q.hunting("shell"))
+	ok("right barrel", await _room("ChaseMill", Vector3(-3.4 + 1.7 * 3, y, 0.1), "Knock")); await wait(1.4)
+	ok("lid", await _room("ChaseMill", Vector3(-3.4 + 1.7 * 3, y, 0.1), "Lift")); ok("shell", "shell" in q.got)
+	# birds, then the lock
+	for id in ["wilson_6", "ground_hornbill", "sandhill"]:
+		for e in Game.places.exhibits:
+			if e.id == id:
+				var hit := ""
+				for a in 16:
+					var r: float = maxf(e.s[0], e.s[1]) * 0.5 + 1.6; var p := Vector2(e.c[0] + sin(TAU * a / 16) * r, e.c[1] + cos(TAU * a / 16) * r)
+					await go(p.x, p.y, Vector2(e.c[0], e.c[1]))
+					if pl.near.size() and (pl.label_of(pl.near).begins_with("Count") or pl.label_of(pl.near).begins_with("Bow")): hit = pl.label_of(pl.near); break
+				ok(id, hit != "", hit)
+	ok("lock", await _room("AvShed", Vector3(-3.6, 0, 0.8), "Look at the lock")); ok("lock shows", Club.me.mode == "lock")
+	await tap("use"); ok("wrong number", Club.showing())
+	Club.me.dial = [7, 2, 9]; Club.me.wheel = 2; await tap("forward"); ok("wheel turns", Club.me.dial == [7, 2, 0], str(Club.me.dial)); await tap("use"); ok("mallet", "mallet" in q.got and not Club.showing())
+	# out to the island
+	var b: PaddleBoat = Game.interactables.filter(func(i): return i.node is PaddleBoat)[0].node
+	b.paid = true; b._board(); await wait(0.3); var o := Vector2(q.trunk_at.x, q.trunk_at.z); var dir := (Vector2(Game.DOCK[1]) - o).normalized(); var t := 0.0
+	b.position = Vector3(o.x + dir.x * 16, b.position.y, o.y + dir.y * 16); b.rotation.y = atan2(-dir.x, -dir.y)
+	Input.action_press("forward")
+	while q.hunting("skin") and t < 20: await wait(0.25); t += 0.25
+	Input.action_release("forward"); ok("skin by boat", "skin" in q.got, "%.1fs  depth %.1f" % [t, Game.lake_depth(Vector2(b.position.x, b.position.z))]); b.driver = ""; pl.dismount(Game.at(20, 180))
+	if only != "" and "sunday" in only.split(","): await _rides(q)
+	else:
+		for p in ["ring", "rope"]: if q.hunting(p): q._found(p)
+	_step(4, "five pieces")
+	_say(c.bear, q, 0); _step(5, "drum stands"); ok("drum there", q._drum != null)
+	_say(c.bear, q, 0)
+	ok("tape", await _room("ChaseHouse", Vector3(4.7, 0, -0.8), "Play")); t = 0.0
+	while q.step == 5 and t < 90: await wait(0.5); t += 0.5; if fmod(t, 3.0) == 0.0: Evening.me._left = 0.0
+	_step(6, "tape heard"); print("    tape skipped through in ", t)
+	await go(q.BENCH.x + 1.8, q.BENCH.y, Vector2(q.BENCH.x, q.BENCH.y)); await snap("bench")
+	ok("June won't yet", q.option(q.june) == ""); print("    ", _say(q.walt, q, 1).left(200)); ok("ask her", q.talks == 1); _say(q.walt, q, 0); ok("still ask her", q.talks == 1)
+	print("    ", _say(q.june, q, 0).left(200)); ok("told", q.talks == 2); print("    ", _say(q.walt, q, 0).left(200)); _step(7, "watch"); _say(c.bear, q, 0)
+	Save.on = true; await go(60, 95, Vector2(83, 112)); await wait(0.5); ok("saves", Save.write()); Quests.reset(); ok("reads", Save.read()); q = LongSunday.me; _step(7, "comes back"); ok("all there", q.got.size() == 5 and q._drum != null and q.talks == 2); Save.on = false; DirAccess.remove_absolute(Save.file)
+
+## Three passes of the ring arm, then the top of the wheel.
+func _rides(q: LongSunday):
+	for go_round in 2:
+		if not q.hunting("ring"): break
+		var r: Ride = m.get_node("Rides/Carousel"); Game.cash = 50.0; r._ask(); var t := 0.0
+		while not r._mounted and t < 40: await wait(0.25); t += 0.25
+		t = 0.0
+		while r._mounted and t < 110 and q.hunting("ring"):
+			await get_tree().process_frame; t += get_process_delta_time()
+			if q.reach != "": Input.action_press("jump"); await get_tree().process_frame; await get_tree().process_frame; Input.action_release("jump"); print("    grab at ", snappedf(t, 0.1), " iron ", q.iron); await wait(1.0)
+		if r._mounted: r.end_ride()
+		while r._mounted: await wait(0.25)
+	ok("brass", "ring" in q.got)
+	var f: Ride = m.get_node("Rides/Ferris"); f._ask(); var u := 0.0
+	while not f._mounted and u < 60: await wait(0.25); u += 0.25
+	ok("on the wheel", f._mounted, "%.1fs" % u); u = 0.0
+	while q.hunting("rope") and u < 60: pl.pitch = 0.8; await wait(0.25); u += 0.25
+	ok("rope", "rope" in q.got, "%.1fs" % u); f.end_ride()
+	while f._mounted: await wait(0.25)
+
+func t_sunset():
+	var q: LongSunday = LongSunday.me; q.start(); q.step = 7; q.got.assign(LongSunday.PIECES.keys()); q._hide_things(); q._stand_drum()
+	for x in Quests.all: if x != q: x.started = true; x.done = true
+	Quests.endings.clear()
+	var b: Node = m.get_node("Bongos"); b.sit(); await wait(1.0); ok("begins", Evening.busy()); ok("can't wander off", b.leave_label() == "")
+	var t := 0.0; var last := ""; var beat := 0
+	while Evening.me.running and t < 420:
+		await get_tree().process_frame; t += get_process_delta_time()
+		var h := int(Game.beat() * 2.0); if h != beat and Evening.me.k < 1.0: beat = h; b.hit("low" if h % 2 == 0 else "high")
+		if m.hud._msg != last and m.hud._msg != "": last = m.hud._msg; print("    %5.1f  k %.2f  groove %.2f  %s: %s" % [t, Evening.me.k, b.groove, m.hud._who, last.left(90)])
+	ok("ends", not Evening.me.running and q.done, "%.0fs" % t); ok("night", Evening.me.k == 2.0); ok("they went", q.june.position.y < -50.0 and Evening.me.keepsake.visible)
+	await wait(3.0); b.leave(); ok("free", not pl.is_mounted())
+	print("    ", _say(q.giver, q, 0).left(120)); await wait(4.0); ok("afternoon again", Evening.me.k == 0.0 and q.june.position.y > 0.0, str(q.june.position))
+	Game.extra.night = true; Save.on = true; await go(60, 95, Vector2(83, 112)); await wait(0.5); ok("writes", Save.write()); Quests.reset(); ok("reads", Save.read()); await wait(0.3); ok("night kept", Evening.me.k == 2.0 and LongSunday.me.done); Save.on = false; DirAccess.remove_absolute(Save.file)

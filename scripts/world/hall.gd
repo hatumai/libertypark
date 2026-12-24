@@ -691,6 +691,12 @@ func _chase_house() -> void:
 	cabinet(8.1, -4.6, -PI / 2); cabinet(8.1, -4.05, -PI / 2)
 	shelf(8.2, -2.0, -PI / 2, 2.4, 2.1, 0.4, "book", 5)
 	look(7.8, 1.3, -2.0, "Look at the shelf", ["Boxes of tape, every one labeled by hand: fiddle tunes, a rug maker's kitchen, a man from Tooele whistling for eleven minutes.", "A slide sheet, held up to the light: twenty tiny people all dancing at the same festival, right outside."])
+	# somebody has left the tape machine out, with a reel on it
+	table(4.7, -0.55, PI, 1.1, 0.6)
+	f.b("paint", Vector3(4.7, 0.86, -0.55), Vector3(0.52, 0.20, 0.42), Color(0.30, 0.31, 0.33))
+	f.b("metal", Vector3(4.7, 0.965, -0.55), Vector3(0.50, 0.012, 0.40), STEEL)
+	for s in [-0.12, 0.12]: f.lathe("gloss", T(4.7 + s, 0.975, -0.50), [[0.105, 0.0], [0.105, 0.012], [0.045, 0.013], [0.04, 0.02], [0.0, 0.02]], Color(0.28, 0.16, 0.10), 18)
+	Game.add_interact(self, basis * Vector3(4.7, 1.0, -0.8), 1.7, func() -> String: return LongSunday.me.tape_label(), func(): LongSunday.me.play_tape())
 	toilet(-0.9, -4.7, 0.0); sink(0.95, -4.6, -PI / 2, 0.45)
 	f.b("metal", Vector3(-1.28, 1.5, -2.2), Vector3(0.1, 0.6, 0.4), Color(0.45, 0.47, 0.46))
 	# upstairs: the collection, packed away. Built as if on the ground, then lifted.
@@ -772,6 +778,13 @@ func _chase_mill() -> void:
 			g.b("glass", Vector3(-1.5 + i * 2.4, H2 + 1.05, -4.6), Vector3(1.75, 0.3, 0.65), Color.WHITE)
 			hard(Vector3(-1.5 + i * 2.4, 0.6, -4.6), Vector3(1.8, 1.2, 0.7))
 		for i in 14: f.b("cloth", Vector3(rng.randf_range(-6, 6), 0.006, rng.randf_range(-4, 4)), Vector3(0.03, 0.004, 0.16), Color(0.75, 0.76, 0.78), rng.randf() * TAU))
+	# five flour barrels in a row, one of which isn't
+	for i in 5:
+		var o := T(-3.4 + i * 1.7, H2, 0.1)
+		f.lathe("wood", o, [[0.36, 0.0], [0.46, 0.28], [0.49, 0.50], [0.46, 0.72], [0.38, 1.0], [0.34, 1.0], [0.0, 0.98]], Color(0.52, 0.37, 0.22) * (0.9 + 0.05 * i), 16)
+		for y in [0.16, 0.36, 0.66, 0.86]: f.lathe("metal", o * T(0, y, 0), [[0.465 - absf(y - 0.5) * 0.09, 0.0], [0.47 - absf(y - 0.5) * 0.09, 0.05]], Color(0.32, 0.30, 0.28), 16)
+		hard(o * Vector3(0, 0.5, 0), Vector3(0.85, 1.0, 0.85))
+		Game.add_interact(self, basis * Vector3(-3.4 + i * 1.7, H2 + 1.0, 0.1), 1.35, func() -> String: return LongSunday.me.barrel_label(i), func(): LongSunday.me.knock(i, transform * Vector3(-3.4 + i * 1.7, H2 + 1.0, 0.1)))
 	look(1.0, H2 + 1.1, -4.0, "Look in the old cases", ["Left over from when this was a museum of the pioneers. One case still has its label: BUTTON, FOUND. No button. Lost again.", "A dead moth has been pinned by accident, very neatly, by a closing lid. It's the best thing here."], 2.2)
 	look(6.8, H2 + 1.3, 0.0, "Look out the little window", ["From up here you can see the whole aviary, and hear the drums, and see that nobody anywhere is looking up.", "A pigeon lands on the sill, looks at you, and reports you to another pigeon."])
 
@@ -1345,5 +1358,12 @@ func _av_shed() -> void:
 	for i in 12: f.tube("wood", Vector3(4.0 + rng.randf() * 3.0, 0.1 + 0.07 * i, -3.9), Vector3(4.0 + rng.randf() * 4.5, 0.1 + 0.07 * i, -3.2), 0.05, 0.035, Color(0.44, 0.33, 0.23) * rng.randf_range(0.8, 1.2), 7)
 	hard(Vector3(6.0, 0.45, -3.6), Vector3(4.6, 0.9, 0.9))
 	hooks(-6.0, 1.9, 4.12, PI, 3.2, 4, [Color(0.28, 0.36, 0.26), Color(0.40, 0.36, 0.24)], 1.3)
+	# a tin trunk with a very serious lock
+	f.b("metal", Vector3(-3.6, 0.30, 0.6), Vector3(1.15, 0.52, 0.62), Color(0.24, 0.33, 0.30))
+	f.b("metal", Vector3(-3.6, 0.59, 0.6), Vector3(1.19, 0.08, 0.66), Color(0.27, 0.37, 0.33))
+	for s in [-0.42, 0.42]: f.b("metal", Vector3(-3.6 + s, 0.34, 0.6), Vector3(0.05, 0.62, 0.68), Color(0.52, 0.42, 0.24))
+	f.b("gloss", Vector3(-3.6, 0.44, 0.94), Vector3(0.16, 0.18, 0.06), Color(0.78, 0.58, 0.20))
+	hard(Vector3(-3.6, 0.32, 0.6), Vector3(1.2, 0.64, 0.68))
+	Game.add_interact(self, basis * Vector3(-3.6, 0.8, 0.8), 1.9, func() -> String: return LongSunday.me.trunk_label(), func(): LongSunday.me.trunk())
 	look(-6.0, 1.3, 3.6, "Try on the waders", ["One leg in. There's something in the other leg. You take your leg out.", "It's a frog. The frog was here first."], 1.9)
 	look(6.0, 1.0, -2.9, "Look at the branches", ["Perches, sorted by foot. BIG FOOT. LITTLE FOOT. SWINGY.", "One has been chewed to a point. Somebody's planning something."], 2.0)

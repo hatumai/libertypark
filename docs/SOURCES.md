@@ -51,3 +51,11 @@ Everything here can be used in a game that is sold. Nothing was bought.
 - All keepers, volunteers and presenters are made up. No real staff are named or shown.
 - "Tracy Aviary" is a real organization with its own name and signs. Ask it for permission, or rename it, before selling on Steam.
 - Bird models: asset_tools/birds.py. Bird voices: asset_tools/birdsong.py. Paddleboat, playground, pool, tennis, pond and carnival waltz sounds: asset_tools/places_audio.py. All made by our own scripts, no recordings used.
+
+## Version 0.6: "Ten past five", evening and night
+- The Sunday Club, its six members, the big drum, the notebook, the tape, the 1969 gathering and the photograph are invented. The photograph (`assets/tex/sunday_club.jpg`) is a picture of our own game models. No real person is shown.
+- True: July 20, 1969, the day of the moon landing, was a Sunday.
+- Sunset about 8:55 pm and moonrise about 9:15 pm on July 16, 2000 are our own calculations for the park. The moon was full, with a total eclipse that day (over before the evening here): https://eclipse.gsfc.nasa.gov/LEmono/TLE2000Jul16/TLE2000Jul16.html
+- A strong solar storm on July 14 to 16, 2000 pushed northern lights far south: https://en.wikipedia.org/wiki/Bastille_Day_solar_storm . That they were seen from Salt Lake City is NOT established; the faint glow in the game is a liberty.
+- Liberty: the moon stands further south than it really rose, so that it clears the trees.
+- Evening music, the drum called Grandmother and the crickets: asset_tools/sunset.py, with samples from the MuseScore General and FluidR3 SoundFonts (MIT, notice in the credits). Checked by measurement only.

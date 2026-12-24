@@ -1,0 +1,201 @@
+# "Ten past five", the long one. Who the Sunday Club were is made up; the sky, the date and the two moons are real.
+@option
+What are you looking at up there?
+About the time...
+Could we have the afternoon back for a while?
+Could we have the night back?
+@hello
+Little traveler. Come here a minute. Come look at the sun with me. //Not AT it. Near it.
+You feel that? Everything's leaning a little. Like it's about to remember something.
+(He hugs you before you've said anything. He smells like campfire and oranges.) //You did it, little traveler. You let a day be done.
+@offer
+I've been watching that sun since I got here. I danced a whole circle. I ate a sandwich. I had a nap with a dream in it. //It hasn't moved. Not a finger. //What time do you have?
++Ten past five.|Ten past five. //And what time was it when you got here? ...Mm-hm. //Do me a favor. Go ask three people what time it is. Any three. Then come tell me I'm crazy. {begin}
++Time's not real, man.|That's what I say! That's what I SAY! //But it used to at least pretend. Go ask three people what time it is. Any three. Then come back. {begin}
++Maybe your watch stopped.|I don't have a watch. I have a sun, and it's stopped. //Go ask three people what time it is, little traveler. Any three. Then come back here. {begin}
++Ask me later.|Later! (He laughs so hard he has to sit down.) //Sure, little traveler. Take your time. It'll still be ten past five.
+@wait
+Three people, any three. Ask them what time it is, and watch their faces when they look.
+Don't argue with them about it. Just collect it, like shells.
+@option time
+What time do you have?
+@time
+Ten past five. //Huh. I looked a while ago, and it was... ten past five.
+It's... ten past five. That can't be right. I've been here since ten past five.
+Ten past. Five. //You know, my parking ran out at five-thirty, and I've been not worrying about it for hours.
+Ten after five. //Is that thing still going? (They hold the watch to their ear.) It's going. It's just not getting anywhere.
+@time kid
+Mom said we go home at six. That was a really, really, really long time ago. //I'm not telling her.
+It's play o'clock. //It's BEEN play o'clock.
+@counted
+Ten past five, ten past five, and ten past five. //I knew it. I've known it for years. I just wanted somebody to say it back. //Sit down. This is a story, and it has a drum in it.
++I like drums.|Biggest one you ever saw. We called her Grandmother. She stood right there in the middle of that dirt, and at the end of every Sunday somebody hit her once, and the sun went down. {club}
++You've known for YEARS?|Sundays only. The week goes by out there like it should. But Sundays in here get to ten past five and sit down. //There used to be a drum for that. Grandmother. End of the day, somebody hit her once, and the sun went down. {club}
++Is this going to be a long story?|It's been ten past five for thirty-one years. You've got time. //There was a drum. We called her Grandmother. At the end of every Sunday somebody hit her once, and the sun went down. {club}
+@club
+Then one Sunday six of us took her apart and hid her. We had a reason. It was a good one. It was the best one. //I hid my piece, and I swore not to ask about the others. But somebody wrote it all down in a notebook, and it turned up last week, and Raven's got it. //Tell Raven I said it's time. They'll laugh. They won't show it.
+@option raven
+Brother Bear says it's time.
+@hello raven
+Ah. You've been asking people what time it is. It shows on a person.
+Read it slowly. Whoever wrote it had plenty of time.
+You put the sun down. I'd have worn a lighter coat if I'd known there'd be an evening.
+@raven
+...Is it? Is it, though. //Funny man. //Here. It was in the lost and found at the north shelter, under a tiara. {notebook} //THE SUNDAY CLUB. Six people, five verses, and one page that's been cut out very carefully with sewing scissors.
++Who wrote it?|Somebody with beautiful handwriting and a terrible secret. I've read a lot of diaries. This isn't a diary. It's instructions. //Somebody in that club wanted the drum found.
++Did you try to find the pieces?|Me? I stand near things. You're the kind that goes in. //Press N when you want to read it. Start anywhere. They're not in order, and I think that's on purpose.
++What was on the cut page?|If I knew, it wouldn't be a very good cut. //Press N to read the rest. When you've found all five, I'd ask the Bear about the sixth person. He'll look at his shoes.
+@raven wait
+Five verses, five pieces. Press N and read them again. They mean exactly what they say, which is unusual in a book.
+"Look up" means look up. I spent an hour on that one, looking for a metaphor.
+@bear pieces
+One at a time, little traveler. She was hidden by five people who loved her. Loved things hide well.
+If a door won't open, find the person who waters things. She's got the first key. First keys always go to the ones who water things.
+You want a hint about mine? I'm the one who can swim.
+@hello flor
+You've got that notebook under your arm. Ay. I'd know that notebook anywhere.
+It's good, what you're doing. My knees think so too. They're ready to go home.
+Look at that moon. Now I can finally stop watering.
+@option flor
+Were you in the Sunday Club?
+@flor
+F for Flor. Look at the photograph, that's me with the big hair. //We were six. Lou, who loved the horses. Hollis, who had the mill. The big boy, he was only nineteen. Me. And June, and June's husband. //I won't tell you where mine is. I gave it to the birds, and I gave the birds a lock.
++How do I get into the old mill?|The keepers have that key, in the diet kitchen, with the bananas. The keepers' own keys are on the same nail. {shopkey}
++Why did you hide the drum?|For June. That's all. You'd have done it. //If a door is locked, the parks shop has a key to everything. Here, so you can get in. {shopkey}
++Who's June's husband?|(She waters the same flower for a while.) //He's the one with the watch. He always had the watch. {shopkey}
+@option lou
+Are you the L in this notebook?
+@hello lou
+Step right up. She's older than both of us, and she's never once been late.
+Got my ring, did you? I put that arm back up this morning. I couldn't tell you why. My hands just did it.
+Listen to that music in the dark. Best it's ever sounded.
+@lou
+Lou. That's me. Well, well. They used to hang a ring on an arm out there, see it? You ride by, you reach out. //Mostly iron. One brass. Brass means you go again. //Mine's the brass. Always was.
++How do I grab it?|Take an outside horse. When the arm comes by, lean and hit Space. Not early, not late. Everybody gets iron first. Don't you get discouraged by iron.
++Couldn't you just give it to me?|I could! //I'm not going to. Thirty-one years I've waited for somebody to reach for that ring. Get on the horse.
++What happens when it's all put back together?|Then I close up, I guess. I turn off the lights, one string at a time. //I used to love that part. Isn't that funny? I used to love closing up.
+@found shell
+The lid comes off, and it isn't a barrel. It never was. It's a drum with the skin gone, as wide as a wagon wheel, and somebody has carved the inside where nobody would ever see it: SHE'S NOT EMPTY, SHE'S WAITING. H.
+@found skin
+Inside the tin trunk, wrapped in three raincoats: a drumskin, gold as toast, dry as the day it went in. Pinned to it: DEAR WHOEVER. I SWAM IT OUT HERE AND THE GEESE WERE VERY RUDE. B.
+@found ring
+BRASS. It's warm. It's heavy. It's the size of a wagon wheel if you hold it right, and the size of a wish if you don't. The whole carousel claps. Lou takes off the hat.
+@found rope
+There it is, over your head, coiled into the canopy like it grew there. A hundred feet of rope, soft as an old shirt. A tag, tied on with a bow: EVERYBODY LOOKS OUT. NOBODY LOOKS UP. J.
+@found mallet
+Click. Seven, two, zero. Under a layer of straw: a mallet as long as your arm, its head wrapped in somebody's red wool sock. A note in pencil: TELL THE BIRDS THANK YOU. F.
+@pieces done
+That's all five. Take them to Brother Bear.
+@bear back
+(He doesn't say anything. He puts his hand flat on the skin, and it hums.) //Hello, Grandmother. //Hold the rope. No, tighter. Like you mean it.
++(Hold the rope tighter.)|There. There she is. Hit her, go on, just a little... //(tup) //...No. That's not her voice. That's just wood and weather. She's missing something. {built}
++Hello, Grandmother.|She heard you. She's got manners. Pull. //There. Now tap her. Gently. //(tup) //No. That's a drum saying hello in its sleep. She isn't awake. {built}
++You were nineteen?|I was nineteen and I could swim like an otter. Pull. //There. Go on, tap her. //(tup) //No. That isn't her. She's here, but she's not awake. {built}
+@bear sixth
+There was a sixth of us. I promised I wouldn't say. So I'm only going to say what I can see from here. //That old Chase house keeps every tape anybody ever made in this park. Fiddles, weddings, a man whistling. And one Sunday. //It's in the office. The parks shop has the key. You should hear it from her.
+@option sixth
+She's missing something. What is it?
+@tape
+Voice on the tape, a man|...is it going? The wheels are going. Okay. Sunday the twentieth of July, nineteen sixty-nine. The Sunday Club, all present.
+Lou|Everybody's inside with their television sets. They're about to walk on the moon, and we're sitting under a tree.
+Flor|I like it. It's quiet. It's like they gave us the whole park.
+June|Walter, what time is it?
+Walt|Ten past five, sweetheart.
+June|The doctor says I get the summer. I didn't want to say it on a Sunday, but there it is. I said it. (She laughs.) Oh, look at your faces. Bear, honey, sit down.
+June|It's just such a nice one. Isn't it? Look at the light. I wish it would hold still. Only for a bit.
+Hollis|(A long time goes by. You can hear drums.) ...What if nobody hit the drum?
+Walt|What if there wasn't a drum.
+Lou|Six of us. She comes apart in five. Who keeps the last thing?
+Walt|I'll keep the time. (A click. It might be a watch. It might be the tape.)
+(The tape runs out)|flap. flap. flap. flap.
+@after tape
+Ten past five. The sun held still for her, and it has been holding still ever since. There's an old couple on a bench by the pond, on the west side, facing the mountains. He keeps looking at his watch.
+@hello walt
+Afternoon. Don't mind us. We've got the whole day.
+(He sees the notebook. He puts one hand over his watch.) //Lovely afternoon. Isn't it? No need for it to go anywhere.
+Listen to it tick. Would you listen to that.
+@hello june
+Isn't it a lovely long afternoon? I keep thinking it'll end, and it keeps not.
+Oh, good. You found it. I was starting to think I'd made it too hard.
+There it is, Walter. There's my moon.
+@option walt
+Mr. Walter? I heard the tape.
+What time is it, Walt?
+@walt
+Then you know. //She had a summer, they told me. One summer. That was thirty-one years ago, and she's right here, and she's warm, and she still laughs at the ducks. //So you take your drum, friend, and you put it back in its barrels. I'm asking you nicely.
++I'm not going to take it from you.|No. I can see that. That's the trouble with you. //You talk to her, then. Go on. She'll tell you she's happy. She's been happy all day. {asked}
++Did anybody ask June?|(He opens his mouth. He closes it. He looks about nineteen himself.) //...You ask her. You go ahead and ask her. {asked}
++Everybody's stuck here, Walt.|Are they? They look all right to me. Everybody's in the park. There's worse places to be stuck. //...Ask her. If she says so. Ask her. {asked}
+@option june
+You wrote the notebook.
+@june
+In my best handwriting. I cut out Walter's page, so you'd have to come and see him yourself. //He did it for me, you know. The biggest thing anybody ever did for anybody. He stopped a day. //And I've had it. I've had the ducks, and the light, and his hand. I've had all of it. I've had thirty-one years of ten past five.
++What do you want, June?|They walked on the moon that night, and I never got to go out and look at it. We stopped the day before it got dark. //I'd like to see the moon come up, honey. I'd like to be a little cold. I'd like to say what a nice day it was, and have it be a day that WAS. //You tell Walter I said it's time. {told}
++Aren't you afraid?|Of the dark? Honey, that's where they keep the stars. //I've been ten past five for so long. I'd like to be nine. I'd like to be so late that somebody says it's late. //You tell Walter I said it's time. {told}
++What if I just leave it alone?|Then it'll be a beautiful afternoon, forever, and nobody would blame you. Take as long as you like. There's no hurry. That's rather the problem. //But when you're ready, tell Walter I said it's time. {told}
+@june wait
+Go on, tell him. He'll listen if you say it the way I did. It's time, Walter. Just like that.
+@walt yes
+(He looks at her. She nods. It takes a while.) //I only ever wanted one more. And then it was so easy to have one more. //Here. It's never been broken. I've just been holding the little wheel.
++Come to the drum with me. Both of you.|We were going to walk over. She's already got her shoes on. Look at that. She's had them on all day. //You keep them all together, on those little bongos. She'll do the rest. {watch}
++(Take the watch. It's warm.)|Mind it. When you let go of the wheel, it goes. //Tell Bear we're coming. Tell him she wants to hit it. {watch}
++She's had a good day, Walt.|She has, hasn't she. //She has. She said so herself. //We'll be along. You get those drums going, or she'll start without you. {watch}
+@walt wait
+Go and ask her. I'll be right here. I'm always right here.
+@bear ready
+You've got it. I can hear it from here, that little tick. //Then this is it. Everybody's coming. Sit down at those bongos when you're ready, little traveler, and don't you let that beat fall over. //And if you've got anything left to do in the sunshine, go do it. We've waited this long.
+@finale
+June|Bear, honey. Is she ready? Well, then. So am I.
+Brother Bear|Everybody listen for the little drum. That one, right there. That's the one holding us together.
+Raven|Look at the shadows. They're moving. I'd forgotten they do that.
+Lou|I'm lighting the strings! Would you look at that. They still work.
+Flor|I can smell the ground cooling down. Smell that? I missed that.
+Walt|Quarter past eight, June. I don't think I've ever said that to you.
+Brother Bear|Don't you dare stop. She's almost down. Hold it. Hold it. HOLD IT.
+June|Oh, look at the mountains. Look at them, Walter. They're all on fire.
+@friends
+bus_home|The people from the bus stop|We missed it! We missed the bus! We're so glad we missed the bus!
+lost_dog|Marcy|Kevin's howling along. He's never answered to anything in his life.
+squabble|Shauna|Trent, get up here. I don't care if you can't dance. Nobody's looking at you. Everybody's looking at THAT.
+census|The squirrel lady|They've all come down out of the trees. Every one of them. I'm not even counting.
+every_ride|The ride crew|We turned the wheel so everybody at the top can see it go!
+overboard|Kip|I threw my frisbee at the sunset, dude. I don't even want it back.
+noise|Ardith|LOUDER! I said LOUDER!
+slush|Dot|I closed the store. First time ever. Slush for everybody, I brought the whole machine!
+@last
+June lifts the mallet with both hands. For the first time since ten past five, nobody in the park is playing anything at all.
+@night
+Walt|Eight fifty-five. //She's down.
+Brother Bear|Shhh. Everybody turn around. Look up over the hill.
+June|Oh. //Oh, there you are.
+June|They told me they left a flag on it. You can't see it from here. You can't see a thing but moon.
+Walt|What a nice day that was.
+June|Wasn't it?
+@bench
+A bench, still a little warm. A quilt, folded in four. A pocket watch, wound and running: %s.
+On the back of the watch, very small: J, FROM W. 7/20/69. And under it, scratched in tonight with a pin: THANK YOU, WHOEVER. J.
+@epilogue
+The sun went down at five to nine, the way it was always going to. Nobody saw the old couple leave. Bear says that's because they left together, and slowly, and everyone was looking at the moon.
+@again
+Afternoon? You want the AFTERNOON back? //(He laughs so hard he has to hold on to a tree.) //All right, little traveler. She's a drum. She goes both ways. Close your eyes. {day}
+@again night
+You miss it already. I know. I know. //Close your eyes. {night}
+@misc
+Four of them say thunk. This is a barrel. It is very sure about being a barrel.
+Thunk. Something in there has been flour for a hundred years.
+Thunk. You knock again, politely. Thunk.
+Five old barrels. The dust on them is flour. The flour on them is dust.
+A tin trunk, a brass lock, three wheels with numbers on them. Somebody has scratched into the lid: NOT YOURS, GARY.
+The trunk's empty now. A finch has already moved in.
+You knock. A moment goes by. And then, from inside: boom. Very soft. In time with the drums outside.
+@count
+HA HA HA HA. HA HA HA. You count twice to be sure. Seven, and it means every one of them.
+Boom. (A long, thoughtful wait.) Boom. Two. Then it looks at you as if that settles it.
+You bow. You say please. The crane looks at you for a long time and doesn't bow at all. Not once. Well. Zero's a number.
+@top
+There's the capitol, and the lake, and somebody's laundry. Everybody in every seat is looking out.
+@ring
+Iron! It's cold and it's real and it isn't the one. Lou shouts, "That's how it starts!"
+Iron again. You can feel the timing now, right there in your shoulder.
+Too soon. Your hand closes on a lot of July.
+Too late. It winks at you as it goes by.

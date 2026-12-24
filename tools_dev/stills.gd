@@ -24,6 +24,8 @@ func _ready():
 	for t in L:
 		if t == "title": continue
 		if t.begins_with("h/"): await hall(t.split("/")[1], t.split("/")[2])
+		elif t.begins_with("d/"): await dusk(float(t.split("/")[1]) / 100.0, t.split("/")[2])
+		elif t.begins_with("q/"): await sunday(t.split("/")[1])
 		elif t.begins_with("x/"): await exhibit(t.split("/")[1])
 		else: await call("s_" + t)
 	get_tree().quit()
@@ -321,3 +323,57 @@ func s_play(): await go(139, -304, Vector2(149,-311)); await shot("play1"); awai
 func s_gate(): await go(-10, 321.8, Vector2(-20,321.8)); await shot("gate1"); await go(-16.5, 322.6, Vector2(-22,318)); await shot("gate2")
 func s_dome(): await go(-86.5, 262, Vector2(-73,259)); pl.pitch = 0.1; await shot("dome")
 func s_ring(): await go(-45.6, 361.9, Vector2(-54,353.5)); await shot("ring1"); await go(-54, 357.7, Vector2(-50,362.0)); await shot("ring2")
+## What the sky does: d/<how far, 0 to 200>/<where: circle, west, east, north>
+func dusk(k: float, w: String):
+	m.get_node("World").set_dusk(k)
+	var e = m.get_node_or_null("Evening")
+	if e: e.at(k, true)
+	var c := Vector2(83, 112)
+	match w:
+		"circle": await go(c.x - 9, c.y - 10, c)
+		"west": await go(60, 40, Vector2(0, 5)); pl.pitch = 0.12
+		"east": await go(60, 40, Vector2(160, 95)); pl.pitch = 0.14
+		"north": await go(9, 90, Vector2(5, -100)); pl.pitch = 0.2
+		"pond": await go(29, 184, Vector2(60, 200))
+	await shot("d%d_%s" % [int(k * 100), w], 3)
+## The long quest: q/<scene>
+func sunday(w: String):
+	var q: LongSunday = LongSunday.me; q.start(); q.step = maxi(q.step, 3); q._hide_things(); m.hud._found_t = 0
+	Game.finds.append(Club.NOTEBOOK); q.told.clear(); var b: Node = m.get_node("Bongos"); var c := Vector2(83, 112)
+	match w:
+		"bench": await go(10.8, 231.5, Vector2(8, 234)); pl.pitch = -0.12
+		"behind": await go(4.5, 235.2, Vector2(30, 231))
+		"book0": Club.me.page = 0; Club.me.open("book")
+		"book1": Club.me.page = 2; Club.me.open("book")
+		"book2": q.got.assign(["shell", "ring", "rope", "skin", "mallet"]); Club.me.page = 1; Club.me.open("book")
+		"book6": q.step = 6; Club.me.page = 6; Club.me.open("book")
+		"lock": Club.me.open("lock")
+		"arm": on("Carousel", 0, 0.0); var r: Ride = m.get_node("Rides/Carousel"); r.angle = q._arm.rotation.y - 0.42; q.got.clear()
+		"rope": on("Ferris", 0, PI / 2 - .1); q.got.clear(); pl.pitch = 0.9
+		"trunk": var bo = Game.interactables.filter(func(i): return i.node is PaddleBoat)[1].node; bo.paid = true; bo._board(); pl._ease = .99; bo.position = Vector3(q.trunk_at.x - 9, bo.position.y, q.trunk_at.z - 5); bo.rotation.y = atan2(9, 5); q.got.append("skin")
+		"drum": q._stand_drum(); await go(c.x - 3.0, c.y - 3.4, c)
+		"end0", "end40", "end95", "end200", "side80", "side200", "late":
+			q.step = 7; q._stand_drum()
+			for x in Quests.all: if x != q: x.started = true; x.done = true
+			b.sit(); pl._ease = .99; b.playing = false; Quests.off = true
+			Evening.me.gather(true); Evening.me._mallet(); var k := float(w.trim_prefix("end").trim_prefix("side")) / 100.0 if w != "late" else 2.0
+			if k > 1.5: for n in Evening.me.home: n.rotation.y += PI
+			for i in 6: Evening.me.at(k); await get_tree().process_frame
+			pl.pitch = 0.0; pl.cam.fov = 66.0
+			if k > 1.5: pl.pitch = 0.13; pl.look = -0.30; pl.cam.fov = 62.0
+			if not w.begins_with("end"): b.leave(); pl.dismount(Game.at(c.x, c.y)); await go(c.x - 15, c.y + 4, Vector2(c.x + 4, c.y - 1)); pl.pitch = 0.08
+			if w == "late": Evening.me.gather(); Evening.me._bench(); await go(9.9, 231.8, Vector2(8, 234.3)); pl.pitch = -0.3
+	for i in 3: await get_tree().process_frame
+	await shot("q_" + w, 2)
+	Club.me.mode = ""; Club.me.c.visible = false; pl.chatting = false
+	if pl.seat: var r = pl.ride; if r is Ride: r._mounted = false; r.state = 0
+	pl.dismount(Game.at(20, 100))
+## Six friends and a drum, July 20, 1969: the picture in the notebook.
+func s_club():
+	Quests.off = true; m.hud.visible = false
+	var q: LongSunday = LongSunday.me; q._stand_drum(); var o := Vector2(20, -10); q._drum.position = Game.at(o.x, o.y)
+	var i := 0
+	for w in [["hippie", -2.0, -0.7, "stand2"], ["dreadgirl", -1.35, -1.0, "nod"], ["college", 1.3, -1.0, "stand"], ["bear", 2.0, -0.7, "stand2"], ["halter", -0.5, -1.9, "sitcross"], ["skater", 0.5, -1.9, "sitground"]]:
+		var n = m.get_node("Crowd").add(w[0], w[3], o.x + w[1], o.y - w[2], 0.0); n.frozen = true; i += 1
+	pl.body.root.visible = false; await go(o.x, o.y + 5.6, o); pl.pitch = -0.02; pl.cam.fov = 52
+	await shot("club", 3)

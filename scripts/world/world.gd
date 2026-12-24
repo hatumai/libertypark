@@ -18,6 +18,8 @@ var blades: MultiMeshInstance3D
 var blade_mat: ShaderMaterial
 var tree_xf := []  # [Transform3D, kind] for squirrels to use
 var sun_dir := Vector3.ZERO
+var moon_dir := Vector3.UP
+var dusk := 0.0
 var mirror: Node
 var _blade_maps := []
 var _blade_i := 0
@@ -289,7 +291,6 @@ func _skyline() -> void:
 	var sm := ShaderMaterial.new()
 	sm.shader = load("res://shaders/mountains.gdshader")
 	sm.set_shader_parameter("noise_t", noise)
-	sm.set_shader_parameter("sun", sun_dir)
 	mi.material_override = sm
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.extra_cull_margin = 1000.0
@@ -478,8 +479,48 @@ func apply_quality() -> void:
 		vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
 		vp.scaling_3d_scale = [0.75, 1.0, 1.0][q]
 		vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
-		sun.light_energy = 1.95
+		pass
 	vp.mesh_lod_threshold = [3.0, 1.5, 1.0][q]
+	set_dusk(dusk)
+
+
+## What time it is: 0 is ten past five, 1 is the sun going under, 2 is night with the moon up.
+## The real sun went down at 8:55 that Sunday, and a full moon came up over the mountains right after.
+func set_dusk(k: float) -> void:
+	dusk = k
+	var day := clampf(k, 0.0, 1.0)
+	var S := smoothstep(0.30, 1.0, k)
+	var N := smoothstep(1.0, 1.8, k)
+	var az := deg_to_rad(lerpf(262.0, 299.0, day))
+	var el := deg_to_rad(lerpf(35.0, 0.0, day) - 8.0 * maxf(k - 1.0, 0.0))
+	sun_dir = Vector3(sin(az) * cos(el), sin(el), -cos(az) * cos(el))
+	var up := smoothstep(1.35, 2.0, k)
+	# a little further south than it really stood, so it clears the trees over the drum circle
+	var ma := deg_to_rad(148.0 + 24.0 * up)
+	var me := deg_to_rad(lerpf(3.0, 19.0, up))
+	moon_dir = Vector3(sin(ma) * cos(me), sin(me), -cos(ma) * cos(me))
+	RenderingServer.global_shader_parameter_set("dusk", k)
+	RenderingServer.global_shader_parameter_set("sun_at", sun_dir)
+	RenderingServer.global_shader_parameter_set("moon_at", moon_dir)
+	var gl := RenderingServer.get_current_rendering_method() == "gl_compatibility"
+	var full := 1.95 if gl else 2.35
+	if k < 1.2:
+		# a light lying flat on the ground makes shadows without end, so it stops just short of that
+		var low := Vector3(sin(az) * cos(maxf(el, 0.045)), sin(maxf(el, 0.045)), -cos(az) * cos(maxf(el, 0.045)))
+		sun.look_at_from_position(low * 10.0, Vector3.ZERO)
+		sun.light_color = Color(1.0, 0.875, 0.70).lerp(Color(1.0, 0.52, 0.24), S)
+		sun.light_energy = full * (1.0 - 0.35 * S) * (1.0 - smoothstep(0.92, 1.08, k))
+	else:
+		var lift := Vector3(moon_dir.x, maxf(moon_dir.y, 0.30), moon_dir.z).normalized()
+		sun.look_at_from_position(lift * 10.0, Vector3.ZERO)
+		sun.light_color = Color(0.62, 0.74, 1.0)
+		sun.light_energy = 0.55 * smoothstep(1.4, 1.95, k)
+	env.ambient_light_energy = lerpf(lerpf(0.95, 1.0, S), 3.7, N)
+	env.tonemap_exposure = lerpf(0.86, 1.55, N)
+	env.fog_light_color = Color(0.72, 0.74, 0.72).lerp(Color(0.72, 0.46, 0.40), S).lerp(Color(0.035, 0.045, 0.08), N)
+	env.volumetric_fog_ambient_inject = lerpf(0.25, 0.05, N)
+	env.adjustment_saturation = lerpf(1.04, 1.12, S * (1.0 - N))
+	if mirror: mirror.relight(env)
 
 
 func _process(_d: float) -> void:

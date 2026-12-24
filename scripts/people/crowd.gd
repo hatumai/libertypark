@@ -380,6 +380,7 @@ func give_voices() -> void:
 
 ## Now and then somebody you pass says hello first.
 func _bark(d: float) -> void:
+	if Evening.busy() or Club.showing(): return
 	_bark_t -= d
 	# Brother Bear says what comes to him, whether or not anybody asked
 	_bear_t -= d

@@ -51,6 +51,18 @@ trip_at={
 "type": "vec3",
 "value": Vector3(0, 0, 0)
 }
+dusk={
+"type": "float",
+"value": 0.0
+}
+sun_at={
+"type": "vec3",
+"value": Vector3(-0.8112, 0.5736, 0.114)
+}
+moon_at={
+"type": "vec3",
+"value": Vector3(0.853, 0.259, 0.453)
+}
 trip_b={
 "type": "float",
 "value": 0.0

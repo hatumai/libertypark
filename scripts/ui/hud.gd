@@ -129,6 +129,7 @@ func _draw_all() -> void:
 		_text(body, Vector2(x + 9, y + 1), "E", 21, INK, HORIZONTAL_ALIGNMENT_LEFT, -1, false)
 		_text(body, Vector2(x + 40, y + 1), prompt, 21, CREAM)
 	elif not pl.seat and not pl.third: c.draw_circle(S / 2, 2.0, Color(CREAM, 0.55))
+	if pl.seat and LongSunday.me.reach != "": _reach(S, LongSunday.me.reach)
 	if pl.seat and not pl.near_talk.is_empty() and not Game.talk.npc:
 		var t: String = pl.label_of(pl.near_talk)
 		var tw := body.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x
@@ -159,12 +160,22 @@ func _draw_all() -> void:
 		var x := 26.0
 		if _money_t > 0.0: _text(disp, Vector2(x, S.y - 30), "$%.2f" % Game.cash, 30, Color(CREAM, clampf(_money_t, 0, 1)))
 		if bag: _text(body, Vector2(x, S.y - 70 if _money_t > 0.0 else S.y - 30), bag, 18, CREAM)
+	if Club.NOTEBOOK in Game.finds and _money_t > 0.0 and not Book.showing() and not Club.showing(): _text(body, Vector2(26, S.y - 126), "N  The Sunday Club's notebook", 17, GOLD)
 	if (Book.TITLE in Game.finds or Book.has_paper()) and _money_t > 0.0 and not Book.showing(): _text(body, Vector2(26, S.y - 100), "B  " + ("Look at the bit of paper" if Book.has_paper() else "Read Raven's book"), 17, GOLD)
-	if Book.showing(): return
+	if Book.showing() or Club.showing(): return
 	if not camcorder: _draw_quests()
 	if not camcorder and not Game.talk.npc: _draw_marks(S)
 	if Discman.is_on(): _draw_disc(S)
 	if bongos and bongos.playing: _draw_groove(S)
+
+
+## Something to grab as it goes by.
+func _reach(S: Vector2, what: String) -> void:
+	var w := body.get_string_size(what, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x
+	var x := S.x / 2 - (w + 100) / 2
+	_panel(Rect2(x, S.y * 0.40, 84, 38), GOLD, 8)
+	_text(body, Vector2(x + 12, S.y * 0.40 + 28), "SPACE", 23, INK, HORIZONTAL_ALIGNMENT_LEFT, -1, false)
+	_text(body, Vector2(x + 98, S.y * 0.40 + 28), what, 26, CREAM)
 
 
 func _draw_quests() -> void:

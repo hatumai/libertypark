@@ -63,7 +63,9 @@ func _build() -> void:
 	hud.discman = disc
 	_add("ui/talk_ui", "Talk")
 	_add("ui/book", "Book")
+	_add("ui/club", "Club")
 	_add("world/trip", "Trip").build()
+	_add("world/evening", "Evening").build()
 	Quests.cast(self)
 	crowd.give_voices()
 	GLColors.fix(self)

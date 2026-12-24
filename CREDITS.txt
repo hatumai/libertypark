@@ -21,7 +21,7 @@ FONTS
 Shrikhand, VT323 and Barlow, SIL Open Font License 1.1. License texts are included with the game.
 
 MUSIC, SOUND, RIDES, ANIMALS, BUILDINGS
-Made for this game. Six of the Discman songs are played with instrument samples from the MuseScore General and FluidR3 SoundFonts: Copyright (c) 2000-2002, 2008 Frank Wen; mono version (c) 2014-2017 Michael Cowgill; adaptation (c) 2018-2021 S. Christian Collins. MIT License, text below.
+Made for this game. Six of the Discman songs and the evening music are played with instrument samples from the MuseScore General and FluidR3 SoundFonts: Copyright (c) 2000-2002, 2008 Frank Wen; mono version (c) 2014-2017 Michael Cowgill; adaptation (c) 2018-2021 S. Christian Collins. MIT License, text below.
 
 ENGINE
 This game uses Godot Engine, available under the following license:
