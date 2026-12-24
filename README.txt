@@ -9,6 +9,12 @@ LINUX (Linux Mint)
 WINDOWS
 Unzip LibertyPark-windows.zip and run LibertyPark.exe. Windows may warn that the publisher is unknown; that goes away once the game is signed or comes from Steam.
 
+MAC
+1. Unzip LibertyPark-macos.zip and open "Liberty Park 2000".
+2. The game is not signed with Apple, so the first time macOS refuses to open it. Go to System Settings, Privacy & Security, scroll down and choose Open Anyway.
+3. For an older Mac, open older-laptop.command instead (allow it the same way). It uses simpler graphics (OpenGL).
+Works on Intel and Apple chips. This version has not been tried on a real Mac yet.
+
 If it runs slowly, set Graphics to Low on the first screen.
 
 TO DO IN THE PARK

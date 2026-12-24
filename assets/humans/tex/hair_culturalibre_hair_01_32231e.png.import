@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dcrpolhbqqgo6"
 path.s3tc="res://.godot/imported/hair_culturalibre_hair_01_32231e.png-d4fb668c1ddd156a992e360116eb1398.s3tc.ctex"
+path.etc2="res://.godot/imported/hair_culturalibre_hair_01_32231e.png-d4fb668c1ddd156a992e360116eb1398.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/humans/tex/hair_culturalibre_hair_01_32231e.png"
-dest_files=["res://.godot/imported/hair_culturalibre_hair_01_32231e.png-d4fb668c1ddd156a992e360116eb1398.s3tc.ctex"]
+dest_files=["res://.godot/imported/hair_culturalibre_hair_01_32231e.png-d4fb668c1ddd156a992e360116eb1398.s3tc.ctex", "res://.godot/imported/hair_culturalibre_hair_01_32231e.png-d4fb668c1ddd156a992e360116eb1398.etc2.ctex"]
 
 [params]
 

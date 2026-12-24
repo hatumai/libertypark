@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cxt7k2kk1qjtr"
 path.s3tc="res://.godot/imported/toigo_halter_dress_midi_top_dyeocean.jpg-91209f36976b4395cb440f97e8fdfa13.s3tc.ctex"
+path.etc2="res://.godot/imported/toigo_halter_dress_midi_top_dyeocean.jpg-91209f36976b4395cb440f97e8fdfa13.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/humans/tex/toigo_halter_dress_midi_top_dyeocean.jpg"
-dest_files=["res://.godot/imported/toigo_halter_dress_midi_top_dyeocean.jpg-91209f36976b4395cb440f97e8fdfa13.s3tc.ctex"]
+dest_files=["res://.godot/imported/toigo_halter_dress_midi_top_dyeocean.jpg-91209f36976b4395cb440f97e8fdfa13.s3tc.ctex", "res://.godot/imported/toigo_halter_dress_midi_top_dyeocean.jpg-91209f36976b4395cb440f97e8fdfa13.etc2.ctex"]
 
 [params]
 

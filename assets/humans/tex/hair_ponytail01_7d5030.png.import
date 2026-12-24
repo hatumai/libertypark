@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://boxptud8naa2d"
 path.s3tc="res://.godot/imported/hair_ponytail01_7d5030.png-77857ee52655dd17ae60aeba55d0def3.s3tc.ctex"
+path.etc2="res://.godot/imported/hair_ponytail01_7d5030.png-77857ee52655dd17ae60aeba55d0def3.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/humans/tex/hair_ponytail01_7d5030.png"
-dest_files=["res://.godot/imported/hair_ponytail01_7d5030.png-77857ee52655dd17ae60aeba55d0def3.s3tc.ctex"]
+dest_files=["res://.godot/imported/hair_ponytail01_7d5030.png-77857ee52655dd17ae60aeba55d0def3.s3tc.ctex", "res://.godot/imported/hair_ponytail01_7d5030.png-77857ee52655dd17ae60aeba55d0def3.etc2.ctex"]
 
 [params]
 

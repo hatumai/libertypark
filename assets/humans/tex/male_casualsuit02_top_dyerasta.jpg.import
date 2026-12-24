@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bd5m2c70kkex2"
 path.s3tc="res://.godot/imported/male_casualsuit02_top_dyerasta.jpg-9b346498d7fbccac268b33985763d924.s3tc.ctex"
+path.etc2="res://.godot/imported/male_casualsuit02_top_dyerasta.jpg-9b346498d7fbccac268b33985763d924.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/humans/tex/male_casualsuit02_top_dyerasta.jpg"
-dest_files=["res://.godot/imported/male_casualsuit02_top_dyerasta.jpg-9b346498d7fbccac268b33985763d924.s3tc.ctex"]
+dest_files=["res://.godot/imported/male_casualsuit02_top_dyerasta.jpg-9b346498d7fbccac268b33985763d924.s3tc.ctex", "res://.godot/imported/male_casualsuit02_top_dyerasta.jpg-9b346498d7fbccac268b33985763d924.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dj6amfiv5yxtb"
 path.s3tc="res://.godot/imported/hair_rehmanpolanski_hair_bun_brown_78706c.png-7d6a4595cb2f54d0127534fb42e6a845.s3tc.ctex"
+path.etc2="res://.godot/imported/hair_rehmanpolanski_hair_bun_brown_78706c.png-7d6a4595cb2f54d0127534fb42e6a845.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/humans/tex/hair_rehmanpolanski_hair_bun_brown_78706c.png"
-dest_files=["res://.godot/imported/hair_rehmanpolanski_hair_bun_brown_78706c.png-7d6a4595cb2f54d0127534fb42e6a845.s3tc.ctex"]
+dest_files=["res://.godot/imported/hair_rehmanpolanski_hair_bun_brown_78706c.png-7d6a4595cb2f54d0127534fb42e6a845.s3tc.ctex", "res://.godot/imported/hair_rehmanpolanski_hair_bun_brown_78706c.png-7d6a4595cb2f54d0127534fb42e6a845.etc2.ctex"]
 
 [params]
 

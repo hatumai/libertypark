@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://yr1qykkqgtfn"
 path.s3tc="res://.godot/imported/skin_old_caucasian_male.jpg-d630ca2612f2bb9ee5c892c1b2777e63.s3tc.ctex"
+path.etc2="res://.godot/imported/skin_old_caucasian_male.jpg-d630ca2612f2bb9ee5c892c1b2777e63.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/humans/tex/skin_old_caucasian_male.jpg"
-dest_files=["res://.godot/imported/skin_old_caucasian_male.jpg-d630ca2612f2bb9ee5c892c1b2777e63.s3tc.ctex"]
+dest_files=["res://.godot/imported/skin_old_caucasian_male.jpg-d630ca2612f2bb9ee5c892c1b2777e63.s3tc.ctex", "res://.godot/imported/skin_old_caucasian_male.jpg-d630ca2612f2bb9ee5c892c1b2777e63.etc2.ctex"]
 
 [params]
 

@@ -3,12 +3,12 @@ extends RefCounted
 ## Tiny mesh builder. Batches primitives by material key, so a whole area is a handful of draws.
 
 const MATS := {
-	"paint": {"rough": 0.8, "metal": 0.0, "grain": 0.10},
-	"wood": {"rough": 0.85, "metal": 0.0, "grain": 0.30},
-	"stone": {"rough": 0.95, "metal": 0.0, "grain": 0.28},
-	"metal": {"rough": 0.38, "metal": 0.75, "grain": 0.08},
-	"gloss": {"rough": 0.22, "metal": 0.0, "grain": 0.03},
-	"cloth": {"rough": 1.0, "metal": 0.0, "grain": 0.12},
+	"paint": {"rough": 0.74, "metal": 0.0, "grain": 0.10, "det": "paint", "scale": 0.8, "bump": 0.55, "rough_var": 0.35},
+	"wood": {"rough": 0.80, "metal": 0.0, "grain": 0.30, "det": "wood", "scale": 1.1, "bump": 0.42, "rough_var": 0.45},
+	"stone": {"rough": 0.88, "metal": 0.0, "grain": 0.28, "det": "stone", "scale": 0.7, "bump": 0.55, "rough_var": 0.35, "brick": 1.0},
+	"metal": {"rough": 0.38, "metal": 0.75, "grain": 0.08, "det": "paint", "scale": 1.6, "bump": 0.25, "rough_var": 0.55, "rim": 0.0},
+	"gloss": {"rough": 0.22, "metal": 0.0, "grain": 0.03, "det": "paint", "scale": 0.9, "bump": 0.10, "rough_var": 0.22, "rim": 0.2},
+	"cloth": {"rough": 1.0, "metal": 0.0, "grain": 0.12, "det": "cloth", "scale": 3.0, "bump": 0.40, "rough_var": 0.2, "rim": 0.35},
 }
 static var _cache := {}
 var st := {}
@@ -44,8 +44,10 @@ static func mat(key: String) -> Material:
 		var s := ShaderMaterial.new()
 		s.shader = load("res://shaders/prop.gdshader")
 		s.set_shader_parameter("noise_tex", load("res://assets/tex/noise.png"))
+		s.set_shader_parameter("mask_a", load("res://assets/data/mask_a.png"))
+		s.set_shader_parameter("map_rect", Vector4(Game.gx0, Game.gz0, (Game.gnx - 1) * Game.gstep, (Game.gnz - 1) * Game.gstep))
 		for k in MATS[key]:
-			s.set_shader_parameter(k, MATS[key][k])
+			s.set_shader_parameter(k, MATS[key][k] if k != "det" else load("res://assets/tex/d_%s.png" % MATS[key][k]))
 		m = s
 	_cache[key] = m
 	return m

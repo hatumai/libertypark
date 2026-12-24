@@ -16,12 +16,14 @@ var blades: MultiMeshInstance3D
 var blade_mat: ShaderMaterial
 var tree_xf := []  # [Transform3D, kind] for squirrels to use
 var sun_dir := Vector3.ZERO
+var mirror: Node
 var _trees_lod0: Array[MeshInstance3D] = []
 var _trees_lod1: Array[MeshInstance3D] = []
 
 
 func build() -> void:
 	noise = load("res://assets/tex/noise.png")
+	RenderingServer.global_shader_parameter_set("water_y", Game.water_level)
 	rect = Vector4(Game.gx0, Game.gz0, (Game.gnx - 1) * Game.gstep, (Game.gnz - 1) * Game.gstep)
 	_sky()
 	_ground()
@@ -47,7 +49,7 @@ func _sky() -> void:
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sun.directional_shadow_blend_splits = true
 	sun.shadow_bias = 0.04
-	sun.shadow_normal_bias = 1.2
+	sun.shadow_normal_bias = 2.0
 	sun.shadow_blur = 1.0
 	env = Environment.new()
 	var sky := Sky.new()
@@ -60,8 +62,9 @@ func _sky() -> void:
 	env.background_mode = Environment.BG_SKY
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	env.ambient_light_energy = 0.95
-	env.tonemap_mode = Environment.TONE_MAPPER_AGX
-	env.tonemap_exposure = 1.18
+	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	env.tonemap_exposure = 0.86
+	env.tonemap_white = 6.0
 	env.fog_enabled = true
 	env.fog_light_color = Color(0.72, 0.74, 0.72)
 	env.fog_light_energy = 0.9
@@ -70,8 +73,8 @@ func _sky() -> void:
 	env.fog_sky_affect = 0.0
 	env.fog_aerial_perspective = 0.35
 	env.adjustment_enabled = true
-	env.adjustment_contrast = 1.07
-	env.adjustment_saturation = 1.16
+	env.adjustment_contrast = 1.0
+	env.adjustment_saturation = 1.04
 	env.glow_enabled = true
 	env.glow_intensity = 0.45
 	env.glow_bloom = 0.04
@@ -84,9 +87,15 @@ func _sky() -> void:
 func _ground() -> void:
 	var sm := ShaderMaterial.new()
 	sm.shader = load("res://shaders/ground.gdshader")
-	var tex := {"mask_a": "data/mask_a.png", "mask_b": "data/mask_b.png", "grass_t": "tex/grass.jpg", "grass_n": "tex/grass_n.jpg", "asph_t": "tex/asphalt.jpg", "asph_n": "tex/asphalt_n.jpg", "conc_t": "tex/concrete.jpg", "dirt_t": "tex/dirt.jpg", "dirt_n": "tex/dirt_n.jpg", "noise_t": "tex/noise.png"}
+	var tex := {"mask_a": "data/mask_a.png", "mask_b": "data/mask_b.png", "grass_t": "tex/grass.jpg", "asph_t": "tex/asphalt.jpg", "conc_t": "tex/concrete.jpg", "dirt_t": "tex/dirt.jpg", "noise_t": "tex/noise.png"}
 	for k in tex:
 		sm.set_shader_parameter(k, load("res://assets/" + tex[k]))
+	for q in [["norms", "_n.jpg"], ["maps", "_m.png"]]:
+		var layers: Array[Image] = []
+		for k in ["grass", "asphalt", "concrete", "dirt"]: layers.append((load("res://assets/tex/%s%s" % [k, q[1]]) as Texture2D).get_image())
+		var arr := Texture2DArray.new()
+		if arr.create_from_images(layers) != OK: push_error("ground maps differ in size or format")
+		sm.set_shader_parameter(q[0], arr)
 	sm.set_shader_parameter("map_rect", rect)
 	sm.set_shader_parameter("shade_from", SHADOW_DIST[Game.quality])
 	var c := 25
@@ -193,6 +202,15 @@ func _water() -> void:
 		b.flat("glass", p, 0.0, Color.WHITE)
 		var mi := b.node(self, Vector3(0, y, 0), false, 0.0, false)
 		mi.material_override = sm
+		if f.kind == "lake":
+			var lm := sm.duplicate() as ShaderMaterial
+			mi.material_override = lm
+			mi.layers = 1
+			mirror = load("res://scripts/world/mirror.gd").new()
+			mirror.name = "Mirror"
+			mirror.water = lm
+			mirror.env_from = env
+			add_child(mirror)
 	# In 2000 the pond still had its concrete rim.
 	var rim := MB.new()
 	for poly: PackedVector2Array in [Game.lake] + Game.islands:
@@ -255,7 +273,18 @@ func _tree_meshes(kind: String) -> Array:
 	bark.albedo_texture = load("res://assets/trees/bark_%s_color.jpg" % info[1])
 	bark.normal_enabled = true
 	bark.normal_texture = load("res://assets/trees/bark_%s_normal.jpg" % info[1])
-	bark.roughness = 0.95
+	var bm: Texture2D = load("res://assets/trees/bark_%s_m.png" % info[1])
+	bark.roughness = 1.0
+	bark.roughness_texture = bm
+	bark.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN
+	bark.ao_enabled = true
+	bark.ao_texture = bm
+	bark.ao_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
+	bark.ao_light_affect = 0.35
+	bark.normal_scale = 1.35
+	bark.rim_enabled = true
+	bark.rim = 0.15
+	bark.rim_tint = 0.6
 	bark.vertex_color_use_as_albedo = true
 	bark.uv1_scale = Vector3.ONE if kind.begins_with("pine") else Vector3(2.0 if kind.begins_with("cotton") else 1.0, 0.22, 1.0)
 	bark.albedo_color = Color(0.86, 0.80, 0.74)
@@ -373,12 +402,20 @@ func apply_quality() -> void:
 		m.visibility_range_begin_margin = 3.0
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if q == 0 else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sun.directional_shadow_max_distance = SHADOW_DIST[q]
-	sun.light_angular_distance = 0.6 if q == 2 else 0.0
+	# a wide sun gives edges that soften with distance from whatever casts them; below High a plain blur stands in
+	sun.light_angular_distance = 0.5 if q == 2 else 0.0
+	sun.shadow_blur = [1.3, 1.7, 1.0][q]
+	RenderingServer.global_shader_parameter_set("detail", [0.6, 1.0, 1.0][q])
+	People.skin_quality(q)
+	if mirror: mirror.set_quality(q)
 	RenderingServer.directional_shadow_atlas_set_size([2048, 4096, 8192][q], true)
-	RenderingServer.directional_soft_shadow_filter_set_quality([RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW, RenderingServer.SHADOW_QUALITY_SOFT_LOW, RenderingServer.SHADOW_QUALITY_SOFT_HIGH][q])
+	RenderingServer.directional_soft_shadow_filter_set_quality([RenderingServer.SHADOW_QUALITY_SOFT_LOW, RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM, RenderingServer.SHADOW_QUALITY_SOFT_HIGH][q])
 	env.ssao_enabled = q >= 1
-	env.ssao_radius = 1.3
-	env.ssao_intensity = 2.2
+	env.ssao_radius = 1.1
+	env.ssao_intensity = 2.4
+	env.ssao_power = 1.6
+	env.ssao_detail = 0.7
+	env.ssao_light_affect = 0.12
 	env.ssil_enabled = q >= 2
 	env.ssr_enabled = q >= 2
 	env.volumetric_fog_enabled = q >= 2
@@ -395,16 +432,11 @@ func apply_quality() -> void:
 	vp.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_DISABLED][q]
 	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if q < 2 else Viewport.SCREEN_SPACE_AA_DISABLED
 	if RenderingServer.get_current_rendering_method() == "gl_compatibility":
-		# older laptops without Vulkan land here: simpler renderer, so lift the shade by hand
+		# older laptops without Vulkan land here: a simpler renderer
 		vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
 		vp.scaling_3d_scale = [0.75, 1.0, 1.0][q]
 		vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
-		env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-		env.ambient_light_color = Color(0.80, 0.84, 0.86)
-		env.ambient_light_energy = 0.75
-		env.adjustment_contrast = 0.90
-		env.adjustment_brightness = 1.10
-		env.adjustment_saturation = 0.88
+		sun.light_energy = 1.95
 	vp.mesh_lod_threshold = [3.0, 1.5, 1.0][q]
 
 

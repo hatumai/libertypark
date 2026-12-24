@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://0wdjrphx88su"
 path.s3tc="res://.godot/imported/toigo_dress_with_tiered_skirt_top_floral235_225_205190_60_70_60_120_90_230_160_60.jpg-26cff98bd1c0a3a54f07eb205520f874.s3tc.ctex"
+path.etc2="res://.godot/imported/toigo_dress_with_tiered_skirt_top_floral235_225_205190_60_70_60_120_90_230_160_60.jpg-26cff98bd1c0a3a54f07eb205520f874.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/humans/tex/toigo_dress_with_tiered_skirt_top_floral235_225_205190_60_70_60_120_90_230_160_60.jpg"
-dest_files=["res://.godot/imported/toigo_dress_with_tiered_skirt_top_floral235_225_205190_60_70_60_120_90_230_160_60.jpg-26cff98bd1c0a3a54f07eb205520f874.s3tc.ctex"]
+dest_files=["res://.godot/imported/toigo_dress_with_tiered_skirt_top_floral235_225_205190_60_70_60_120_90_230_160_60.jpg-26cff98bd1c0a3a54f07eb205520f874.s3tc.ctex", "res://.godot/imported/toigo_dress_with_tiered_skirt_top_floral235_225_205190_60_70_60_120_90_230_160_60.jpg-26cff98bd1c0a3a54f07eb205520f874.etc2.ctex"]
 
 [params]
 

@@ -161,3 +161,32 @@ func s_photo():
 	pl.yaw = atan2(-(p.x - pl.global_position.x), -(p.z - pl.global_position.z)); pl.pitch = -.25
 	await get_tree().process_frame
 	await m.hud._photo(); print("counted ", c.counted.size(), " ", m.hud._msg); await shot("photo", 2)
+
+## The pictures used to compare a graphics change: light, ground, wood, people, water.
+func s_look():
+	await go(9, 90, Vector2(-14, 150)); await shot("walk")
+	await s_circle()
+	var n: NPC = Quests.people["Shauna"]
+	var f: Vector3 = n.global_position + n.global_basis.z * 1.5
+	n = m.get_node("Crowd").npcs.filter(func(x): return x.who == "tiered" and x.act == "stand2" or x.who == "halter" and x.route.size() > 1)[0]
+	f = n.global_position + n.global_basis.z * 1.25 + n.global_basis.x * 0.3
+	await go(f.x, f.z, Vector2(n.global_position.x, n.global_position.z)); pl.pitch = -.05; await shot("face")
+	await go(29, 184, Vector2(60, 215)); pl.pitch = -.06; await shot("pond", 4)
+	await go(24, 197.5, Vector2(40, 199)); pl.pitch = -.42; await shot("shore", 3)
+	await go(-150, 52, Vector2(-168, 66)); pl.pitch = -.2; await shot("pool")
+	await go(3, 40, Vector2(-3, 62)); pl.pitch = -.15; await shot("fountain")
+
+## How long a frame takes, for comparing one version with another on the same machine.
+func s_time():
+	for q in [["walk", 9, 90, Vector2(-14, 150)], ["pond", 29, 184, Vector2(60, 215)]]:
+		await go(q[1], q[2], q[3])
+		for i in 3: await get_tree().process_frame
+		var t := Time.get_ticks_msec()
+		for i in 6: await get_tree().process_frame
+		print("frame ", q[0], " ", (Time.get_ticks_msec() - t) / 6, " ms  tris ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
+
+
+func s_two():
+	await go(9, 90, Vector2(-14, 150)); await shot("walk", 2)
+	await go(24, 197.5, Vector2(40, 199)); pl.pitch = -.42; await shot("shore", 3)
+	await s_circle()

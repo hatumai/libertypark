@@ -30,3 +30,8 @@ Everything here can be used in a game that is sold. Nothing was bought.
 - The ferris wheel had eight carriages according to a 2002 report; the rest of its look is invented.
 - The mountains are drawn 1.75 times taller than life so they show above the trees.
 - What people say.
+
+## Graphics pass, 2026-12-24
+- `assets/tex/*_m.png` and `assets/tex/d_*.png` (occlusion, roughness, height and small bumps): made here by `asset_tools/maps.py` from our own textures and noise.
+- `assets/trees/bark_*_m.png`: made the same way from the bark pictures already listed above, same license as those.
+- Caustics, pool, water and mirror code: written for this game.

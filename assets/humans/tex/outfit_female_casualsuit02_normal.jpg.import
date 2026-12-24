@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b0823pbktbpag"
 path.s3tc="res://.godot/imported/outfit_female_casualsuit02_normal.jpg-d4fb36222e98a01f6c0a61bf37438b80.s3tc.ctex"
+path.etc2="res://.godot/imported/outfit_female_casualsuit02_normal.jpg-d4fb36222e98a01f6c0a61bf37438b80.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/humans/tex/outfit_female_casualsuit02_normal.jpg"
-dest_files=["res://.godot/imported/outfit_female_casualsuit02_normal.jpg-d4fb36222e98a01f6c0a61bf37438b80.s3tc.ctex"]
+dest_files=["res://.godot/imported/outfit_female_casualsuit02_normal.jpg-d4fb36222e98a01f6c0a61bf37438b80.s3tc.ctex", "res://.godot/imported/outfit_female_casualsuit02_normal.jpg-d4fb36222e98a01f6c0a61bf37438b80.etc2.ctex"]
 
 [params]
 

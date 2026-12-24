@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://broptkp1wi0yo"
 path.s3tc="res://.godot/imported/hair_toigo_blunt_bob_with_bangs_231c1c.png-7b20360b0b5cc876db61706d476d6dec.s3tc.ctex"
+path.etc2="res://.godot/imported/hair_toigo_blunt_bob_with_bangs_231c1c.png-7b20360b0b5cc876db61706d476d6dec.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/humans/tex/hair_toigo_blunt_bob_with_bangs_231c1c.png"
-dest_files=["res://.godot/imported/hair_toigo_blunt_bob_with_bangs_231c1c.png-7b20360b0b5cc876db61706d476d6dec.s3tc.ctex"]
+dest_files=["res://.godot/imported/hair_toigo_blunt_bob_with_bangs_231c1c.png-7b20360b0b5cc876db61706d476d6dec.s3tc.ctex", "res://.godot/imported/hair_toigo_blunt_bob_with_bangs_231c1c.png-7b20360b0b5cc876db61706d476d6dec.etc2.ctex"]
 
 [params]
 

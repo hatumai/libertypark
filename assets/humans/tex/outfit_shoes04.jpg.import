@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bryeb5s3460of"
 path.s3tc="res://.godot/imported/outfit_shoes04.jpg-925f76356a92f39665d636fbea00f1ab.s3tc.ctex"
+path.etc2="res://.godot/imported/outfit_shoes04.jpg-925f76356a92f39665d636fbea00f1ab.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/humans/tex/outfit_shoes04.jpg"
-dest_files=["res://.godot/imported/outfit_shoes04.jpg-925f76356a92f39665d636fbea00f1ab.s3tc.ctex"]
+dest_files=["res://.godot/imported/outfit_shoes04.jpg-925f76356a92f39665d636fbea00f1ab.s3tc.ctex", "res://.godot/imported/outfit_shoes04.jpg-925f76356a92f39665d636fbea00f1ab.etc2.ctex"]
 
 [params]
 

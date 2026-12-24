@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://btu3j24acpe4u"
 path.s3tc="res://.godot/imported/female_sportsuit01_bottom_orig.jpg-b45cde871310f26ac0f2b11871e237bb.s3tc.ctex"
+path.etc2="res://.godot/imported/female_sportsuit01_bottom_orig.jpg-b45cde871310f26ac0f2b11871e237bb.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/humans/tex/female_sportsuit01_bottom_orig.jpg"
-dest_files=["res://.godot/imported/female_sportsuit01_bottom_orig.jpg-b45cde871310f26ac0f2b11871e237bb.s3tc.ctex"]
+dest_files=["res://.godot/imported/female_sportsuit01_bottom_orig.jpg-b45cde871310f26ac0f2b11871e237bb.s3tc.ctex", "res://.godot/imported/female_sportsuit01_bottom_orig.jpg-b45cde871310f26ac0f2b11871e237bb.etc2.ctex"]
 
 [params]
 

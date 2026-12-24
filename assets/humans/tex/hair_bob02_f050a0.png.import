@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ium4xsu4dk5l"
 path.s3tc="res://.godot/imported/hair_bob02_f050a0.png-87b0de628c1be3b65591d08b744fcf4d.s3tc.ctex"
+path.etc2="res://.godot/imported/hair_bob02_f050a0.png-87b0de628c1be3b65591d08b744fcf4d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/humans/tex/hair_bob02_f050a0.png"
-dest_files=["res://.godot/imported/hair_bob02_f050a0.png-87b0de628c1be3b65591d08b744fcf4d.s3tc.ctex"]
+dest_files=["res://.godot/imported/hair_bob02_f050a0.png-87b0de628c1be3b65591d08b744fcf4d.s3tc.ctex", "res://.godot/imported/hair_bob02_f050a0.png-87b0de628c1be3b65591d08b744fcf4d.etc2.ctex"]
 
 [params]
 

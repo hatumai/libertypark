@@ -56,6 +56,8 @@ func _build() -> void:
 	_add("ui/talk_ui", "Talk")
 	Quests.cast(self)
 	crowd.give_voices()
+	GLColors.fix(self)
+	world.mirror.tag(self)
 	# start on the promenade north of the rides, drums already audible to the east
 	player.global_position = Game.at(9, 90, 0.1)
 	player.yaw = PI + 0.98

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dwaxo7jdgkgx7"
 path.s3tc="res://.godot/imported/toigo_dress_with_tiered_skirt_top_orig.jpg-c197ef794fa099913557942eaeff603b.s3tc.ctex"
+path.etc2="res://.godot/imported/toigo_dress_with_tiered_skirt_top_orig.jpg-c197ef794fa099913557942eaeff603b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/humans/tex/toigo_dress_with_tiered_skirt_top_orig.jpg"
-dest_files=["res://.godot/imported/toigo_dress_with_tiered_skirt_top_orig.jpg-c197ef794fa099913557942eaeff603b.s3tc.ctex"]
+dest_files=["res://.godot/imported/toigo_dress_with_tiered_skirt_top_orig.jpg-c197ef794fa099913557942eaeff603b.s3tc.ctex", "res://.godot/imported/toigo_dress_with_tiered_skirt_top_orig.jpg-c197ef794fa099913557942eaeff603b.etc2.ctex"]
 
 [params]
 

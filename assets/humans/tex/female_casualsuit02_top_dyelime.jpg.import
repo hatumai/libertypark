@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://8q0v16cnger2"
 path.s3tc="res://.godot/imported/female_casualsuit02_top_dyelime.jpg-492abbe69cb3ff2194e27f9198fb30d8.s3tc.ctex"
+path.etc2="res://.godot/imported/female_casualsuit02_top_dyelime.jpg-492abbe69cb3ff2194e27f9198fb30d8.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/humans/tex/female_casualsuit02_top_dyelime.jpg"
-dest_files=["res://.godot/imported/female_casualsuit02_top_dyelime.jpg-492abbe69cb3ff2194e27f9198fb30d8.s3tc.ctex"]
+dest_files=["res://.godot/imported/female_casualsuit02_top_dyelime.jpg-492abbe69cb3ff2194e27f9198fb30d8.s3tc.ctex", "res://.godot/imported/female_casualsuit02_top_dyelime.jpg-492abbe69cb3ff2194e27f9198fb30d8.etc2.ctex"]
 
 [params]
 

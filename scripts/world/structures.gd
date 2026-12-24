@@ -350,8 +350,13 @@ func _pool() -> void:
 		var b := MB.new()
 		var o: Array = Geometry2D.offset_polygon(p, 0.4)
 		b.prism("stone", o[0], y - 0.8, y - 0.02, Color(0.80, 0.78, 0.72), true)
-		b.flat("gloss", p, y, Color(0.16, 0.56, 0.68))
 		b.node(self)
+		var w := MB.new()
+		w.flat("glass", p, y, Color.WHITE)
+		var pm := ShaderMaterial.new()
+		pm.shader = load("res://shaders/pool.gdshader")
+		pm.set_shader_parameter("noise_t", load("res://assets/tex/noise.png"))
+		w.node(self, Vector3.ZERO, false, 0.0, false).material_override = pm
 
 
 func _fountain() -> void:

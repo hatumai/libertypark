@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://r3t0yam0fv1t"
 path.s3tc="res://.godot/imported/skin_young_african_male.jpg-1211c5ca61fabc14e142131dd565b1fe.s3tc.ctex"
+path.etc2="res://.godot/imported/skin_young_african_male.jpg-1211c5ca61fabc14e142131dd565b1fe.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/humans/tex/skin_young_african_male.jpg"
-dest_files=["res://.godot/imported/skin_young_african_male.jpg-1211c5ca61fabc14e142131dd565b1fe.s3tc.ctex"]
+dest_files=["res://.godot/imported/skin_young_african_male.jpg-1211c5ca61fabc14e142131dd565b1fe.s3tc.ctex", "res://.godot/imported/skin_young_african_male.jpg-1211c5ca61fabc14e142131dd565b1fe.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://diyf0mj5qlgke"
 path.s3tc="res://.godot/imported/hair_short01_231c19.png-8d613ba84dc414782af48c80d9602764.s3tc.ctex"
+path.etc2="res://.godot/imported/hair_short01_231c19.png-8d613ba84dc414782af48c80d9602764.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/humans/tex/hair_short01_231c19.png"
-dest_files=["res://.godot/imported/hair_short01_231c19.png-8d613ba84dc414782af48c80d9602764.s3tc.ctex"]
+dest_files=["res://.godot/imported/hair_short01_231c19.png-8d613ba84dc414782af48c80d9602764.s3tc.ctex", "res://.godot/imported/hair_short01_231c19.png-8d613ba84dc414782af48c80d9602764.etc2.ctex"]
 
 [params]
 

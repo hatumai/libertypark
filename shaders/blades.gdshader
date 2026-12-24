@@ -10,6 +10,7 @@ varying float tip; varying vec3 tint; varying vec3 wpos;
 float hgt(vec2 p){ vec2 f=clamp((p-map_rect.xy)/2.0,vec2(0.),grid_n-1.001); ivec2 i=ivec2(floor(f)); f-=vec2(i);
 	float a=texelFetch(height_t,i,0).r,b=texelFetch(height_t,i+ivec2(1,0),0).r,c=texelFetch(height_t,i+ivec2(0,1),0).r,d=texelFetch(height_t,i+ivec2(1,1),0).r;
 	return f.x+f.y<1.0? a+(b-a)*f.x+(c-a)*f.y : d+(c-d)*(1.0-f.x)+(b-d)*(1.0-f.y); }
+#include "res://shaders/space.gdshaderinc"
 void vertex(){
 	vec2 o=MODEL_MATRIX[3].xz; vec2 c=center.xz; vec2 p=mod(o-c+span*.5,span)-span*.5+c; float r=INSTANCE_CUSTOM.x;
 	vec2 uv=(p-map_rect.xy)/map_rect.zw; vec4 a=textureLod(mask_a,uv,0.0),b=textureLod(mask_b,uv,0.0);
@@ -22,4 +23,4 @@ void vertex(){
 	wpos=vec3(p.x,hgt(p)-.004,p.y)+v; VERTEX=(VIEW_MATRIX*vec4(wpos,1.0)).xyz; NORMAL=normalize((VIEW_MATRIX*vec4(normalize(vec3(0.,1.,0.)+.25*vec3(ca,0.,sa)),0.0)).xyz);
 	tint=lawn_tint(n1,n2,b.b)*(.85+.3*INSTANCE_CUSTOM.w);
 }
-void fragment(){ vec3 g=mix(vec3(.050,.085,.020),vec3(.150,.215,.058),tip); ALBEDO=g*tint; ROUGHNESS=.9; SPECULAR=.15; BACKLIGHT=vec3(.10,.15,.03)*tip; NORMAL=normalize(NORMAL); }
+void fragment(){ vec3 g=mix(vec3(.050,.085,.020),vec3(.150,.215,.058),tip); ALBEDO=cout(g*tint); ROUGHNESS=mix(.95,.62,tip); SPECULAR=.15; BACKLIGHT=vec3(.14,.20,.035)*tip; RIM=.25*tip; RIM_TINT=.8; AO=mix(.55,1.0,tip); AO_LIGHT_AFFECT=.3; NORMAL=normalize(NORMAL); }

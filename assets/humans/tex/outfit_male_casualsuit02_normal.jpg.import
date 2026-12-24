@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ci4a12jsfrur4"
 path.s3tc="res://.godot/imported/outfit_male_casualsuit02_normal.jpg-3ede332c21c684fed192c2d93e2ec03e.s3tc.ctex"
+path.etc2="res://.godot/imported/outfit_male_casualsuit02_normal.jpg-3ede332c21c684fed192c2d93e2ec03e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/humans/tex/outfit_male_casualsuit02_normal.jpg"
-dest_files=["res://.godot/imported/outfit_male_casualsuit02_normal.jpg-3ede332c21c684fed192c2d93e2ec03e.s3tc.ctex"]
+dest_files=["res://.godot/imported/outfit_male_casualsuit02_normal.jpg-3ede332c21c684fed192c2d93e2ec03e.s3tc.ctex", "res://.godot/imported/outfit_male_casualsuit02_normal.jpg-3ede332c21c684fed192c2d93e2ec03e.etc2.ctex"]
 
 [params]
 

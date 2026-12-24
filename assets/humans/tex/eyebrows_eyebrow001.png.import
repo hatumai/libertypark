@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dt2drbjynyip2"
 path.s3tc="res://.godot/imported/eyebrows_eyebrow001.png-94e0a87c7fc4ebe1efa6e9bfab8f934a.s3tc.ctex"
+path.etc2="res://.godot/imported/eyebrows_eyebrow001.png-94e0a87c7fc4ebe1efa6e9bfab8f934a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/humans/tex/eyebrows_eyebrow001.png"
-dest_files=["res://.godot/imported/eyebrows_eyebrow001.png-94e0a87c7fc4ebe1efa6e9bfab8f934a.s3tc.ctex"]
+dest_files=["res://.godot/imported/eyebrows_eyebrow001.png-94e0a87c7fc4ebe1efa6e9bfab8f934a.s3tc.ctex", "res://.godot/imported/eyebrows_eyebrow001.png-94e0a87c7fc4ebe1efa6e9bfab8f934a.etc2.ctex"]
 
 [params]
 
