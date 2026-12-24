@@ -1,0 +1,45 @@
+# "Tell them I'm not mad". {mood 1} is the kind version, 0 the honest one, -1 the bad one.
+# After four deliveries the total decides the ending.
+@option
+Everything okay over here?
+I have a message for you.
+Shauna asked me to tell you something.
+@hello
+I'm fine. //I'm FINE.
+What did Trent say? What did his face do?
+(Shauna gives you a small, complicated wave.)
+@hello other
+Hey. Is somebody sitting over by the fountain with their back to me? No reason.
+Did Shauna send you? How did she say my name?
+(Trent nods at you like you've been through a war together.)
+@offer
+You see the guy over there, staring at the grass? That's Trent. //Would you tell him I'm not mad?
++Sure. Not mad. Got it.|Thank you. And watch his face when you say it. {begin}
++Are you mad?|I just said I'm not. //So go tell him. {begin}
++I'm staying out of this one.|Smart. //That's what Trent said, too.
+@step1
+Okay. What did she say? Use her exact words.
++She's not mad.|Oh no. She's MAD. //Tell her I know what I did. {mood 0}
++She misses you.|She said that? With her mouth? //Tell her I know what I did, and I'm sorry about it. {mood 1}
++She's furious.|I knew it. Well, tell her I'm the one who should be furious. //I'm not, but tell her. {mood -1}
+@step2
+Well? What did he say?
++He knows what he did.|Does he? DOES he? //Ask him what it was, then. {mood 0}
++He's sorry, and he looks awful.|Good. I mean, oh no. //Ask him if he remembers what he's sorry for. {mood 1}
++He says he should be the furious one.|HIM? It was MY birthday! //Ask him what day it was. Go on. Ask him. {mood -1}
+@step3
+She wants to know what I did? //I was hoping you'd know.
++You forgot the birthday.|The BIRTHDAY. Oh, I'm dead. //Tell her I didn't forget. I was planning something bigger. {mood 0}
++Just say you were wrong, man.|About what, though? //No, you're right. Tell her I was wrong. About the whole thing. {mood 1}
++You were late to her birthday.|I wasn't late! I was at the wrong restaurant, on time! //Tell her THAT. {mood -1}
+@step4
+This better be good.
++He's planning something bigger.|He's planning it right now, isn't he. In the grass. //...It's kind of sweet when he panics. {mood 0}
++He says he was wrong. About all of it.|All of it? He said ALL of it? //Four years, and it took a stranger. {mood 1}
++He says you're at the wrong restaurant.|I am going to go over there, and I'm going to use my whole voice. {mood -1}
+@end good
+They're going to the ferris wheel together. Neither of them ever finds out what the other one really said.
+@end fair
+They're talking again, about you. Mostly nice things.
+@end bad
+They've never agreed on anything before today. Now they agree about you.

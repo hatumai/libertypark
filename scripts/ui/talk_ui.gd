@@ -39,8 +39,15 @@ func open(n: NPC) -> void:
 	beats.clear()
 	choices = []
 	_after = []
-	menu = true
-	_show(n.greeting)
+	menu = false
+	beats = Array(Quests.hello(n).split("//"))
+	_next()
+	# somebody with a quest on their mind: start on that line
+	var qs := Quests.for_person(n)
+	for i in qs.size():
+		if qs[i].wants(n):
+			sel = n.scripts.size() + i
+			break
 
 
 func close() -> void:
@@ -102,7 +109,7 @@ func pick(i: int) -> void:
 		_next()
 	elif q < quests.size():
 		you = quests[q].option(npc)
-		var a := quests[q].ask(npc)
+		var a := Quests.ask(quests[q], npc)
 		beats = Array(a.line.split("//"))
 		_after = a.choices
 		menu = false

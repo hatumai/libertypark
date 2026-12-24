@@ -1,0 +1,37 @@
+# "Answers to Kevin". [dir] [tip] [rel] [far] are filled in from where the dog really is.
+@option
+Is that leash supposed to have a dog on it?
+About your dog...
+@hello
+Kevin? KEVIN! //Sorry. You're not Kevin.
+Did you find him? Tell me you found him.
+(Marcy is telling the dog about their feelings. The dog is asleep.)
+@offer
+It had one! Brown, medium, kind of smug. He answers to Kevin. //He saw a squirrel, and then I didn't have a dog.
++I'll find him.|Oh, thank you! Ask around, somebody must have seen him. And he ALWAYS comes when you call his name. {begin}
++Kevin? For a dog?|He looked like a Kevin. You'll see it. Just ask people which way he went. {begin}
++Good luck with that.|(Marcy goes back to yelling "Kevin" at the trees.)
+@wait
+Brown dog. Answers to Kevin. //He's never not answered to Kevin.
+Anything? He can't have gone far. He gets winded on stairs.
+@where
+You had him? Where is he? //Go back and get him, he was right behind you!
+@home
+KEVIN! //Did he come when you called him?
++First time.|I knew it. Such a good boy, Kevin. //(The dog looks at you. You both know.) {home}{find Slobbery tennis ball}
++He answers to "sandwich".|...That's what I say when I've got a sandwich. //I've been calling him the wrong name for three years. {home}{find Slobbery tennis ball}
++We've been through a lot together.|I can see that. He's never looked at ME like that. {home}{find Slobbery tennis ball}
+@seen
+Brown dog? Went [dir], [tip]. That's [rel]. [far]
+A dog, yeah! Smug little guy. He was headed [dir]. [far] //So, [rel].
+He took half my corn dog and went [dir]. [far] //Look [rel]. Tell him I'm not mad.
+Go [dir], [tip]. [far] //He was walking like he had an appointment.
+I yelled "Kevin" and a man turned around. The dog didn't. He kept going [dir]. [far] That's [rel].
+Saw him with a whole hot dog bun. [dir], I think. Yeah. [tip], [rel]. [far]
+@kid
+A doggy! He went that way! //(They point [rel]. You make a note: [dir].)
+He licked my whole face and then he went [rel]. //My mom says that's [dir].
+@no
+I've seen eleven dogs today. Were any of them Kevin? I didn't ask.
+No dogs. I had a goose situation, if that helps.
+My cousin's named Kevin. He's brown-haired. //No?

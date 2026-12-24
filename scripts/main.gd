@@ -54,6 +54,7 @@ func _build() -> void:
 	hud.bongos = bongos
 	hud.discman = disc
 	_add("ui/talk_ui", "Talk")
+	Quests.cast(self)
 	crowd.give_voices()
 	# start on the promenade north of the rides, drums already audible to the east
 	player.global_position = Game.at(9, 90, 0.1)
@@ -119,7 +120,7 @@ func _start() -> void:
 		player.cam.current = true
 		Game.say("Follow the drums, or don't. Nobody is in a hurry.", "", 6.0)
 		get_tree().create_timer(25.0, false).timeout.connect(func():
-			if not Quests.all[0].started and not Game.talk.npc: Game.say("You could use some extra cash. Maybe somebody has a dollar for the bus?", "", 7.0))
+			if Quests.active().is_empty() and not Game.talk.npc: Game.say("You could use some extra cash. Maybe somebody has a dollar for the bus?", "", 7.0))
 	menu.visible = false
 	player.active = true
 	get_tree().paused = false

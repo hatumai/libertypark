@@ -60,7 +60,8 @@ func _stand(crowd: Node) -> void:
 			Game.bag[it[0]] += 12 if it[0] == "popcorn" else 1
 			Game.play_at("coin", n.global_position)
 			Game.money_changed.emit()
-			Game.say("Fresh batch. Press F to toss some to the birds and squirrels." if it[0] == "popcorn" else "Tiger's blood, good choice. It will be on your shirt by the pond.", "Stand worker", 5.0))
+			Game.say("Fresh batch. Press F to toss some to the birds and squirrels." if it[0] == "popcorn" else "Tiger's blood, good choice. It will be on your shirt by the pond.", "Stand worker", 5.0)
+			if it[0] == "snowcone": Game.rode.emit("snow cone"))
 	for q in [["girl", -25.2, 139.6, 0.2], ["dad", -24.4, 139.0, -0.1], ["skater", -28.6, 138.8, 0.1]]: crowd.add(q[0], "stand2", q[1], q[2], q[3])
 
 

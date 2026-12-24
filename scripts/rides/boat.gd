@@ -41,6 +41,7 @@ func _board() -> void:
 	paid = true
 	driver = "you"
 	Game.player.mount(self, Transform3D(Basis(), Vector3(0.36, -0.06, -0.34)), "pedal", self)
+	Game.rode.emit("paddleboat")
 
 
 func leave_label() -> String:

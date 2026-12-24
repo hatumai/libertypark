@@ -337,8 +337,9 @@ func _bark(d: float) -> void:
 	if _bark_t > 0.0 or Game.talk.npc or not Game.player.active or Game.player.is_mounted(): return
 	for n in npcs:
 		if n.met or n.riding() or n.global_position.distance_to(Game.player.global_position) > 3.2: continue
-		if n.greeting.begins_with("("): continue
-		Game.say(n.greeting, n.look.capitalize() if n.look.length() < 5 else n.look[0].to_upper() + n.look.substr(1), 3.0)
+		var hi := Quests.hello(n)
+		if hi.begins_with("("): continue
+		Game.say(hi.replace("//", ""), n.look.capitalize() if n.look.length() < 5 else n.look[0].to_upper() + n.look.substr(1), 3.0)
 		_bark_t = rng.randf_range(18.0, 34.0)
 		return
 

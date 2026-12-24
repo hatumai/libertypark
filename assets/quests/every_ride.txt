@@ -1,0 +1,28 @@
+# "Every ride, one stomach"
+@option
+What are you looking at?
+About that bet...
+@hello
+You look like somebody who throws up on rides.
+Did you throw up yet?
+Hey everybody, it's the snow cone champion!
+@offer
+My brother ate a snow cone and then did the ferris wheel, the carousel, the swings AND a paddleboat. //He made it to the swings.
++I could do that.|All of it? Snow cone FIRST. That's the rule. I'll wait here with a bucket. {begin}
++What happened at the swings?|We don't get to use those swings anymore. //Bet you can't do it, either. Snow cone first! {begin}
++I just ate.|That's what a chicken would say. A chicken who just ate.
+@wait
+Snow cone first, then every ride and a boat. No getting off early. I can see everything from here.
+You're a little green. Are you green? You're green.
+Out of money? Tell people you need it for the bus. That's what my brother does.
+@stomach
+Red number forty, a pound of ice, and not one question asked. Fine.
+We went up. We came down. We'd like to talk about it.
+Around and around, with a horse. This is a strange day.
+Who let us do that? Who is in charge up there?
+A boat. After all that, a boat. I'm writing this down.
+@won
+You did ALL of it? Open your mouth. //It's still red. You really did it.
++Never in doubt.|You're the coolest grown-up here. //Don't get excited, I've met the other ones. {finish}{find Dallin's second-best bottle cap}
++I need to sit down.|My brother said that, too. Then he didn't make it to the bench. {finish}{find Dallin's second-best bottle cap}
++So what do I win?|My second-best bottle cap. The best one's for if you do it again. {finish}{find Dallin's second-best bottle cap}

@@ -1,0 +1,25 @@
+# "Frisbee overboard"
+@option
+Did the pond do something to you?
+About your frisbee...
+@hello
+That pond has my frisbee. It knows it, and I know it.
+Anything? I can see it from here. I think. It's one of those.
+(Kip is up to the knees in the pond, and very calm about it.)
+@offer
+That was a hundred-and-seventy-five-gram tournament disc. I've had it since eighth grade. //I'd go get it, but I rented a boat last week, and we're not allowed to talk about it.
++I'll take a boat out.|You're a legend. Here's four bucks for the boat. It's orange, it's round, it's out there. {begin}{earn 4}
++It's a frisbee. They're six dollars.|Say that again, slower, and hear yourself. //Here, four bucks for the boat. Please. It's orange. {begin}{earn 4}
++Can't you swim?|In THAT? I've seen what the geese do in there.
+@wait
+Something's floating out there. Something orange. Boats are at the dock.
+Pedal right up next to it and grab it. Don't let the geese see you want it.
+@fished
+A flip-flop. Left foot, size eleven, and it has seen things. Not a frisbee.
+For one terrible second you think it's an animal. It's a toupee. Not a frisbee.
+Orange! Round! A frisbee! It says "PROPERTY OF KIP. YES, STILL."
+@back
+You GOT it! Oh, man. Oh, look at it. It's perfect. //Go long!
++(Go long.)|(He lets it rip. It's a beautiful throw. It clears you, the path and the dock.) //(Splash.) //...Do you still have the boat? {throw}{finish}
++Maybe don't throw it here.|You're right. You're right. One little one, though. //(Splash.) //We're not going to talk about this one, either. {throw}{finish}
++I also found a toupee.|Oh, that's my uncle's. He'll be so happy. //(Kip gets so excited that he throws the frisbee.) //(Splash.) {throw}{finish}

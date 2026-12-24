@@ -14,7 +14,7 @@ const PAD := {
 const AXES := {"forward": [JOY_AXIS_LEFT_Y, -1], "back": [JOY_AXIS_LEFT_Y, 1], "left": [JOY_AXIS_LEFT_X, -1], "right": [JOY_AXIS_LEFT_X, 1]}
 const HELP := [
 	["W A S D", "Walk, pedal, steer"], ["Mouse", "Look around"], ["Shift", "Jog"], ["Space", "Jump"],
-	["E", "Use, talk, get on, get off"], ["T", "Talk to someone while on a ride or boat"], ["1 to 6, or W S and E", "Pick what to say"], ["F", "Toss popcorn"], ["Q", "Discman on / off"], ["R", "Next track"],
+	["E", "Use, talk, get on, get off"], ["T", "Talk to someone while on a ride or boat"], ["Number keys, or W S and E", "Pick what to say"], ["F", "Toss popcorn"], ["Q", "Discman on / off"], ["R", "Next track"],
 	["V", "First or third person"], ["C", "Camcorder"], ["P", "Save a photo"], ["Esc", "Pause"],
 	["At the bongos", "Left click low, right click high, Space slap, F bass"],
 ]

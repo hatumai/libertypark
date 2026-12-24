@@ -1,0 +1,28 @@
+# "Noise complaint"
+@option
+Is it the drums?
+About the drums...
+@hello
+It's the drums. It's always the drums.
+Well? Did you tell them?
+(Ardith is dancing. It would be rude to interrupt.)
+@offer
+I've lived across the street for forty years, and every single Sunday, it's those drums. //I want you to go over there and say something about the volume.
++I'll talk to them.|You tell them it's from Ardith. They know what they did. {begin}
++Forty years? They started in the nineties.|It FEELS like forty years. Now go and tell them. The volume! {begin}
++I kind of like the drums.|Nobody asked if you liked them, dear.
+@wait
+Did you tell them? Because I don't hear any difference.
+The volume, dear. Tell them it's about the volume.
+@drummer
+Volume? This isn't volume, friend. This is weather.
+You want me to play quieter? This IS my quiet drum.
+A complaint? Hang on. //HEY! SHE SAID SOMETHING ABOUT THE VOLUME! //They can't hear me.
+Is it Ardith? Tell her hi. She waves at us every week. //I think it's a wave.
+@deal
+Third time I've heard that in five minutes. Tell you what. //You sit in. Get the groove up over sixty percent, and we'll play it any way she wants.
+@tell
+There! THAT'S what I've been asking for!
++...You wanted it louder?|Of course, louder! I'm across the street, dear. All I ever get is the bongos. {finish}{find Ardith's lemon bar}
++So no complaint?|I've been complaining for years, and every year, they turn it DOWN. //You're the first one who ever got it right. {finish}{find Ardith's lemon bar}
++Would you like to come sit closer?|I would. I've been waiting for somebody to ask. //Take a lemon bar. {finish}{find Ardith's lemon bar}

@@ -4,6 +4,7 @@ extends Node
 signal message(text: String, who: String, secs: float)
 signal money_changed
 signal found(what: String)
+signal rode(what: String)        # finished a ride, took a boat out, had a snow cone
 
 const START_CASH := 20.0
 ## Drum circle tempo. The recorded loop and every drumming animation use this.

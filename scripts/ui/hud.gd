@@ -22,6 +22,8 @@ var _flash := 0.0
 const CREAM := Color(0.98, 0.94, 0.84)
 const INK := Color(0.13, 0.10, 0.08)
 const POPPY := Color(0.93, 0.40, 0.18)
+const GOLD := Color(1.0, 0.80, 0.30)
+const GREEN := Color(0.62, 0.92, 0.70)
 
 
 func _ready() -> void:
@@ -78,6 +80,8 @@ func _photo() -> void:
 	im.save_png(p)
 	_flash = 1.0
 	Game.say("Photo saved to " + ProjectSettings.globalize_path(p), "", 4.0)
+	for q in Quests.active():
+		if q is Census: q.photo(get_viewport().get_camera_3d())
 
 
 func _process(d: float) -> void:
@@ -146,18 +150,64 @@ func _draw_all() -> void:
 		if _money_t > 0.0: _text(disp, Vector2(x, S.y - 30), "$%.2f" % Game.cash, 30, Color(CREAM, clampf(_money_t, 0, 1)))
 		if bag: _text(body, Vector2(x, S.y - 70 if _money_t > 0.0 else S.y - 30), bag, 18, CREAM)
 	if not camcorder: _draw_quests()
+	if not camcorder and not Game.talk.npc: _draw_marks(S)
 	if Discman.is_on(): _draw_disc(S)
 	if bongos and bongos.playing: _draw_groove(S)
 
 
 func _draw_quests() -> void:
 	var y := 40.0
-	for q in Quests.active():
+	var list := Quests.active()
+	for q in list.slice(0, 3):
 		_text(body, Vector2(26, y), q.title, 19, CREAM)
-		_panel(Rect2(26, y + 11, 150, 8), Color(INK, 0.55), 4)
-		if q.part() > 0.03: _panel(Rect2(26, y + 11, 150 * q.part(), 8), Color(1.0, 0.80, 0.30), 4)
-		_text(body, Vector2(186, y + 20), q.progress(), 17, Color(1.0, 0.80, 0.30))
+		if q.bar:
+			_panel(Rect2(26, y + 8, 150, 6), Color(INK, 0.55), 3)
+			if q.part() > 0.03: _panel(Rect2(26, y + 8, 150 * q.part(), 6), GOLD, 3)
+			y += 9
+		_text(body, Vector2(26, y + 22), q.progress(), 17, GOLD)
 		y += 52
+	if list.size() > 3: _text(body, Vector2(26, y), "and %d more on the pause screen" % (list.size() - 3), 16, Color(CREAM, 0.8))
+
+
+## A yellow ! over people with something to ask, and a green pointer to wherever a quest goes next.
+func _draw_marks(S: Vector2) -> void:
+	var cam := get_viewport().get_camera_3d()
+	if cam == null or Quests.off: return
+	var fresh := Quests.active().slice(0, 3)
+	var stack := [0, 0]
+	for q in Quests.all:
+		if q.done: continue
+		if not q.started:
+			if q.giver == null: continue
+			var at := Quest.over(q.giver, 1.45 if q.giver.act.begins_with("sit") else (1.65 if q.giver.who == "boy" else 2.1))
+			var far := cam.global_position.distance_to(at)
+			if far > 60.0 or cam.is_position_behind(at): continue
+			var p := cam.unproject_position(at)
+			var r := clampf(150.0 / far, 10.0, 17.0)
+			var a := clampf((60.0 - far) / 12.0, 0.0, 1.0)
+			c.draw_circle(p, r + 2, Color(INK, 0.55 * a), true, -1, true)
+			c.draw_circle(p, r, Color(GOLD, a), true, -1, true)
+			_text(disp, p + Vector2(-r, r * 0.52), "!", int(r * 1.55), Color(INK, a), HORIZONTAL_ALIGNMENT_CENTER, r * 2, false)
+			continue
+		if not q in fresh: continue   # only the quests listed at the top left
+		for at in q.marks():
+			var far := Quest.plan(at, Game.player.global_position)
+			if far < 2.5: continue
+			var p := cam.unproject_position(at)
+			var behind := cam.is_position_behind(at)
+			var side := (at - cam.global_position).dot(cam.global_basis.x)
+			var edge := behind or p.x < 30 or p.x > S.x - 30
+			if edge:
+				var k := int(side >= 0)
+				p = Vector2(30.0 if side < 0 else S.x - 30, S.y * 0.40 + stack[k] * 46)
+				stack[k] += 1
+			p.y = clampf(p.y, 30, S.y - 60)
+			var d := Vector2(-1 if side < 0 else 1, 0) if edge else Vector2(0, 1)
+			var o := d.orthogonal()
+			for k in [[13.0, Color(INK, 0.6)], [9.0, GREEN]]:
+				c.draw_colored_polygon(PackedVector2Array([p + d * k[0], p - d * k[0] * 0.55 + o * k[0] * 0.9, p - d * k[0] * 0.55 - o * k[0] * 0.9]), k[1])
+			var ft := q.place() + "  %d ft" % (int(far * 3.28 / 10.0) * 10)
+			_text(body, Vector2(clampf(p.x - 90, 10, S.x - 190), p.y - 16), ft, 16, GREEN, HORIZONTAL_ALIGNMENT_LEFT if p.x < 100 else (HORIZONTAL_ALIGNMENT_RIGHT if p.x > S.x - 100 else HORIZONTAL_ALIGNMENT_CENTER), 180)
 
 
 func _draw_disc(S: Vector2) -> void:

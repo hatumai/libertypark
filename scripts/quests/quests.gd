@@ -6,6 +6,9 @@ signal news(text: String)
 var all: Array[Quest] = []
 var endings: Array[String] = []   # waiting to be shown when the player stops talking
 var off := false                  # tests only
+var park: Node                    # the main scene, once it is built
+var people := {}                  # key -> NPC made for a quest
+var _talking: Quest
 
 
 func _ready() -> void:
@@ -13,8 +16,26 @@ func _ready() -> void:
 
 
 func reset() -> void:
-	all = [BusHome.new()]
+	all = [BusHome.new(), LostDog.new(), Squabble.new(), Census.new(), EveryRide.new(), Overboard.new(), NoiseComplaint.new()]
 	endings.clear()
+	if park:
+		for q in all: q.setup()
+
+
+## Called while the park is being built, before everyone gets their voice.
+func cast(main: Node) -> void:
+	park = main
+	for q in all: q.setup()
+
+
+## Someone who is in the park for a quest. Made the first time, found again after that.
+func person(who: String, name_: String, look: String, act: String, x: float, z: float, yaw: float) -> NPC:
+	if not people.has(name_) or not is_instance_valid(people[name_]):
+		var n: NPC = park.get_node("Crowd").add(who, act, x, z, yaw)
+		n.alias = name_
+		n.alias_look = look
+		people[name_] = n
+	return people[name_]
 
 
 ## Quests this person can be asked about right now.
@@ -26,20 +47,37 @@ func for_person(n: NPC) -> Array[Quest]:
 	return r
 
 
+func ask(q: Quest, n: NPC) -> Dictionary:
+	_talking = q
+	return q.ask(n)
+
+
+func hello(n: NPC) -> String:
+	if not off:
+		for q in all:
+			var h := q.hello(n)
+			if h != "": return h
+	return n.greeting
+
+
+## Running quests, the one that moved last first.
 func active() -> Array[Quest]:
-	return all.filter(func(q): return q.started and not q.done)
+	var r := all.filter(func(q): return q.started and not q.done)
+	r.sort_custom(func(a, b): return a.touched > b.touched)
+	return r
 
 
 func tag(w: PackedStringArray, n: NPC) -> void:
-	for q in all:
-		if q.tag(w, n): return
+	if _talking: _talking.tag(w, n)
 
 
 func log_text() -> String:
 	var t := ""
-	for q in all:
-		var state := "done" if q.done else (q.progress() if q.started else "not started")
-		t += "%s: %s. %s\n" % [q.title, state, "" if q.done else q.how]
+	for q in active(): t += "%s: %s\n" % [q.title, q.progress()]
+	var fin := all.filter(func(q): return q.done).map(func(q): return q.title)
+	var left := all.filter(func(q): return not q.started).size()
+	if fin.size(): t += "Finished: %s\n" % ", ".join(fin)
+	if left: t += "%d quest%s still out there. Look for a yellow ! over somebody's head.\n" % [left, "" if left == 1 else "s"]
 	return t.strip_edges()
 
 

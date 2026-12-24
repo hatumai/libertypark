@@ -214,6 +214,29 @@ func _dogs(crowd: Node) -> void:
 		if q[2] == null: Game.add_interact(n, Vector3(0, 0.5, 0), 1.9, "Pet the dog", func(): Game.say("Tail goes like a windshield wiper. The bandana smells like campfire.", "", 4.0))
 
 
+## A dog with a story, for the lost dog quest. Made once, then only moved.
+var _kevin: Dictionary
+func quest_dog(at: Vector2, action: Callable, label: Callable) -> Dictionary:
+	if _kevin.is_empty():
+		var n := Node3D.new()
+		add_child(n)
+		n.add_child(_part("dog_brown", "body"))
+		var legs := []
+		for i in 4:
+			var l := _part("dog_brown", "leg")
+			l.position = Vector3(0.075 * (1 if i % 2 else -1), 0.46, 0.30 if i < 2 else -0.34)
+			n.add_child(l)
+			legs.append(l)
+		_kevin = {"n": n, "legs": legs, "with": null, "fetch": false, "ph": 0.0, "home": Vector3.ZERO}
+		dogs.append(_kevin)
+	_kevin.with = null
+	_kevin.n.position = Game.at(at.x, at.y)
+	_kevin.n.rotation.y = 1.0
+	Game.drop_interacts(_kevin.n)
+	Game.add_interact(_kevin.n, Vector3(0, 0.5, 0), 2.6, label, action)
+	return _kevin
+
+
 func _dog(g: Dictionary, d: float) -> void:
 	var n: Node3D = g.n
 	var to := Vector3.ZERO
@@ -221,7 +244,15 @@ func _dog(g: Dictionary, d: float) -> void:
 	if g.with:
 		var w: Node3D = g.with
 		to = w.global_transform * Vector3(0.75, 0, 0.35) - n.position
-		v = clampf(to.length() * 1.6, 0.0, 3.0)
+		if w == Game.player:
+			# comes along behind you, and waits on the bank if you go boating
+			to = w.global_position - n.position
+			to.y = 0
+			to -= to.limit_length(1.3)
+			v = clampf(to.length() * 1.6, 0.0, 7.5)
+			var ahead := n.position + to.normalized() * 0.6
+			if Game.surface(ahead.x, ahead.z) == "water": to = Vector3.ZERO
+		else: v = clampf(to.length() * 1.6, 0.0, 3.0)
 	elif g.fetch:
 		var k := fmod(t, 9.8)
 		to = (Game.at(64, 11) if k > 4.9 else Game.at(78, 7)) - n.position

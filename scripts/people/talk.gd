@@ -100,6 +100,9 @@ static func give(n: NPC) -> void:
 	n.greeting = g[rng.randi() % g.size()]
 	n.person = _name(n.who)
 	n.look = LOOKS[n.who] if not SPECIAL.has(n.title) else "the " + n.title.to_lower().replace("\"it's church\" regular", "\"it's church\" regular")
+	if n.alias:
+		n.person = n.alias
+		n.look = n.alias_look
 
 
 static func _deal(pool: String, n: NPC) -> String:

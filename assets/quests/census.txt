@@ -1,0 +1,26 @@
+# "The squirrel census"
+@option
+What's the clipboard for?
+About those squirrels...
+@hello
+Hold still. //No, not you. There was one right behind you.
+How's the count coming?
+(Verla tips her cap with the clipboard.)
+@offer
+Squirrel census. The Olympics people want to know what's in the parks, and they want PHOTOGRAPHS. //I can't chase 'em. My knee's from the last census.
++I've got a camera.|Then you're deputized. I need five different squirrels. Walk, don't run, or they'll go up the tree. {begin}
++How many are there supposed to be?|Last year's report says eleven thousand. //I was rounding. Get me five good ones. Go slow, they spook. {begin}
++I don't work for the Olympics.|Neither do I. That's what the clipboard's for.
+@wait
+Five different ones. They like the tall pines, and popcorn. Toss 'em some, and they'll come right to you.
+Don't run at 'em. A squirrel that's up a tree still counts, but it won't thank you.
+@click
+It blinked. It would like another one.
+Very professional. That squirrel has an agent.
+That's its good side. It only has the one.
+You got the tail, and most of the attitude.
+@report
+Let's see 'em. //That's a blurry one, that's a blurry one... that one's looking right at me.
++Five squirrels. Exactly five.|Five. In the whole park? //I'll put eleven thousand and five. Here, this comes out of the clipboard budget. {finish}{earn 4}{find Official Census Pencil}
++They're organizing.|I KNOW they are. I put that in the last report. Nobody called me. //Take this, and don't use your real name. {finish}{earn 4}{find Official Census Pencil}
++I think it was one squirrel, five times.|Then he's fast, and I want him on the relay team. //Good work, deputy. Here's your pay. {finish}{earn 4}{find Official Census Pencil}

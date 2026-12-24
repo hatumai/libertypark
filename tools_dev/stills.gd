@@ -122,3 +122,42 @@ func s_quest():
 
 func s_sign():
 	await go(-231.4, -126.0, Vector2(-233.4, -126.1)); pl.pitch = .2; await shot("quest_sign", 3)
+
+func s_quests():
+	var gs := Quests.all.filter(func(q): return q.giver)
+	for q in gs:
+		var n: NPC = q.giver
+		var f: Vector3 = n.global_position + n.global_basis.z * 5.0 + n.global_basis.x * 0.8
+		await go(f.x, f.z, Vector2(n.global_position.x, n.global_position.z)); await shot("g_" + q.id, 3)
+	for q in Quests.all: q.start()
+	await go(9, 90, Vector2(40, 110)); await shot("q_all", 3)
+	m._pause(); await shot("q_pause", 2); m.menu.start.emit()
+
+func s_quests2():
+	for q in Quests.all: if q is Overboard or q is LostDog: q.start()
+	var o = Quests.all.filter(func(q): return q is Overboard)[0]
+	var b = Game.interactables.filter(func(i): return i.node is PaddleBoat)[0].node
+	b._board(); b.position = o.things[2].position + Vector3(5, 0, 2); b.rotation.y = -2.0; pl._ease = 0.99; pl.pitch = -.25; await shot("q_boat", 4)
+	pl.dismount(Game.at(9, 90))
+	var d = Quests.all.filter(func(q): return q is LostDog)[0]
+	var p: Vector3 = d.dog.n.global_position
+	await go(p.x + 2.2, p.z + 1, Vector2(p.x, p.z)); pl.pitch = -.3; await shot("q_dog", 3)
+
+func s_quests3():
+	for id in ["census", "lost_dog"]:
+		var n: NPC = Quests.all.filter(func(q): return q.id == id)[0].giver
+		var f: Vector3 = n.global_position + n.global_basis.z * 2.3 + n.global_basis.x * (0.8 if id == "census" else -0.8)
+		await go(f.x, f.z, Vector2(n.global_position.x, n.global_position.z)); pl.pitch = -.25; await shot("h_" + id, 3)
+	for q in Quests.all:
+		if q.id in ["squabble", "noise", "every_ride"]: q.start()
+	await go(9, 90, Vector2(40, 110)); await shot("h_marks", 3)
+	await go(9, 90, Vector2(-40, 130)); await shot("h_marks2", 3)
+
+func s_photo():
+	var c = Quests.all.filter(func(q): return q is Census)[0]; c.start()
+	var s = m.get_node("Wildlife").squirrels[2].n
+	var p: Vector3 = s.global_position
+	await go(p.x + 4.5, p.z + 1, Vector2(p.x, p.z)); p = s.global_position
+	pl.yaw = atan2(-(p.x - pl.global_position.x), -(p.z - pl.global_position.z)); pl.pitch = -.25
+	await get_tree().process_frame
+	await m.hud._photo(); print("counted ", c.counted.size(), " ", m.hud._msg); await shot("photo", 2)

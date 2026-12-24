@@ -10,8 +10,6 @@ const WORKERS := ["Stand worker", "Ride operator", "Carousel operator", "Boat do
 
 var got := 0
 var told := {}                # person -> "gave" or "no"
-var pools := {}               # name -> [{"line", "choices"}]
-var asks: Array[String] = []
 var _bag: Array = ["yes", "doubt", "yes", "no", "doubt"]
 var _used := {}
 var _last := Vector3.INF
@@ -21,24 +19,23 @@ var rng := RandomNumberGenerator.new()
 
 
 func _init() -> void:
-	title = "A dollar for the bus"
-	how = "Tell people you need a dollar for the bus home. Get $10."
+	super("bus_home", "A dollar for the bus")
 	ending = "Ten dollars. That is ten rides on a one dollar bus that does not run on Sundays. You were going to walk home anyway."
+	bar = true
 	rng.randomize()
-	var p := ""
-	for l in FileAccess.get_file_as_string("res://assets/quests/bus_home.txt").split("\n"):
-		if l == "" or l.begins_with("#"): continue
-		if l.begins_with("@"):
-			p = l.substr(1)
-			if p != "ask": pools[p] = []
-		elif p == "ask": asks.append(l)
-		elif l.begins_with("+"): pools[p][-1].choices.append([l.substr(1).get_slice("|", 0), l.get_slice("|", 1)])
-		else: pools[p].append({"line": l, "choices": []})
+
+
+func hello(_n: NPC) -> String:
+	return ""
+
+
+func wants(_n: NPC) -> bool:
+	return false
 
 
 func option(n: NPC) -> String:
 	if done: return ""
-	return "About that bus dollar..." if told.has(n) else asks[n.get_index() % asks.size()]
+	return "About that bus dollar..." if told.has(n) else words.ask[n.get_index() % words.ask.size()].line
 
 
 func ask(n: NPC) -> Dictionary:
@@ -71,11 +68,11 @@ func _kind(n: NPC) -> String:
 ## Least used first, and lines written for this kind of person before the general ones.
 func _pick(pool: String, n: NPC) -> Dictionary:
 	var own: String = pool + " " + Talk.PERSONA.get(n.who, "young")
-	var from: Array = pools[pool] + pools.get(own, [])
+	var from: Array = words[pool] + words.get(own, [])
 	var best := {}
 	var score := INF
 	for e in from:
-		var v: float = _used.get(e.line, 0) * 10.0 + rng.randf() - (2.0 if pools.has(own) and e in pools[own] else 0.0)
+		var v: float = _used.get(e.line, 0) * 10.0 + rng.randf() - (2.0 if words.has(own) and e in words[own] else 0.0)
 		if v < score:
 			score = v
 			best = e
@@ -85,7 +82,8 @@ func _pick(pool: String, n: NPC) -> Dictionary:
 
 
 func tag(w: PackedStringArray, n: NPC) -> bool:
-	if w[0] != "change": return false
+	if w[0] != "change": return super(w, n)
+	touch()
 	var c := int(w[1])
 	got += c
 	told[n] = "gave"
@@ -104,7 +102,7 @@ static func money(c: int) -> String:
 
 
 func progress() -> String:
-	return "%s of $10" % money(got)
+	return ("%s of $10" if not done else "%s") % money(got)
 
 
 func part() -> float:

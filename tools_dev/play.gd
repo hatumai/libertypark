@@ -48,7 +48,7 @@ func _ready():
 	await snap("title")
 	m.menu.start.emit()
 	await wait(0.2)
-	for t in ["walk", "talk", "quest", "ferris", "carousel", "swings", "boat", "bongo", "disc", "animals", "misc"]:
+	for t in ["walk", "talk", "quest", "quests", "ferris", "carousel", "swings", "boat", "bongo", "disc", "animals", "misc"]:
 		if only != "" and not t in only.split(","): continue
 		print(t)
 		await call("t_" + t)
@@ -142,14 +142,14 @@ func t_quest():
 	var b: BusHome = Quests.all[0]
 	# the words: every question has three replies, and every tag is money
 	var bad := []; var best := 0
-	for k in b.pools:
-		for e in b.pools[k]:
+	for k in b.words:
+		for e in b.words[k]:
 			if e.choices.size() != (3 if k.get_slice(" ", 0) in ["doubt", "overheard", "enough", "cop"] else 0): bad.append(e.line)
 			for t in [e.line] + e.choices.map(func(c): return c[0] + c[1]):
 				if t.contains("|") or t == "": bad.append(t)
 				if t.contains("{") and not (t.contains("{change ") and int(t.get_slice("{change ", 1)) in range(25, 201)): bad.append(t)
 				if k in ["kid", "no", "worker", "cop"] and t.contains("{"): bad.append(t)
-	ok("words are well formed", bad.is_empty(), "%d pools %s" % [b.pools.size(), bad])
+	ok("words are well formed", bad.is_empty(), "%d pools %s" % [b.words.size(), bad])
 	# several games, talking to people in a different order and picking replies blindly
 	var need := []
 	for g in 12:
@@ -160,7 +160,7 @@ func t_quest():
 			if b.done: break
 			var before := b.got
 			ui.open(n)
-			var at := n.scripts.size()
+			var at := n.scripts.size() + Quests.for_person(n).find(b)
 			ui._t = 99.0; ui.pick(at); n_asked += 1
 			for q in 8:
 				if not ui.menu: ui._next()
@@ -177,7 +177,7 @@ func t_quest():
 			ok("a whole game", b.done and wrong.is_empty() and kids == 0 and absf(Game.cash - 20.0 - b.got / 100.0) < 0.001, "%s, cash %.2f, kids paid %d, %s" % [b.progress(), Game.cash, kids, wrong])
 	need.sort()
 	ok("ten dollars takes a fair number of people", need[0] >= 6 and need[-1] <= 45, str(need))
-	ui.open(all[0]); ok("done, nothing left to ask", ui.options().size() == all[0].scripts.size() + 2); ui.close()
+	ui.open(all[0]); ok("done, nothing left to ask", Quests.for_person(all[0]).filter(func(q): return q is BusHome).is_empty()); ui.close()
 	# the way a player does it
 	Quests.reset(); b = Quests.all[0]
 	var n: NPC = all.filter(func(q): return q.who == "gramps" and q.route.size() > 1)[0]
@@ -375,3 +375,138 @@ func t_misc():
 		if n.route.size() > 1 and (not is_finite(n.position.x) or Game.surface(n.position.x, n.position.z) == "water"): bad.append(n.who)
 	ok("nobody in the water", bad.is_empty(), str(bad))
 	print("  people ", m.get_node("Crowd").npcs.size())
+
+func _say(n: NPC, q: Quest, reply: int) -> String:
+	var ui = Game.talk
+	ui.open(n)
+	while not ui.menu: ui._next()
+	var i := Quests.for_person(n).find(q)
+	if i < 0: ui.close(); return "NOTHING TO SAY"
+	ui._t = 99.0; ui.pick(n.scripts.size() + i)
+	var said: String = ui.text
+	for k in 12:
+		if not ui.menu: ui._next(); said += " / " + ui.text
+		elif ui.choices.size(): ui._t = 99.0; ui.pick(reply); said += " / " + ui.text
+	if ui.text.contains("{") or said.contains("["): fails += 1; print("  FAIL raw text ", said)
+	ui.close()
+	return said
+
+func t_quests():
+	var q_all := Quests.all
+	var crowd: Array = m.get_node("Crowd").npcs
+	var bad := []
+	for q in q_all:
+		for g in q.words:
+			for e in q.words[g]:
+				if not e.choices.size() in [0, 3]: bad.append(e.line)
+				for t in [e.line] + e.choices.map(func(c): return c[0] + c[1]):
+					if t == "" or t.contains("|") or t.count("{") != t.count("}"): bad.append(t)
+	ok("words", bad.is_empty(), str(bad))
+	for q in q_all:
+		if q.giver:
+			var p: Vector3 = q.giver.global_position
+			ok(q.title + " giver", Game.surface(p.x, p.z) != "water" and q.giver.person == q.giver.alias and Quests.hello(q.giver) != "", "%s at %d,%d %s" % [q.giver.person, p.x, p.z, Game.surface(p.x, p.z)])
+	# saying no leaves it on offer
+	for q in q_all: if q.giver: _say(q.giver, q, 2); ok("can decline " + q.id, not q.started and q.option(q.giver) != "")
+
+	print(" lost dog")
+	var dog: LostDog = q_all.filter(func(q): return q is LostDog)[0]
+	for s in LostDog.SPOTS: ok("spot dry", Game.surface(s.x, s.y) in ["grass", "dirt"], str(s))
+	_say(dog.giver, dog, 0); ok("begun", dog.started)
+	var others := crowd.filter(func(n): return n != dog.giver and n.route.size() > 1 and n.who != "cop")
+	for i in 7: print("    ", _say(others[i * 3], dog, 0))
+	var dp: Vector3 = dog.dog.n.global_position
+	await go(dp.x + 1.5, dp.z, Vector2(dp.x, dp.z))
+	for i in 4:
+		ok("near dog", pl.near.size() > 0 and pl.near.node == dog.dog.n, pl.label_of(pl.near) if pl.near else "none")
+		await tap("use")
+	ok("follows", dog.following)
+	pl.global_position += Vector3(9, 0, 3); await wait(3.0)
+	ok("caught up", Quest.plan(dog.dog.n.global_position, pl.global_position) < 2.5, str(Quest.plan(dog.dog.n.global_position, pl.global_position)))
+	var g: Vector3 = dog.giver.global_position
+	await go(g.x + 1.6, g.z, Vector2(g.x, g.z))
+	_say(dog.giver, dog, 0); ok("not home without the dog", not dog.done)
+	dog.dog.n.position = Game.at(g.x + 3, g.z + 1)
+	print("    ", _say(dog.giver, dog, 1)); ok("dog done", dog.done)
+	await wait(0.2); ok("nothing left", dog.option(dog.giver) == "")
+
+	print(" squabble")
+	for mood in [[1, "good"], [0, "fair"], [2, "bad"]]:
+		var s := Squabble.new(); s.setup()
+		var i: int = Quests.all.find_custom(func(q): return q is Squabble); Quests.all[i] = s
+		_say(s.giver, s, 0)
+		for k in 4:
+			ok("wrong person has nothing", s.option(s.giver if s._target() == s.other else s.other) == "")
+			_say(s._target(), s, mood[0])
+		ok(mood[1], s.done and s.ending == s.words["end " + mood[1]][0].line, "%d %s" % [s.mood, s.ending])
+
+	print(" census")
+	var c: Census = q_all.filter(func(q): return q is Census)[0]
+	_say(c.giver, c, 0)
+	pl.cam.global_position = Vector3(0, 60, 0); c.photo(pl.cam); ok("empty photo", c.counted.is_empty(), m.hud._msg)
+	for i in 14:
+		if c.counted.size() >= 5: break
+		var sp: Vector3 = m.get_node("Wildlife").squirrels[i].n.global_position
+		await go(sp.x + 5, sp.z + 1, Vector2(sp.x, sp.z)); sp = m.get_node("Wildlife").squirrels[i].n.global_position
+		pl.yaw = atan2(-(sp.x - pl.global_position.x), -(sp.z - pl.global_position.z)); pl.pitch = -0.2
+		await get_tree().process_frame; await get_tree().process_frame
+		c.photo(pl.cam)
+	ok("five squirrels", c.counted.size() == 5, m.hud._msg)
+	var cash: float = Game.cash
+	print("    ", _say(c.giver, c, 1)); ok("census done, paid", c.done and Game.cash == cash + 4.0)
+
+	print(" every ride")
+	var r: EveryRide = q_all.filter(func(q): return q is EveryRide)[0]
+	_say(r.giver, r, 1)
+	Game.rode.emit("carousel"); ok("snow cone first", r.had.is_empty())
+	Game.cash = 30.0
+	await go(-26.4, 140.0, Vector2(-26.4, 144)); await tap("use")
+	ok("snow cone counts", r.had == ["snow cone"], (pl.label_of(pl.near) if pl.near else "none") + str(r.had))
+	for k in 3: print("    ", r.progress(), " ", r.marks()); Game.rode.emit(r.left()[0])
+	print("    ", r.progress(), " ", r.marks()); Game.rode.emit("paddleboat")
+	print("    ", _say(r.giver, r, 0)); ok("rides done", r.done)
+	var names := m.get_node("Rides").get_children().filter(func(x): return x is Ride).map(func(x): return x.ride_name)
+	ok("ride names match", names.all(func(x): return x in EveryRide.LIST), str(names))
+
+	print(" overboard")
+	var o: Overboard = q_all.filter(func(q): return q is Overboard)[0]
+	_say(o.giver, o, 0)
+	ok("things float", o.things.size() == 3 and o.things.all(func(t): return Game.lake_depth(Vector2(t.position.x, t.position.z)) > 4.0), str(o.things.map(func(t): return t.position)))
+	var boat: PaddleBoat = Game.interactables.filter(func(i): return i.node is PaddleBoat)[0].node
+	boat._board()
+	for k in 3:
+		var t: Node3D = o.things[0]
+		boat.position = t.position + Vector3(6, 0, 0); boat.rotation.y = -PI / 2; boat.speed = 0.0
+		var had := o.got
+		ok("not from 6 m", o.got == k)
+		Input.action_press("forward")
+		for f in 40:
+			if o.got > had: break
+			await wait(0.25)
+		Input.action_release("forward")
+		ok("fished out", o.got == k + 1, Overboard.NAMES[k])
+	boat.driver = ""; pl.dismount(Game.at(26, 180))
+	print("    ", _say(o.giver, o, 0)); ok("overboard done", o.done and not "Kip's frisbee" in Game.finds, str(Game.finds))
+
+	print(" noise")
+	var z: NoiseComplaint = q_all.filter(func(q): return q is NoiseComplaint)[0]
+	_say(z.giver, z, 0)
+	var dr := crowd.filter(func(n): return n.act.begins_with("drum"))
+	for i in 3: print("    ", _say(dr[i], z, 0))
+	ok("three told", z.told.size() == 3 and z.option(dr[5]) == "", z.progress())
+	var b: Node = m.get_node("Bongos")
+	var bp: Vector3 = b.global_transform * Vector3(0, 0, -1.2)
+	await go(bp.x, bp.z, Vector2(b.global_position.x, b.global_position.z)); await tap("use")
+	ok("sat", b.playing)
+	var last := -1
+	for f in 3000:
+		if z.played: break
+		var k := int(Game.beat() * 2.0)
+		if k != last: last = k; b.hit(["low", "high", "low", "slap"][k % 4])
+		await get_tree().process_frame
+	ok("groove heard", z.played, "%.2f" % b.groove)
+	await tap("use"); ok("she dances", z.giver.act == "flowA")
+	print("    ", _say(z.giver, z, 0)); ok("noise done", z.done)
+	print(Quests.log_text())
+	Quests.reset(); Game.cash = 20.0; Game.finds.clear()
+	ok("reset", Quests.active().is_empty() and Quests.all[1].giver.person == "Marcy")

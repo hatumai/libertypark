@@ -89,7 +89,9 @@ func _process(d: float) -> void:
 			_glide(d)
 			if absf(omega) < 0.004 and absf(board_error()) < 0.02:
 				omega = 0.0
-				if _mounted: Game.player.dismount(gate)
+				if _mounted:
+					Game.player.dismount(gate)
+					Game.rode.emit(ride_name)
 				_mounted = false
 				_seat = -1
 				state = RUN
