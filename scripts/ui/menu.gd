@@ -221,7 +221,7 @@ func _back() -> void:
 
 func show_page(id: String) -> void:
 	visible = true
-	if id == "pause": _pockets.text = "In your pockets: " + (", ".join(Game.finds) if Game.finds.size() else "lint. Talk to people.")
+	if id == "pause": _pockets.text = "In your pockets: " + (", ".join(Game.finds) if Game.finds.size() else "lint. Talk to people.") + "\n" + Quests.log_text()
 	for k in pages: pages[k].visible = k == id
 	for b in pages[id].find_children("*", "Button", true, false):
 		if b.text != "<":

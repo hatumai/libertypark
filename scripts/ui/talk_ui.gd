@@ -4,6 +4,7 @@ extends CanvasLayer
 const CREAM := Color(0.98, 0.94, 0.84)
 const INK := Color(0.10, 0.10, 0.20)
 const SUN := Color(1.0, 0.80, 0.30)
+const QUEST := Color(0.62, 0.92, 0.70)
 var npc: NPC
 var disp: Font = load("res://assets/fonts/shrikhand-400.woff2")
 var body: Font = load("res://assets/fonts/barlow-600.woff2")
@@ -13,6 +14,8 @@ var text := ""
 var beats: Array = []
 var menu := true          # options showing
 var you := ""
+var choices: Array = []     # replies to a question they asked: [you say, they answer]
+var _after: Array = []      # choices that open when they finish talking
 var _t := 0.0
 
 
@@ -34,6 +37,8 @@ func open(n: NPC) -> void:
 	sel = 0
 	you = ""
 	beats.clear()
+	choices = []
+	_after = []
 	menu = true
 	_show(n.greeting)
 
@@ -44,10 +49,14 @@ func close() -> void:
 	Game.player.chatting = false
 
 
-## What you can say: this person's own conversations, one thing to do together, and goodbye.
+## What you can say: this person's own conversations, quests, one thing to do together, and goodbye.
 func options() -> Array[String]:
 	var o: Array[String] = []
+	if choices.size():
+		for k in choices: o.append(k[0])
+		return o
 	for s in npc.scripts: o.append(s.get_slice("|", 0))
+	for q in Quests.for_person(npc): o.append(q.option(npc))
 	o.append(_together())
 	o.append("See you around.")
 	return o
@@ -69,14 +78,36 @@ func pick(i: int) -> void:
 	if not menu or i < 0 or i >= options().size(): return
 	sel = i
 	Game.play_at("click", Game.player.global_position + Vector3(0, 1.5, 0), -18, 1.2, 8)
-	if i < npc.scripts.size():
+	var quests := Quests.for_person(npc)
+	var q := i - npc.scripts.size()
+	if choices.size():
+		you = choices[i][0]
+		beats = Array(choices[i][1].split("//"))
+		choices = []
+		menu = false
+		sel = 0
+		_next()
+		# back to the usual list, on the first thing not asked yet
+		sel = options().size() - 1
+		for k in npc.scripts.size():
+			if not npc.asked.has(k):
+				sel = k
+				break
+	elif i < npc.scripts.size():
 		var s := npc.scripts[i]
 		you = s.get_slice("|", 0)
 		beats = Array(s.get_slice("|", 1).split("//"))
 		npc.asked[i] = true
 		menu = false
 		_next()
-	elif i == npc.scripts.size(): _do_together()
+	elif q < quests.size():
+		you = quests[q].option(npc)
+		var a := quests[q].ask(npc)
+		beats = Array(a.line.split("//"))
+		_after = a.choices
+		menu = false
+		_next()
+	elif q == quests.size(): _do_together()
 	else: close()
 
 
@@ -100,7 +131,12 @@ func _next() -> void:
 			s = no
 			beats.clear()
 	_show(s.strip_edges())
-	if beats.is_empty(): menu = true
+	if beats.is_empty():
+		menu = true
+		if _after.size():
+			choices = _after
+			_after = []
+			sel = 0
 
 
 ## Things that happen because of an answer. Returns a different answer if it cannot happen.
@@ -128,6 +164,7 @@ func _tag(t: String) -> String:
 			Game.cash -= cost
 			Game.play_at("coin", npc.global_position)
 			_got(t.substr(4 + w[1].length() + 1))
+		_: Quests.tag(w, npc)
 	npc.asked[t] = true
 	return ""
 
@@ -217,6 +254,8 @@ func _draw_all() -> void:
 	c.draw_multiline_string(body, Vector2(x + 28, y + 22), text.substr(0, int(_t * 48.0)), HORIZONTAL_ALIGNMENT_LEFT, w - 56, 23, -1, CREAM)
 	y += th + 14
 	if show_menu:
+		var qa := npc.scripts.size()
+		var qb := qa + Quests.for_person(npc).size()
 		for i in opts.size():
 			var on := i == sel
 			if on:
@@ -224,7 +263,8 @@ func _draw_all() -> void:
 				hb.bg_color = Color(SUN, 0.20)
 				hb.set_corner_radius_all(7)
 				c.draw_style_box(hb, Rect2(x + 18, y, w - 36, 26))
-			var col := Color(CREAM, 1.0 if on else (0.45 if npc.asked.has(i) else 0.85))
+			var col := Color(CREAM, 1.0 if on else (0.45 if npc.asked.has(i) and choices.is_empty() else 0.85))
+			if choices.is_empty() and i >= qa and i < qb: col = QUEST if on else Color(QUEST, 0.85)
 			c.draw_string(body, Vector2(x + 28, y + 20), "%d" % (i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 19, SUN)
 			c.draw_string(body, Vector2(x + 52, y + 20), opts[i], HORIZONTAL_ALIGNMENT_LEFT, w - 90, 19, col)
 			y += 27

@@ -48,7 +48,7 @@ func _ready():
 	await snap("title")
 	m.menu.start.emit()
 	await wait(0.2)
-	for t in ["walk", "talk", "ferris", "carousel", "swings", "boat", "bongo", "disc", "animals", "misc"]:
+	for t in ["walk", "talk", "quest", "ferris", "carousel", "swings", "boat", "bongo", "disc", "animals", "misc"]:
 		if only != "" and not t in only.split(","): continue
 		print(t)
 		await call("t_" + t)
@@ -80,6 +80,7 @@ func t_walk():
 	ok("dock height", absf(pl.global_position.y - Game.dock_y()) < 0.15, str(pl.global_position.y - Game.dock_y()))
 
 func t_talk():
+	Quests.off = true
 	var ui = Game.talk
 	var all: Array = m.get_node("Crowd").npcs
 	var listed := {}
@@ -132,6 +133,69 @@ func t_talk():
 	ui.close(); await wait(1.5)
 	ok("walks on", n.route.is_empty() or n.global_position.distance_to(at) > 0.4, str(n.global_position.distance_to(at)))
 	ok("you can walk", not pl.chatting)
+	Quests.off = false
+
+func t_quest():
+	var ui = Game.talk
+	var all: Array = m.get_node("Crowd").npcs
+	Quests.reset()
+	var b: BusHome = Quests.all[0]
+	# the words: every question has three replies, and every tag is money
+	var bad := []; var best := 0
+	for k in b.pools:
+		for e in b.pools[k]:
+			if e.choices.size() != (3 if k.get_slice(" ", 0) in ["doubt", "overheard", "enough", "cop"] else 0): bad.append(e.line)
+			for t in [e.line] + e.choices.map(func(c): return c[0] + c[1]):
+				if t.contains("|") or t == "": bad.append(t)
+				if t.contains("{") and not (t.contains("{change ") and int(t.get_slice("{change ", 1)) in range(25, 201)): bad.append(t)
+				if k in ["kid", "no", "worker", "cop"] and t.contains("{"): bad.append(t)
+	ok("words are well formed", bad.is_empty(), "%d pools %s" % [b.pools.size(), bad])
+	# several games, talking to people in a different order and picking replies blindly
+	var need := []
+	for g in 12:
+		Quests.reset(); b = Quests.all[0]; Game.cash = 20.0; Game.finds.clear()
+		var order := all.duplicate(); order.shuffle()
+		var n_asked := 0; var wrong := []; var kids := 0
+		for n: NPC in order:
+			if b.done: break
+			var before := b.got
+			ui.open(n)
+			var at := n.scripts.size()
+			ui._t = 99.0; ui.pick(at); n_asked += 1
+			for q in 8:
+				if not ui.menu: ui._next()
+				elif ui.choices.size(): ui._t = 99.0; ui.pick(randi() % 3)
+			if not ui.menu or ui.choices.size() or ui.text.contains("{") or ui.text.contains("["): wrong.append(ui.text)
+			if n.who in ["girl", "boy", "kid2"] and b.got != before and not n.title in BusHome.WORKERS: kids += 1
+			if not b.done:
+				var mid := b.got
+				ui._t = 99.0; ui.pick(at)
+				if b.got != mid or ui.choices.size(): wrong.append("paid twice " + ui.text)
+			ui.close()
+		need.append(n_asked)
+		if g == 0 or wrong.size() or kids or not b.done or absf(Game.cash - 20.0 - b.got / 100.0) > 0.001:
+			ok("a whole game", b.done and wrong.is_empty() and kids == 0 and absf(Game.cash - 20.0 - b.got / 100.0) < 0.001, "%s, cash %.2f, kids paid %d, %s" % [b.progress(), Game.cash, kids, wrong])
+	need.sort()
+	ok("ten dollars takes a fair number of people", need[0] >= 6 and need[-1] <= 45, str(need))
+	ui.open(all[0]); ok("done, nothing left to ask", ui.options().size() == all[0].scripts.size() + 2); ui.close()
+	# the way a player does it
+	Quests.reset(); b = Quests.all[0]
+	var n: NPC = all.filter(func(q): return q.who == "gramps" and q.route.size() > 1)[0]
+	var p := n.global_position + n.global_basis.z * 1.6
+	await go(p.x, p.z, Vector2(n.global_position.x, n.global_position.z))
+	await tap("use"); ok("opened", ui.npc != null)
+	n = ui.npc; ui._t = 99.0
+	for i in n.scripts.size(): await tap("back")
+	await tap("use"); ok("asked, quest begins", b.started and ui.you.contains("dollar") or ui.you.contains("bus"), ui.you + " / " + ui.text)
+	ui.close(); await wait(0.3)
+	# a neighbour heard that
+	var near: Array = all.filter(func(q): return q != n and q.who != "cop" and q.title == "" and Talk.PERSONA.get(q.who, "") != "kid")
+	b._last = near[0].global_position + Vector3(3, 0, 0)
+	ok("neighbours overhear", b._kind(near[0]) == "overheard")
+	await go(-231.6, -126.4, Vector2(-233.4, -126.4))
+	ok("bus sign", pl.near.size() > 0 and pl.label_of(pl.near).contains("bus sign"), pl.label_of(pl.near) if pl.near else "none")
+	await tap("use"); ok("no Sunday service", m.hud._msg.contains("NO SUNDAY"), m.hud._msg)
+	Quests.reset(); Game.cash = 20.0; Game.finds.clear()
 
 func ride(nm: String, t_max := 60.0):
 	var r: Ride = m.get_node("Rides/" + nm)

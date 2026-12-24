@@ -19,6 +19,7 @@ func build() -> void:
 	_pool()
 	_fountain()
 	_gate()
+	_bus_stop()
 	_playground()
 	_picnic()
 	_bushes()
@@ -437,6 +438,36 @@ func _gate() -> void:
 	l.rotation.y = PI
 	l.pixel_size = 0.0021
 	add_child(l)
+
+
+## The stop on 500 East. The fine print matters.
+func _bus_stop() -> void:
+	var x := -233.4
+	var z := -126.4
+	var b := MB.new()
+	var o := Game.at(x, z)
+	b.tube("metal", o, o + Vector3(0, 2.75, 0), 0.03, 0.03, Color(0.45, 0.46, 0.46), 8)
+	b.b("paint", o + Vector3(0, 2.35, 0.26), Vector3(0.03, 0.62, 0.46), Color(0.12, 0.25, 0.50))
+	b.b("paint", o + Vector3(0, 1.62, 0.26), Vector3(0.03, 0.60, 0.46), WHITE)
+	b.node(self)
+	MB.solid(self, o + Vector3(0, 1.3, 0), Vector3(0.12, 2.6, 0.12))
+	for s in [["BUS", 96, 2.35, WHITE], ["FARE $1.00\nMON - SAT\n\nNO SUNDAY\nSERVICE", 34, 1.62, Color(0.10, 0.12, 0.20)]]:
+		for side in [1.0, -1.0]:
+			var l := Label3D.new()
+			l.text = s[0]
+			l.font = load("res://assets/fonts/barlow-600.woff2")
+			l.font_size = s[1]
+			l.pixel_size = 0.0021
+			l.modulate = s[3]
+			l.outline_size = 0
+			l.position = o + Vector3(0.022 * side, s[2], 0.26)
+			l.rotation.y = PI / 2 * side
+			l.visibility_range_end = 60
+			add_child(l)
+	var spot := Node3D.new()
+	spot.position = o
+	add_child(spot)
+	Game.add_interact(spot, Vector3(0, 1.3, 0), 2.6, "Read the bus sign", func(): Quests.all[0].read_sign())
 
 
 func _playground() -> void:

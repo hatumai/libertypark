@@ -106,3 +106,19 @@ func s_talk():
 func s_pause():
 	m.hud.discman.toggle(); m.hud.discman.track = 5; await go(14, 60, Vector2(3, 0)); await shot("discnew")
 	Game.finds.assign(["Hemp necklace", "Slice of birthday cake", "Kandi bracelet"]); m._pause(); await shot("pause"); m.menu.start.emit()
+
+func s_quest():
+	var n = m.get_node("Crowd").npcs.filter(func(x): return x.who == "halter" and x.route.size() > 1)[0]
+	var p: Vector3 = n.global_position + n.global_basis.z * 2.0
+	await go(p.x, p.z, Vector2(n.global_position.x, n.global_position.z))
+	var b = Quests.all[0]; b.started = true; b.got = 325; b._bag = ["doubt"]
+	Game.talk.open(n); Game.talk._t = 99; await shot("quest_ask", 4)
+	Game.talk.pick(n.scripts.size())
+	while not Game.talk.menu: Game.talk._next()
+	Game.talk._t = 99; await shot("quest_reply", 3); Game.talk.close()
+	m._pause(); await shot("quest_pause"); m.menu.start.emit()
+	await go(-231.2, -125.6, Vector2(-233.4, -126.4)); pl.pitch = .1; await shot("quest_sign", 3)
+	await go(-228, -119, Vector2(-233.4, -126.4)); await shot("quest_stop", 3)
+
+func s_sign():
+	await go(-231.4, -126.0, Vector2(-233.4, -126.1)); pl.pitch = .2; await shot("quest_sign", 3)

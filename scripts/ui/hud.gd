@@ -47,8 +47,11 @@ func _ready() -> void:
 		_who = w
 		_msg_t = s)
 	Game.found.connect(func(x):
-		_found = x
+		_found = "You got: " + x
 		_found_t = 3.5)
+	Quests.news.connect(func(x):
+		_found = x
+		_found_t = 5.0 if x.length() > 9 else 2.5)
 	Game.money_changed.connect(func(): _money_t = 6.0)
 
 
@@ -125,7 +128,7 @@ func _draw_all() -> void:
 		_text(body, Vector2(tx + 9, S.y * 0.64 + 1), "T", 21, INK, HORIZONTAL_ALIGNMENT_LEFT, -1, false)
 		_text(body, Vector2(tx + 40, S.y * 0.64 + 1), t, 21, CREAM)
 	if _found_t > 0.0:
-		_text(disp, Vector2(0, 74), "You got: " + _found, 27, Color(1.0, 0.82, 0.32, clampf(_found_t, 0, 1)), HORIZONTAL_ALIGNMENT_CENTER, S.x)
+		_text(disp, Vector2(0, 74), _found, 27, Color(1.0, 0.82, 0.32, clampf(_found_t, 0, 1)), HORIZONTAL_ALIGNMENT_CENTER, S.x)
 	if _msg_t > 0.0 and _msg != "" and not Game.talk.npc:
 		var a := clampf(_msg_t * 2.0, 0, 1)
 		var w := minf(640.0, S.x - 80)
@@ -142,8 +145,19 @@ func _draw_all() -> void:
 		var x := 26.0
 		if _money_t > 0.0: _text(disp, Vector2(x, S.y - 30), "$%.2f" % Game.cash, 30, Color(CREAM, clampf(_money_t, 0, 1)))
 		if bag: _text(body, Vector2(x, S.y - 70 if _money_t > 0.0 else S.y - 30), bag, 18, CREAM)
+	if not camcorder: _draw_quests()
 	if Discman.is_on(): _draw_disc(S)
 	if bongos and bongos.playing: _draw_groove(S)
+
+
+func _draw_quests() -> void:
+	var y := 40.0
+	for q in Quests.active():
+		_text(body, Vector2(26, y), q.title, 19, CREAM)
+		_panel(Rect2(26, y + 11, 150, 8), Color(INK, 0.55), 4)
+		if q.part() > 0.03: _panel(Rect2(26, y + 11, 150 * q.part(), 8), Color(1.0, 0.80, 0.30), 4)
+		_text(body, Vector2(186, y + 20), q.progress(), 17, Color(1.0, 0.80, 0.30))
+		y += 52
 
 
 func _draw_disc(S: Vector2) -> void:

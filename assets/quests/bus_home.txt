@@ -1,0 +1,164 @@
+# "A dollar for the bus". The bus costs $1 and does not run on Sundays. Some people know that.
+# A line is what the person says. "+you say|they answer" lines under it are your replies.
+# "//" starts a second beat. {change 50} hands over 50 cents. [got] = money collected so far.
+# "@yes hippie" lines are only for that kind of person: kid parent elder hippie raver young latino poly.
+@ask
+Got a dollar? I'm trying to catch the bus home.
+Could you help me out with bus fare home?
+Any spare change? I need a dollar for the bus.
+I'm a dollar short for the bus home. Can you help?
+@yes
+Sure, been there. Here's all my quarters. {change 75}
+Oh, a dollar? Yeah, here. Get home safe. {change 100}
+I've got two quarters, a dime and something Canadian. {change 60}//Keep the Canadian one. It's lucky.
+It's your day. I just found this in the grass. {change 100}
+Take it. I was only going to spend it on a snow cone. {change 100}
+I have thirty-five cents and good intentions. {change 35}
+Here. Somebody did this for me once in Ogden. {change 125}
+You asked nicely, which is more than my roommate does. {change 75}
+Hold out your hands. That's the whole ashtray out of my car. {change 90}//Sorry about the ash.
+@yes parent
+Here, hon. And drink some water, you look pink. {change 100}
+Take it quick, before the kids see I have quarters. {change 125}
+Do you have somebody at home who worries about you? Here. Call them, too. {change 150}
+@yes elder
+In my day it was a dime. Here's ten of them. {change 100}
+I like a young person who takes the bus. {change 125}//Sit up front. The driver tells jokes.
+@yes hippie
+Money's just paper that's nervous, man. Take some. {change 100}
+Whoa. I needed a dollar for the bus once. In 1974. //I never did get on it. Here. {change 100}
+The universe says yes. The universe has sixty cents. {change 60}
+@yes raver
+Okay but you have to take a bracelet too. {change 75}//Wait, I'm out of bracelets. Just the money, then.
+Aww! Bus buddies! Here! {change 100}
+@yes young
+I'm broke too, so this is half of everything I own. {change 45}
+Here, it's laundry money. I'll just wear this again. {change 75}
+@yes latino
+Órale, here you go. Tell your mom hi. {change 100}
+@yes poly
+Here, take two. You look hungry, too. {change 200}//Go see my auntie by the cooler. She'll fix you a plate.
+@doubt
+The bus? It's Sunday. The buses don't run on Sunday.
++I know. I'm getting in line early.|Ha! For tomorrow's bus. Okay, that was worth a dollar. {change 100}
++There's a special one today.|There is not. I drive one.
++Then I'm going to need a cab.|Nice try. A cab's twelve bucks and you're not getting that from me.
+What bus would that be? There's no bus today.
++The one I'm saving up for.|You're buying a whole bus? Now that I'd like to see. Here's the first hubcap. {change 125}
++The 5:15.|The 5:15 on what planet? Not on a Sunday in Salt Lake.
++Okay, it's for a snow cone.|See, was that so hard? Get the blue. {change 150}
+Which way is home?
++(Point north.)|North. You pointed at the drummers. //I respect it. Here. {change 75}
++That way. No. That way.|Uh huh. Good luck finding the bus, then.
++Wherever the bus goes.|Deep. Also not an answer.
+My cousin drives for them. He's at a barbecue. They're ALL at the barbecue.
++Does your cousin give rides?|He gives advice. Here's fifty cents and his advice: buy a bike. {change 50}
++Could I have a dollar for a hot dog, then?|Honest hunger! That I can support. {change 150}
++Your cousin's lying to you.|About the bus? You're the one on foot, friend.
+A dollar for the bus. On a Sunday. In Utah.
++When you say it like that...|...it sounds like you've never lived here. //Here's a quarter for the comedy. {change 25}
++I'm not from here.|Oh! Oh, you poor thing. Nobody told you? Here, take this and wait for Monday. {change 175}
++I have faith.|Faith without Sunday service. That's good. I'm telling my bishop that one. {change 100}
+Didn't you just walk past the ferris wheel with money in your hand?
++That was my other dollar.|And now you want a third one. No, sir. No, ma'am. No.
++I'm not proud of it.|It is a good ferris wheel. All right, here. {change 75}
++You've got me mixed up with somebody.|There's nobody else dressed like that.
+I'll walk you to the stop. It's right over on Fifth East.
++No, no. I couldn't ask that.|It's no trouble! //...Oh. Ohhh. I see. Well, here's a quarter for being shy. {change 25}
++Sure, let's go.|Really? Hm. I called your bluff and you called mine. I don't want to walk that far. {change 100}
++I'd rather have the dollar.|I'll bet you would.
+How do I know it's for the bus?
++You don't.|Huh. First straight answer I've had all day. {change 125}
++Do I look like a liar?|You look like a person who practiced that.
++I'll send you a postcard from it.|From the bus? I'd like that. Make it out to "the sucker in the park." {change 100}
+@doubt parent
+I ask my kids this, too. Is that the truth, or is that a story?
++It's a story.|Thank you. That's all I ever want. Here's a dollar. {change 100}
++It's the truth.|Look at my face. I have raised four children. Look at it.
++Mostly truth.|Then you can have mostly a dollar. {change 65}
+@doubt elder
+Young person, I have ridden that bus for thirty-one years, and it has never once come on a Sunday.
++Maybe today's the day.|I have thought that very thing, at that very stop. //Here. For hope. {change 150}
++You must have missed it.|I have missed a great many things, but not a bus.
++Yes, ma'am. Yes, sir. Sorry.|Well, manners are worth something. Fifty cents, I'd say. {change 50}
+@doubt hippie
+But, like... are you waiting for the bus, or is the bus waiting for you?
++The bus is waiting for me.|Then it can wait a little longer, man. Sit down.
++Both, man.|BOTH. //Oh, that's going in the notebook. Here. {change 125}
++I just need a dollar.|So does the dollar, man. So does the dollar.
+@doubt raver
+Is it a party bus?
++It could be.|Then I'm IN. Here's my share. {change 125}
++It's a regular bus.|Aw. Those don't even run today.
++It's a school bus.|That is the saddest rave I ever heard of. Here. {change 75}
+@doubt young
+I used that exact line at the gas station yesterday.
++Did it work?|I got four dollars and a burrito. //Professional courtesy. Here. {change 100}
++Then you know how I feel.|I know EXACTLY how you feel. That's the problem.
++Teach me.|Lesson one: find out what day it is. Lesson's free. So's this. {change 50}
+@no
+Sorry, all I've got is a checkbook. You take checks?
+I gave my last dollar to the snow cone guy. He knows my name now.
+Can't help you. If I see a bus, though, I'll yell.
+You could walk. It's downhill in some directions.
+No cash. I've got a coupon for an oil change?
+I left my wallet in the car, and I left the car in Murray.
+Ask the drummers. They're always giving something away. Mostly rhythm.
+A bus dollar? My feet are free, and look how far they got me.
+@no elder
+I don't carry money on the Sabbath. //I also don't carry it on weekdays.
+@no hippie
+I don't really do money, man. I could trade you a feather.
+@no parent
+Hon, I've got two dollars, and four kids who want on that ferris wheel.
+@overheard
+You just told them the same story. I was standing right here.
++It's a two-bus trip.|Two buses! On a day with none. Here's a quarter for the nerve. {change 25}
++That was my twin.|Your twin has the same shirt on.
++...How much did you hear?|All of it. Walk a little farther next time, that's my advice.
+Hey, I heard that one already. It was better the first time.
++Want to hear the sad version?|Is there a dog in it? //No? Then no.
++I'm still working on it.|Take it from the top. Slower. //There it is. Fifty cents. {change 50}
++Sorry. Never mind.|No harm done. Try over by the pond. They didn't hear you there.
+Funny. That's what you said to the last one. Word for word.
++It's still true, though.|It wasn't true the first time.
++I say it to everybody.|At least you're thorough. {change 25}
++Can I say it to you, too?|You did. I'm saying no to you, too.
+@enough
+How much is the bus?
++A dollar.|And how much have you got there? //I can see it. That's [got]. You're good, friend. That's a lot of bus.
++Ten dollars.|TEN? It's one! It's been one! //Are you going to Nevada?
++It depends who I ask.|Ha! Okay. You've earned this one. {change 100}
+You're jingling. You've got to have a few dollars on you already.
++Those are my keys.|To what? The bus? //Oh, that's good. Here. {change 75}
++[got].|Exactly. That's a round trip and lunch. Go home.
++It's a long bus ride.|It's a dollar to go anywhere in the valley. And it's Sunday.
+Somebody told me there's a person going around with [got] in bus money.
++Wow. What a crook.|Terrible, right? Here, YOU seem honest. {change 100}
++That's me. Hi.|Well, look at you. I'm shaking a famous hand. No, you can't have a dollar.
++I'd keep an eye on your wallet.|I am. I'm keeping it on the wallet right now.
+@kid
+The buses are asleep today. My mom said.
+I have a nickel. //It's MY nickel.
+You're a grown-up. Grown-ups have cars.
+My dad says if somebody asks for bus money, I should get him. DAD!
+I can't give you a dollar, but I can give you a rock.
+Buses don't come on Sunday. Everybody knows that. I'm SIX.
+@cop
+Bus fare. On a Sunday. //I've written that story down eleven times today, and yours isn't even the best one.
++What was the best one?|Fella said he was the bus. //I gave him a dollar. You, I'm just going to look at.
++I'll be moving along.|That's the first true thing anybody's told me since lunch.
++So is that a no?|That's a no with a badge on it.
+@worker
+Everything in this drawer gets counted at six. Sorry.
+You want money? I'm the one who's supposed to be taking yours.
+I've been standing here since ten. If there was a bus, I'd be on it.
+I get four seventy-five an hour. //So that's about thirteen minutes of my life you're asking for. No.
+@again gave
+I already gave you some. Did the fare go up?
+You've got my money. Go on, run, you'll miss it. In sixteen hours.
+Still here? I thought you had a bus to catch.
+@again no
+Still no. Still Sunday.
+Same answer. But I like the effort.
+Did the bus come yet? No? Weird.

@@ -118,6 +118,8 @@ func _start() -> void:
 		title_cam.queue_free()
 		player.cam.current = true
 		Game.say("Follow the drums, or don't. Nobody is in a hurry.", "", 6.0)
+		get_tree().create_timer(25.0, false).timeout.connect(func():
+			if not Quests.all[0].started and not Game.talk.npc: Game.say("You could use some extra cash. Maybe somebody has a dollar for the bus?", "", 7.0))
 	menu.visible = false
 	player.active = true
 	get_tree().paused = false

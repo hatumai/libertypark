@@ -22,3 +22,5 @@ Camcorder: C. Third person: V. Jog too long and the CD skips.
 
 TO EDIT IT
 Open the "source" folder in Godot 4.8. "asset_tools" holds the scripts that made the people, trees, map, sounds and animals.
+
+Quests: the first one is "A dollar for the bus". Talk to anyone and ask them for bus money. Progress shows at the top left and on the pause screen.
