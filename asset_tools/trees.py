@@ -1,6 +1,6 @@
 import json,numpy as np,sys;sys.path.insert(0,'/home/user/tools')
 from gltfw import G
-from PIL import Image,ImageFilter
+from PIL import Image
 from scipy.sparse.csgraph import connected_components
 from scipy.sparse import coo_matrix
 D=json.load(open('/home/user/dl/trees.json'));O='/home/user/park/assets/trees/'
@@ -38,15 +38,6 @@ for n,h in HT.items():
         rep[(n,lod)]=(len(B),len(LQ)*2)
     g.save(O+n+'.glb');print(n,'crown r %.1f'%rad,'trunk r %.2f'%np.hypot(bp[bp[:,1]<.5][:,0],bp[bp[:,1]<.5][:,2]).max(),rep[(n,0)],rep[(n,1)])
 S='/home/user/dl/npm/ez-tree/package/src/lib/assets/'
-def leaf(src,out,fn):
-    a=np.asarray(Image.open(S+f'leaves/{src}_color.png').convert('RGBA').resize((512,512),Image.LANCZOS)).astype('f4');rgb,al=a[...,:3],a[...,3:]/255
-    rgb=fn(rgb);
-    def bl(x):return np.asarray(Image.fromarray(np.clip(x,0,255).astype('u1')).filter(ImageFilter.GaussianBlur(10))).astype('f4')
-    w=bl((al[...,0]>.6)*255.)[...,None]/255;f=bl(rgb*(al>.6))/np.maximum(w,.02);m=rgb[al[...,0]>.6].mean(0);f=np.where(w>.03,f,m)
-    rgb=np.where(al>.6,rgb,f);Image.fromarray(np.dstack([np.clip(rgb,0,255),al[...,0]*255]).astype('u1')).save(O+out)
-def ggreen(rgb):
-    L=rgb.mean(2,keepdims=True)/150;return np.array([78,112,38.])*np.clip(L,.3,1.7)
-leaf('aspen','leaf_cottonwood.png',ggreen)
-leaf('ash','leaf_ash.png',lambda c:c*[.95,.95,.9]);leaf('oak','leaf_oak.png',lambda c:c*[.85,.88,.8]);leaf('pine','leaf_pine.png',lambda c:c*[.8,.9,.85])
+# the leaf pictures are drawn by leaves.py
 for b in('oak','pine','willow'):
     for k in('color','normal'):Image.open(S+f'bark/{b}_{k}_1k.jpg').convert('RGB').save(O+f'bark_{b}_{k}.jpg',quality=88)

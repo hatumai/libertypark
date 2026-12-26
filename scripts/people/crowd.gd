@@ -1,5 +1,5 @@
 extends Node3D
-## Who is in the park this Sunday, and where. Based on the research notes in docs/cast.md.
+## Who is in the park this Sunday, and where.
 
 var npcs: Array[NPC] = []
 var dancers: Array[NPC] = []

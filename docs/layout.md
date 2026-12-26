@@ -27,7 +27,7 @@ Tags: [2000] a source confirms it for 2000 or close on both sides. [other year] 
 | Greenhouse | (-56, 63) | Since 1903. [2000] |
 | Pool | (-165, 61) | Outdoor, 25 yards, six lanes, no diving board, open Sunday afternoons. [2000] |
 | Tennis courts | (-150, 0) and (-145, -113) | [2000] in general; exact court count is 2026. |
-| Tracy Aviary | (-103, 280) | Fenced, about 1,000 birds of 150 species in 1997: peacocks, flamingos, pheasants, ground hornbills. |
+| Aviary ("Trippy Aviary" in the game) | (-103, 280) | Fenced, about 1,000 birds of 150 species in 1997: peacocks, flamingos, pheasants, ground hornbills. |
 | Chase Mill | (-24, 237) | 1852 adobe mill, inside the aviary's northeast corner. [2000] |
 | North lawns | z -400 to -150 | Open grass, picnic pavilions, volleyball. [other year, likely same] |
 | Wooden adventure playground | unknown | Opened 1981: timber towers, nylon nets, ropes. Whether it stood in 2000 is unproven. |

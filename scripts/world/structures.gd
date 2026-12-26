@@ -199,7 +199,7 @@ func _fences() -> void:
 		if f.kind != "fence": continue
 		var p := Game.pts(f.xz)
 		if p.size() < 2: continue
-		var zoo: bool = f.type == "polygon" and f.name == "Tracy Aviary"
+		var zoo: bool = f.type == "polygon" and f.name == "Trippy Aviary"
 		if not zoo and Geometry2D.is_point_in_polygon(p[0], _zoo()): continue
 		var hh := 2.4 if zoo else 3.0
 		var b := MB.new()

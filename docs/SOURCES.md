@@ -8,7 +8,8 @@ Everything here can be used in a game that is sold. Nothing was bought.
 | Bodies, clothes, hair, skins | MakeHuman and MPFB assets | CC0 | Nothing; credited anyway |
 | Some walk, dance, sit and frisbee moves | CMU motion capture database, BVH conversion by B. Hahne | Free for commercial products | Do not resell the raw data; acknowledgement in credits (done) |
 | Drumming, bongo, bike, pedal, hula, hacky sack moves | Made here | Ours | |
-| Trees | ez-tree by Daniel Greenheck | MIT | Notice in credits (done) |
+| Tree shapes | ez-tree by Daniel Greenheck | MIT | Notice in credits (done) |
+| Leaf pictures | Drawn here by `asset_tools/leaves.py` | Ours | |
 | Bark | Poly Haven; TextureCan | CC0 | Nothing |
 | Map shapes | OpenStreetMap through Overture Maps | ODbL | Credit (done); `park.json` must stay under ODbL |
 | Terrain | USGS 3DEP | Public domain | Credited |
@@ -20,9 +21,8 @@ Everything here can be used in a game that is sold. Nothing was bought.
 | Rides, boats, horses, animals, buildings, ground textures | Made here | Ours | |
 
 ## Check before the Steam release
-- The leaf pictures and two of the bark pictures arrive inside ez-tree. The leaf pictures' original photographer is not stated. Replace them or get confirmation.
 - (Checked 23 Dec 2026: TextureCan terms say CC0, commercial use allowed.)
-- "Tracy Aviary" and "The Chase Mill" are names of real places. The game does not show them on signs.
+- "The Chase Mill" is the name of a real place. The game does not show it on signs. The aviary in the game has a made-up name, Trippy Aviary.
 
 ## Guesses in this version
 - The drum circle's exact spot, and the seat plan of the rides on the plaza.
@@ -49,7 +49,7 @@ Everything here can be used in a game that is sold. Nothing was bought.
 - Room plans, staff rooms and the furniture in every park building are our own design. Which buildings stood there, their size and use come from the map and the research notes (research/interiors.md); no floor plans were found.
 - The aviary's list of birds comes from published accounts named in research/aviary.json. Where most cages stood in July 2000, the shape of the round pavilion inside, and the exact kinds of some hornbills, owls and pond ducks are guesses. Do not present them as fact on the store page.
 - All keepers, volunteers and presenters are made up. No real staff are named or shown.
-- "Tracy Aviary" is a real organization with its own name and signs. Ask it for permission, or rename it, before selling on Steam.
+- The aviary on the signs is the made-up Trippy Aviary.
 - Bird models: asset_tools/birds.py. Bird voices: asset_tools/birdsong.py. Paddleboat, playground, pool, tennis, pond and carnival waltz sounds: asset_tools/places_audio.py. All made by our own scripts, no recordings used.
 
 ## Version 0.6: "Ten past five", evening and night

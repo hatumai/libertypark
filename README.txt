@@ -36,6 +36,9 @@ If the picture ever gets strange and you would like it gentler, choose "Effects:
 Ten past five: the long quest. It has been ten past five for a very long time. Talk to Brother Bear by the drum circle to begin. It crosses the whole park and saves as you go. N opens the notebook once you have it.
 Camcorder: C. Third person: V. Jog too long and the CD skips.
 
+LICENSE
+Copyright (c) 2026 hatumai. Free for noncommercial use. See LICENSE.md (code), LICENSE-ART.txt (art, music and writing) and "Credits and licenses" in the game (everything made by others).
+
 TO EDIT IT
 Open the "source" folder in Godot 4.8. "asset_tools" holds the scripts that made the people, trees, map, sounds and animals.
 

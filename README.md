@@ -90,8 +90,16 @@ Made in [Godot 4.8](https://godotengine.org) with GDScript. Open this folder in 
 
 </details>
 
+## License
+
+Copyright (c) 2026 hatumai. Free for noncommercial use: play it, share it, change it, but don't sell it.
+
+- **Code** (`scripts/`, `shaders/`, `scenes/`, `tools_dev/`, `asset_tools/`): [PolyForm Noncommercial 1.0.0](LICENSE.md)
+- **Original art, music, sound and writing**: [CC BY-NC 4.0](LICENSE-ART.txt)
+- **Made by others**, under their own terms: map data (`assets/data/park.json`, `assets/data/town.json` and `docs/layout.json`, [ODbL](https://opendatacommons.org/licenses/odbl/1-0/)), fonts (OFL 1.1), Godot, ez-tree and the instrument samples (MIT), MakeHuman and bark pictures (CC0), and CMU motion capture. See [CREDITS.txt](CREDITS.txt) and [docs/SOURCES.md](docs/SOURCES.md).
+
 ## Credits
 
 The park is modelled on the real one, using map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors and terrain from the U.S. Geological Survey. The people are invented. The full list of credits is in [CREDITS.txt](CREDITS.txt).
 
-This game is not affiliated with Salt Lake City, Tracy Aviary, or any ride or product maker.
+This game is not affiliated with Salt Lake City, any real aviary, or any ride or product maker.

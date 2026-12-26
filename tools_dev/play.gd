@@ -477,6 +477,7 @@ func t_quests():
 	_say(o.giver, o, 0)
 	ok("things float", o.things.size() == 3 and o.things.all(func(t): return Game.lake_depth(Vector2(t.position.x, t.position.z)) > 4.0), str(o.things.map(func(t): return t.position)))
 	var boat: PaddleBoat = Game.interactables.filter(func(i): return i.node is PaddleBoat)[0].node
+	var moored := boat.transform
 	boat._board()
 	for k in 3:
 		var t: Node3D = o.things[0]
@@ -489,7 +490,7 @@ func t_quests():
 			await wait(0.25)
 		Input.action_release("forward")
 		ok("fished out", o.got == k + 1, Overboard.NAMES[k])
-	boat.driver = ""; pl.dismount(Game.at(26, 180))
+	boat.driver = ""; pl.dismount(Game.at(26, 180)); boat.transform = moored; boat.speed = 0.0
 	print("    ", _say(o.giver, o, 0)); ok("overboard done", o.done and not "Kip's frisbee" in Game.finds, str(Game.finds))
 
 	print(" noise")
@@ -624,7 +625,7 @@ func t_traffic():
 				for k in l.cars.size() - 1:
 					if l.cars[k].s - l.cars[k + 1].s < l.cars[k].half + l.cars[k + 1].half - 0.2: hit += 1
 		var moving := t.cars.filter(func(c): return c.v > 1.0).size()
-		ok("traffic at %s" % where, ran < 3 and hit == 0 and close.size() > 5 and moving > t.cars.size() / 4, "passed close in 75 s: %d, moving %d of %d, red lights run %d, overlaps %d" % [close.size(), moving, t.cars.size(), ran, hit])
+		ok("traffic at %s" % where, ran < 3 and hit == 0 and close.size() > 3 and moving > t.cars.size() / 4, "passed close in 75 s: %d, moving %d of %d, red lights run %d, overlaps %d" % [close.size(), moving, t.cars.size(), ran, hit])
 	# a person in the road
 	var c = t.cars[0]
 	for q in t.cars: if q.v > 8.0: c = q

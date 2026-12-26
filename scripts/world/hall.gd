@@ -1169,7 +1169,7 @@ func _av_ticket() -> void:
 	table(-4.3, 1.4, 0, 0.7, 0.5)
 	# booth with the window onto the entrance
 	var o := room("booth")
-	sign_("TRACY AVIARY\nADULTS 3.00   KIDS 1.50\nOPEN 9 TO 6", 3.1, 2.47, 2.2, 0, 0.13, Color(0.98, 0.94, 0.80), Color(0.14, 0.32, 0.26), 2.9, 40)
+	sign_("TRIPPY AVIARY\nADULTS 3.00   KIDS 1.50\nOPEN 9 TO 6", 3.1, 2.47, 2.2, 0, 0.13, Color(0.98, 0.94, 0.80), Color(0.14, 0.32, 0.26), 2.9, 40)
 	counter(3.2, 1.6, 0, 2.6, 0.5, 0.95, Color(0.32, 0.45, 0.36))
 	f.b("metal", Vector3(2.4, 1.05, 1.6), Vector3(0.35, 0.16, 0.25), Color(0.18, 0.30, 0.22))
 	f.lathe("paint", T(1.62, 1.8, -1.2) * Transform3D(Basis(Vector3.BACK, -PI / 2), Vector3.ZERO), [[0.18, 0.0], [0.17, 0.03], [0.0, 0.03]], Color(0.95, 0.94, 0.88), 18)

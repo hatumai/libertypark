@@ -197,7 +197,7 @@ func _gate() -> void:
 		i.b.b("stone", Vector3(6.0, 1.4, s), Vector3(0.6, 2.8, 0.6), Color(0.62, 0.40, 0.30))
 		i.hard(Vector3(6.0, 1.4, s), Vector3(0.6, 2.8, 0.6))
 	i.b.b("wood", Vector3(6.0, 3.05, 0), Vector3(0.18, 0.75, 5.4), SIGN)
-	for s in [-1.0, 1.0]: Town.letters(i, "Tracy Aviary", Vector3(6.0 + s * 0.1, 3.05, 0), s * PI / 2, 0.46, CREAM, 90, "shrikhand-400")
+	for s in [-1.0, 1.0]: Town.letters(i, "Trippy Aviary", Vector3(6.0 + s * 0.1, 3.05, 0), s * PI / 2, 0.46, CREAM, 90, "shrikhand-400")
 	i.look(-4.9, 1.4, 1.9, "Read the rules", ["DO NOT FEED THE BIRDS. DO NOT FEED THE BIRDS YOUR FINGERS. DO NOT LET THE BIRDS TELL YOU THEY HAVEN'T BEEN FED.", "OPEN SINCE 1938. Somebody in 1938 gave the city his birds, and the city said: well, all right."])
 	done(i)
 
